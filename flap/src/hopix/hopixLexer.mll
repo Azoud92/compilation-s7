@@ -114,6 +114,10 @@ rule token = parse
   | '|' { DISJONCT } (* Pour la disjonction dans les motifs *)
   | '&' { CONJONCT } (* Pour la conjonction dans les motifs *)
   | '|' { BRANCHE } (* Pour les listes de cas *)
+  | '{' { LACC }
+  | '}' { RACC }
+  | '[' { LCROCH }
+  | ']' { RCROCH }
 
   (* TODO : compléter si ambigüité *)
 
