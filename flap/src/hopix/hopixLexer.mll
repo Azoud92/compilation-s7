@@ -87,7 +87,6 @@ rule token = parse
   | '-' { MOINS }
   | '*' { FOIS }
   | '/' { DIV }
-  | '%' { MOD }
 
   (* Comparaisons *)
   | "&&" { COMP_AND }
@@ -114,10 +113,15 @@ rule token = parse
   | '|' { DISJONCT } (* Pour la disjonction dans les motifs *)
   | '&' { CONJONCT } (* Pour la conjonction dans les motifs *)
   | '|' { BRANCHE } (* Pour les listes de cas *)
-  | '{' { LACC }
-  | '}' { RACC }
   | '[' { LCROCH }
   | ']' { RCROCH }
+  | '.' { POINT }
+  | ';' { SEQ } (* Pour les séquencements *)
+  | '{' { LACCOL }
+  | '}' { RACCOL }
+  | '\\' { BSLASH }
+
+  (* Opérateurs binaires *)
 
   (* TODO : compléter si ambigüité *)
 
