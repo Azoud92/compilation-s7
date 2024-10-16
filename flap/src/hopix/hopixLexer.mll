@@ -44,10 +44,10 @@ rule token = parse
   | "{*" { commentaire 1 lexbuf } (* Commentaires en plusieurs lignes avec {* *} *)
 
   (* Identificateurs *)
-  | lettre_min alpha_num* { VAR_ID (Lexing.lexeme lexbuf) } (* Identificateur de variables préfixe *)
+  (* On est obligés de garder que trois déf. car le lexeur ne peut pas faire la diff.
+    entre les différents identificateurs qui sont tous de forme : "lettre_min alpha_num*" *)
+  | lettre_min alpha_num* { IDENT (Lexing.lexeme lexbuf) } (* Identificateurs *)
   | lettre_maj alpha_num* { CONSTR_ID (Lexing.lexeme lexbuf) } (* Identificateur de constructeurs de données *)
-  | lettre_min alpha_num* { LABEL_ID (Lexing.lexeme lexbuf) } (* Identificateur d’étiquettes d’enregistrement *)
-  | lettre_min alpha_num* { TYPE_CON (Lexing.lexeme lexbuf) } (* Identificateur de constructeurs de type *)
   | '`' lettre_min alpha_num* { TYPE_VARIABLE (Lexing.lexeme lexbuf) } (* Identificateur de variables de type *)
 
   (* Littéraux entiers *)
