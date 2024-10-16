@@ -32,11 +32,11 @@ definition:
   
 type_variables:
   | { [] }
-  | LCHEVRON t_variables=TYPE_VARIABLE lst=t_vars RCHEVRON { TId (t_variables) :: lst }
+  | LCHEVRON ty_var=located(t_variable) lst=t_vars RCHEVRON { ty_var :: lst }
 
 t_vars:
   | { [] }
-  | VIRGULE t_variables=TYPE_VARIABLE lst=t_vars { TId (t_variables) :: lst }
+  | VIRGULE ty_var=located(t_variable) lst=t_vars { ty_var :: lst }
 
 type_definition:
   | { Abstract }
@@ -105,20 +105,19 @@ type_scheme:
 
 opt_croch_tvars:
   | { [] }
-  | LCROCH ty_var=TYPE_VARIABLE lst=t_vars RCROCH { TId (ty_var) :: lst }
+  | LCROCH ty_var=located(t_variable) lst=t_vars RCROCH { ty_var :: lst }
 
-
+t_variable:
+  | ty_var=TYPE_VARIABLE { TId ty_var }
 
 expr:
-  | entier=located(INT) { located(Literal (LInt entier)) }
-  | ch=located(CHAR) { located(Literal (LChar ch)) }
-  | str=located(STRING) { located(Literal (LString str)) }
-  | var_id=VAR_ID lst=opt_chevr { Variable(located(Id var_id), lst) }
-  | constr=CONSTR_ID t_lst=opt_chevr e_lst=opt_parent_expr { Tagged(located(KId constr), t_lst, e_lst) }
+  | lit=located(literal) { literal lit }
+  | var_id=v_id lst=opt_chevr { Variable(var_id, lst) }
+  | constr=located(constr_id) t_lst=opt_chevr e_lst=opt_parent_expr { Tagged(constr, t_lst, e_lst) }
   | LPAREN RPAREN { Tuple [] }
   | LPAREN e1=located(expr) VIRGULE e2=located(expr) lst=expr_lst RPAREN { Tuple (e1::e2::lst) }
-  | LACCOL label=LABEL_ID EGAL e=located(expr) record_lst=other_record_egal RACCOL t_lst=opt_chevr{ Record ((located(LId label), e) :: record_lst, t_lst) }
-  | e=expr POINT label=LABEL_ID t_lst=opt_chevr { Field (e, located(LId label), t_lst) }
+  | LACCOL lbl=located(label) EGAL e=located(expr) record_lst=other_record_egal RACCOL t_lst=opt_chevr{ Record ((lbl, e) :: record_lst, t_lst) }
+  | e=expr POINT lbl=located(label) t_lst=opt_chevr { Field (e, lbl, t_lst) }
   | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
   | vdefinition=vdefinition SEQ expr=located(expr) { Define (vdefinition, expr) }
   | BSLASH pattern=located(pattern) FLECHE expr=located(expr) { Fun (FunctionDefinition (pattern, expr)) }
@@ -134,6 +133,9 @@ expr:
   | FOR var_id=located(VAR_ID) FROM LPAREN e1=located(expr) RPAREN TO LPAREN e2=located(expr) RPAREN LACCOL e3=located(expr) RACCOL { For (var_id, e1, e2, e3) }
   | LPAREN expr=located(expr) RPAREN { expr }
   | LPAREN expr=located(expr) ANNOT ty=located(type_) RPAREN { TypeAnnotation (expr, ty) }
+
+v_id:
+  | var_id=VAR_ID { Id var_id }
 
 opt_chevr:
   | {None}
@@ -152,8 +154,8 @@ expr_lst:
   | VIRGULE expr=located(expr) lst=expr_lst { expr::lst }
 
 opt_else:
-  | { located(Literal (LInt 0)) }
   | ELSE LACCOL expr=located(expr) RACCOL { expr }
+  (* | TODO*)
 
 other_record_egal:
   | { [] }
