@@ -122,9 +122,9 @@ expr:
   | vdefinition=vdefinition SEQ expr=located(expr) { Define (vdefinition, expr) }
   | BSLASH pattern=located(pattern) FLECHE expr=located(expr) { Fun (FunctionDefinition (pattern, expr)) }
   | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
-  | e1=located(expr) op=located(binop) e2=located(expr) { } (* TODO *)
+  | e1=located(expr) op=located(binop) e2=located(expr) { Apply(Apply(Variable(Id(op), None), e1), e2) }
   | MATCH LPAREN expr=located(expr) RPAREN LACCOL branches=branches RACCOL { Case (expr, branches) }
-  | IF LPAREN e1=located(expr) RPAREN THEN LACCOL e2=located(expr) RACCOL opt_else=opt_else { IfThenElse (e1, e2, opt_else) }
+  | IF LPAREN e1=located(expr) RPAREN THEN LACCOL e2=located(expr) RACCOL opt_else=located(opt_else) { IfThenElse (e1, e2, opt_else) }
   | REF expr=located(expr) { Ref expr }
   | e1=located(expr) AFFECT e2=located(expr) { Assign (e1, e2) }
   | LECTURE expr=located(expr) { Read expr }
@@ -154,8 +154,11 @@ expr_lst:
   | VIRGULE expr=located(expr) lst=expr_lst { expr::lst }
 
 opt_else:
+  | lit_else=located(litt_else) { lit_else }
   | ELSE LACCOL expr=located(expr) RACCOL { expr }
-  (* | TODO*)
+
+litt_else:
+  | { Tuple [] }
 
 other_record_egal:
   | { [] }
