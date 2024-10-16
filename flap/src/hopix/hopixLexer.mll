@@ -11,6 +11,13 @@
   let error lexbuf =
     error "lexing" (lex_join lexbuf.lex_start_p lexbuf.lex_curr_p)
 
+  (* Pour vérifier si l'entier fourni est trop grand auquel cas on renvoie une erreur depuis le lexeur *)
+  let verif_int lexbuf n =
+    try
+      let n = Int64.of_string n in
+        INT n
+      with Failure _ ->
+        error lexbuf "Integer literal too large."
 
 }
 
@@ -43,20 +50,13 @@ rule token = parse
   | "##" { next_line_and token lexbuf } (* Pour les commentaires en une ligne on passe juste à la ligne suivante *)
   | "{*" { commentaire 1 lexbuf } (* Commentaires en plusieurs lignes avec {* *} *)
 
-  (* Identificateurs *)
-  (* On est obligés de garder que trois déf. car le lexeur ne peut pas faire la diff.
-    entre les différents identificateurs qui sont tous de forme : "lettre_min alpha_num*" *)
-  | lettre_min alpha_num* { IDENT (Lexing.lexeme lexbuf) } (* Identificateurs *)
-  | lettre_maj alpha_num* { CONSTR_ID (Lexing.lexeme lexbuf) } (* Identificateur de constructeurs de données *)
-  | '`' lettre_min alpha_num* { TYPE_VARIABLE (Lexing.lexeme lexbuf) } (* Identificateur de variables de type *)
-
   (* Littéraux entiers *)
   (* On utilise Int64 de la biblio. d'OCaml comme la consigne nous dit que
     "Les entiers utilisent une représentation binaire sur 64 bits en complément à deux" *)
-  | '-'? digit+ as n { INT (Int64.of_string n) } (* Base décimale *)
-  | "0x" ['0'-'9' 'a'-'f' 'A'-'F']+ as n { INT (Int64.of_string n) } (* Base hexa *)
-  | "0b" ['0' '1']+ as n { INT (Int64.of_string n) } (* Binaire *)
-  | "0o" ['0'-'7']+ as n { INT (Int64.of_string n) } (* Base octale *)
+  | '-'? digit+ as n { verif_int lexbuf n } (* Base décimale *)
+  | "0x" ['0'-'9' 'a'-'f' 'A'-'F']+ as n { verif_int lexbuf n } (* Base hexa *)
+  | "0b" ['0' '1']+ as n { verif_int lexbuf n } (* Binaire *)
+  | "0o" ['0'-'7']+ as n { verif_int lexbuf n } (* Base octale *)
 
   (* Littéraux caractères *)
   | '\'' atom '\'' { CHAR (Lexing.lexeme lexbuf).[1] } (* On prend le 2e caractère comme le premier et le troisième c'est le guillemet simple *)
@@ -124,6 +124,15 @@ rule token = parse
   (* Opérateurs binaires *)
 
   (* TODO : compléter si ambigüité *)
+
+  (* Identificateurs *)
+  (* On est obligés de garder que trois déf. car le lexeur ne peut pas faire la diff.
+    entre les différents identificateurs qui sont tous de forme : "lettre_min alpha_num*"
+    
+    On les met ici sinon les erreurs sont pas attrapées par le lexeur *)
+  | lettre_min alpha_num* { IDENT (Lexing.lexeme lexbuf) } (* Identificateurs *)
+  | lettre_maj alpha_num* { CONSTR_ID (Lexing.lexeme lexbuf) } (* Identificateur de constructeurs de données *)
+  | '`' lettre_min alpha_num* { TYPE_VARIABLE (Lexing.lexeme lexbuf) } (* Identificateur de variables de type *)
 
   (** Lexing error. *)
   | _               { error lexbuf "unexpected character." }

@@ -20,6 +20,7 @@
 
 program:
   | defs=definitions EOF { defs }
+  | error { raise (Failure "Syntax error") }
 
 definitions:
   | def=located(definition) { [def] }
