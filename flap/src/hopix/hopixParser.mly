@@ -56,8 +56,8 @@ fun_def:
   | var_id=located(VAR_ID) pattern=located(pattern) EGAL e=located(expr) { [var_id, None, FunctionDefinition (pattern, e)] }
 
 tdefinition:
-  | opt_bar constr=CONSTR_ID ty_lst=opt_paren_types constr_lst=other_constr { DefineSumType (located(KId constr), ty_lst) :: constr_lst }
-  | LACCOL label=LABEL_ID ANNOT ty=located(type_) record_lst=other_record RACCOL { DefineRecordType (located (LId label), ty) :: record_lst }
+  | opt_bar constr=CONSTR_ID ty_lst=opt_paren_types constr_lst=other_constr { DefineSumType (((KId constr), ty_lst) :: constr_lst) }
+  | LACCOL label=LABEL_ID ANNOT ty=located(type_) record_lst=other_record RACCOL { DefineRecordType (((LId label), ty) :: record_lst) }
 
 opt_bar:
   | { [] }
@@ -69,7 +69,7 @@ opt_paren_types:
 
 types:
   | t=located(type_) { [t] }
-  | t=type_ VIRGULE lst=types { t :: lst }
+  | t=located(type_) VIRGULE lst=types { t :: lst }
 
 other_constr:
   | { [] }
@@ -183,13 +183,16 @@ pattern:
   | LPAREN RPAREN { PTuple [] }
   | LPAREN pattern=located(pattern) lst=pattern_lst RPAREN { PTuple (pattern::lst) }
   | pattern=located(pattern) ANNOT ty=located(type_) { PTypeAnnotation (pattern, ty) }
-  | entier=located(INT) { located(PLiteral (LInt entier)) }
-  | ch=located(CHAR) { located(PLiteral (LChar ch)) }
-  | str=located(STRING) { located(PLiteral (LString str)) }
+  | lit=located(literal) { PLiteral literal }
   | constr=CONSTR_ID t_lst=opt_chevr e_lst=opt_parent_pattern { PTaggedValue (located(KId constr), t_lst, e_lst) }
   | LACCOL label=LABEL_ID EGAL pattern=located(pattern) record_lst=other_record_pattern RACCOL t_lst=opt_chevr { PRecord ((located(LId label), pattern) :: record_lst, t_lst) }
   | p1=located(pattern) DISJONCT p2=located(pattern) { POr [p1; p2] }
   | p1=located(pattern) CONJONCT p2=located(pattern) { PAnd [p1; p2] }
+
+literal:
+  | entier=INT { LInt entier }
+  | ch=CHAR { LChar ch }
+  | str=STRING { LString str }
 
 opt_parent_pattern:
   | { [] }
