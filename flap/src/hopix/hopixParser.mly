@@ -79,11 +79,11 @@ types:
 
 other_constr:
   | { [] }
-  | DISJONCT constr=CONSTR_ID ty_lst=opt_paren_types constr_lst=other_constr { (located(KId constr), ty_lst) :: constr_lst }
+  | DISJONCT constr=located(constr_id) ty_lst=opt_paren_types constr_lst=other_constr { (constr, ty_lst) :: constr_lst }
 
 other_record:
   | { [] }
-  | VIRGULE label=LABEL_ID ANNOT ty=located(type_) record_lst=other_record { (located (LId label), ty) :: record_lst }
+  | VIRGULE lbl=located(label) ANNOT ty=located(type_) record_lst=other_record { (lbl, ty) :: record_lst }
 
 type_:
   | t_con=TYPE_CON ty_lst=opt_chevr_types { TyCon (TCon t_con, ty_lst) }
@@ -141,7 +141,7 @@ opt_chevr:
 
 opt_types:
   | { [] }
-  | types { types }
+  | t_lst=types { t_lst }
 
 opt_parent_expr:
   | { [] }
@@ -157,7 +157,7 @@ opt_else:
 
 other_record_egal:
   | { [] }
-  | VIRGULE label=LABEL_ID EGAL ty=located(type_) record_lst=other_record_egal { (located (LId label), ty) :: record_lst }
+  | VIRGULE lbl=located(label) EGAL ty=located(type_) record_lst=other_record_egal { (lbl, ty) :: record_lst }
 
 
 %inline binop:
@@ -189,17 +189,20 @@ pattern:
   | LPAREN RPAREN { PTuple [] }
   | LPAREN pattern=located(pattern) lst=pattern_lst RPAREN { PTuple (pattern::lst) }
   | pattern=located(pattern) ANNOT ty=located(type_) { PTypeAnnotation (pattern, ty) }
-  | entier=located(INT) { PLiteral (LInt entier) }
-  | ch=located(CHAR) { PLiteral (LChar ch) }
-  | str=located(STRING) { PLiteral (LString str) }
   | constr=located(constr_id) t_lst=opt_chevr e_lst=opt_parent_pattern { PTaggedValue (constr, t_lst, e_lst) }
   | LACCOL lbl=located(label) EGAL pattern=located(pattern) record_lst=other_record_pattern RACCOL t_lst=opt_chevr { PRecord ((lbl, pattern) :: record_lst, t_lst) }
+  | lit=located(literal) { PLiteral lit }
   | p1=located(pattern) DISJONCT p2=located(pattern) { POr [p1; p2] }
   | p1=located(pattern) CONJONCT p2=located(pattern) { PAnd [p1; p2] }
 
+literal:
+  | entier=INT { LInt entier }
+  | ch=CHAR { LChar ch }
+  | str=STRING { LString str }
+
 opt_parent_pattern:
   | { [] }
-  | LPAREN p=pattern lst=pattern_lst RPAREN { p :: lst }
+  | LPAREN p=located(pattern) lst=pattern_lst RPAREN { p :: lst }
 
 pattern_lst:
   | { [] }
@@ -207,7 +210,7 @@ pattern_lst:
 
 other_record_pattern:
  | { [] }
- | VIRGULE label=LABEL_ID EGAL pattern=located(pattern) record_lst=other_record_pattern { (located (LId label), pattern) :: record_lst }
+ | VIRGULE lbl=located(label) EGAL pattern=located(pattern) record_lst=other_record_pattern { (lbl, pattern) :: record_lst }
 
 %inline located(X): x=X {
   Position.with_poss $startpos $endpos x
