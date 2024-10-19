@@ -1,7 +1,6 @@
 %{ (* -*- tuareg -*- *)
 
   open HopixAST
-  open Position
 
 
 %}
@@ -15,6 +14,10 @@
 %token<char> CHAR
 
 %start<HopixAST.t> program
+
+%left PLUS MOINS SEQ ANNOT FLECHE
+%right FOIS DIV IDENT INT CHAR STRING
+%nonassoc IF MATCH WHILE DO FOR  
 
 %%
 
@@ -48,11 +51,6 @@ type_definition:
 
 ident:
   | id = IDENT { Id id }
-
-vdefinition:
-  | LET var_id=located(ident) EGAL e=located(expr) { SimpleValue (var_id, None, e) }
-  | LET var_id=located(ident) ANNOT t_scheme=located(type_scheme) EGAL e=located(expr) { SimpleValue (var_id, Some (t_scheme), e) }
-  | FUN fun_def=fun_def lst=and_fun_def { RecFunctions(fun_def :: lst) }
 
 and_fun_def:
   | { [] }
@@ -125,8 +123,7 @@ expr:
   | LPAREN e1=located(expr) VIRGULE e2=located(expr) lst=expr_lst RPAREN { Tuple (e1::e2::lst) }
   | LACCOL lbl=located(label) EGAL e=located(expr) record_lst=other_record_egal RACCOL t_lst=opt_chevr{ Record ((lbl, e) :: record_lst, t_lst) }
   | e=located(expr) POINT lbl=located(label) t_lst=opt_chevr { Field (e, lbl, t_lst) }
-  | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
-  | vdefinition=vdefinition SEQ expr=located(expr) { Define (vdefinition, expr) }
+  | e1=located(expr) SEQ e2=located(expr) { Sequence (e1 :: [e2]) }
   | BSLASH pattern=located(pattern) FLECHE expr=located(expr) { Fun (FunctionDefinition (pattern, expr)) }
   | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
   | apply_binop=located(apply_binop) e2=located(expr) { Apply (apply_binop, e2) }
@@ -140,6 +137,11 @@ expr:
   | FOR var_id=located(ident) FROM LPAREN e1=located(expr) RPAREN TO LPAREN e2=located(expr) RPAREN LACCOL e3=located(expr) RACCOL { For (var_id, e1, e2, e3) }
   | LPAREN expr=expr RPAREN { expr }
   | LPAREN expr=located(expr) ANNOT ty=located(type_) RPAREN { TypeAnnotation (expr, ty) }
+
+vdefinition:
+  | LET var_id=located(ident) EGAL e=located(expr) { SimpleValue (var_id, None, e) }
+  | LET var_id=located(ident) ANNOT t_scheme=located(type_scheme) EGAL e=located(expr) { SimpleValue (var_id, Some (t_scheme), e) }
+  | FUN fun_def=fun_def lst=and_fun_def { RecFunctions(fun_def :: lst) }
 
 apply_binop:
   | expr=located(expr) variable_op=located(variable_op) { Apply (variable_op, expr) }
@@ -195,11 +197,11 @@ other_record_egal:
   | EST_SUP { "`>?`" }
 
 branches:
-  | opt_bar branche=located(branch) lst=branch_lst { branche::lst }
+  | opt_bar branche=located(branch) lst=branch_lst { branche ::lst }
 
 branch_lst:
   | { [] }
-  | BRANCHE branche=located(branch) lst=branch_lst { branche::lst }
+  | BRANCHE branche=located(branch) lst=branch_lst { branche :: lst }
 
 branch:
   | pattern=located(pattern) FLECHE expr=located(expr) { Branch (pattern, expr) }
@@ -208,7 +210,7 @@ pattern:
   | var_id=located(ident) { PVariable var_id }
   | UNIV { PWildcard }
   | LPAREN RPAREN { PTuple [] }
-  | LPAREN pattern=located(pattern) lst=pattern_lst RPAREN { PTuple (pattern::lst) }
+  | LPAREN pattern=located(pattern) lst=pattern_lst RPAREN { PTuple (pattern :: lst) }
   | pattern=located(pattern) ANNOT ty=located(type_) { PTypeAnnotation (pattern, ty) }
   | constr=located(constr_id) t_lst=opt_chevr e_lst=opt_parent_pattern { PTaggedValue (constr, t_lst, e_lst) }
   | LACCOL lbl=located(label) EGAL pattern=located(pattern) record_lst=other_record_pattern RACCOL t_lst=opt_chevr { PRecord ((lbl, pattern) :: record_lst, t_lst) }

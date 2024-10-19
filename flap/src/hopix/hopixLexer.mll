@@ -31,13 +31,10 @@ let lettre_min = ['a'-'z']
 let lettre_maj = ['A'-'Z']
 let alpha_num = lettre_min | lettre_maj | digit | '_'
 
-let atom = (['\000'-'\038' '\040'-'\255'] (* On exclut le guillemet simple ici *)
-            | "\\x" ['0'-'9' 'a'-'f' 'A'-'F'] ['0'-'9' 'a'-'f' 'A'-'F']
-            | '\\' | '\'' | '\n' | '\t' | '\b' | '\r')
-
-let atom_ss_guil_double = (['\000'-'\033' '\035'-'\038' '\040'-'\255'] (* On exclut les guill. simples & double ici *)
-            | "\\x" ['0'-'9' 'a'-'f' 'A'-'F'] ['0'-'9' 'a'-'f' 'A'-'F']
-            | '\\' | '\'' | '\n' | '\t' | '\b' | '\r')
+let atom = ['\000'-'\038' '\040'-'\255'] 
+            | '\\' ( ['0'-'1'] digit digit | '2' ['0'-'5'] ['0'-'5'] )
+            | "\\0x" ['0'-'9' 'a'-'f' 'A'-'F'] ['0'-'9' 'a'-'f' 'A'-'F']
+            | '\\' ['\\' '\'' 'n' 't' 'b' 'r']
 
 rule token = parse
   (** Layout *)
@@ -59,10 +56,25 @@ rule token = parse
   | "0o" ['0'-'7']+ as n { verif_int lexbuf n } (* Base octale *)
 
   (* Littéraux caractères *)
-  | '\'' atom '\'' { CHAR (Lexing.lexeme lexbuf).[1] } (* On prend le 2e caractère comme le premier et le troisième c'est le guillemet simple *)
-
+  | '\'' (atom as c) '\'' {
+    let char_value = 
+      try Scanf.sscanf c "\\%c" (fun c -> match c with
+        | 'n' -> '\n'
+        | 't' -> '\t'
+        | 'b' -> '\b'
+        | 'r' -> '\r'
+        | '\\' -> '\\'
+        | '\'' -> '\''
+        | _ -> error lexbuf "Invalid escape sequence")
+      with _ -> 
+        if String.length c = 1 then c.[0]
+        else error lexbuf "Invalid character literal"
+    in
+    CHAR char_value
+    }
+    
   (* Littéraux chaînes de caractères *)
-  | '"' (atom_ss_guil_double | '\'' | '\"')* '"' { STRING (Lexing.lexeme lexbuf) }
+  | '"' (atom | '\'' | '\"')* '"' { STRING (Lexing.lexeme lexbuf) }
 
   (* Mots-clés *)
   | "type" { TYPE }
