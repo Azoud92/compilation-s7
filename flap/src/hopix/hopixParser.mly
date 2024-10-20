@@ -7,7 +7,7 @@
 
 %token EOF
 %token TYPE EXTERN LET FUN AND MATCH IF THEN ELSE REF WHILE DO UNTIL FOR FROM TO
-%token LCHEVRON RCHEVRON LPAREN RPAREN VIRGULE LECTURE EGAL FLECHE UPLET AFFECT ANNOT UNIV DISJONCT CONJONCT BRANCHE LACCOL RACCOL LCROCH RCROCH SEQ BSLASH POINT
+%token LCHEVRON RCHEVRON LPAREN RPAREN VIRGULE LECTURE EGAL FLECHE UPLET AFFECT ANNOT UNIV DISJONCT CONJONCT BRANCHE LACCOL RACCOL LCROCH RCROCH SEQ BSLASH POINT LOCADEF
 %token PLUS MOINS FOIS DIV COMP_AND COMP_OR EST_EGAL EST_INF_EGAL EST_SUP_EGAL EST_INF EST_SUP
 %token<string> IDENT CONSTR_ID TYPE_VARIABLE STRING
 %token<int64> INT
@@ -15,9 +15,11 @@
 
 %start<HopixAST.t> program
 
-%left PLUS MOINS SEQ ANNOT FLECHE
-%right FOIS DIV IDENT INT CHAR STRING
-%nonassoc IF MATCH WHILE DO FOR  
+%left PLUS MOINS
+%left FOIS DIV
+
+%right FLECHE
+%left REF
 
 %%
 
@@ -123,7 +125,8 @@ expr:
   | LPAREN e1=located(expr) VIRGULE e2=located(expr) lst=expr_lst RPAREN { Tuple (e1::e2::lst) }
   | LACCOL lbl=located(label) EGAL e=located(expr) record_lst=other_record_egal RACCOL t_lst=opt_chevr{ Record ((lbl, e) :: record_lst, t_lst) }
   | e=located(expr) POINT lbl=located(label) t_lst=opt_chevr { Field (e, lbl, t_lst) }
-  | e1=located(expr) SEQ e2=located(expr) { Sequence (e1 :: [e2]) }
+  | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
+  | vdef=vdefinition LOCADEF expr=located(expr) { Define (vdef, expr) }
   | BSLASH pattern=located(pattern) FLECHE expr=located(expr) { Fun (FunctionDefinition (pattern, expr)) }
   | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
   | apply_binop=located(apply_binop) e2=located(expr) { Apply (apply_binop, e2) }
@@ -196,8 +199,12 @@ other_record_egal:
   | EST_INF { "`<?`" }
   | EST_SUP { "`>?`" }
 
+opt_bar_branch:
+  | { [] }
+  | BRANCHE { [] }
+
 branches:
-  | opt_bar branche=located(branch) lst=branch_lst { branche ::lst }
+  | opt_bar_branch branche=located(branch) lst=branch_lst { branche :: lst }
 
 branch_lst:
   | { [] }

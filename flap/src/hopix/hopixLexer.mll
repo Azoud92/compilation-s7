@@ -31,10 +31,19 @@ let lettre_min = ['a'-'z']
 let lettre_maj = ['A'-'Z']
 let alpha_num = lettre_min | lettre_maj | digit | '_'
 
-let atom = ['\000'-'\038' '\040'-'\255'] 
-            | '\\' ( ['0'-'1'] digit digit | '2' ['0'-'5'] ['0'-'5'] )
-            | "\\0x" ['0'-'9' 'a'-'f' 'A'-'F'] ['0'-'9' 'a'-'f' 'A'-'F']
-            | '\\' ['\\' '\'' 'n' 't' 'b' 'r']
+let atom = ['\000' - '\038' '\040' - '\255']
+          | '\\' ( ['0' - '1'] digit digit
+                  | '2' ['0' - '4'] digit
+                  | "25" ['0' - '5'])
+          | "\\0x" ['0'-'9' 'a'-'f' 'A'-'F'] ['0'-'9' 'a'-'f' 'A'-'F']
+          | '\\' ['\\' '\'' 'n' 't' 'b' 'r']
+
+let atom_ss_guill_double = ['\000' - '\033' '\035' - '\038' '\040' - '\255']
+          | '\\' ( ['0' - '1'] digit digit
+                  | '2' ['0' - '4'] digit
+                  | "25" ['0' - '5'])
+          | "\\0x" ['0'-'9' 'a'-'f' 'A'-'F'] ['0'-'9' 'a'-'f' 'A'-'F']
+          | '\\' ['\\' '\'' 'n' 't' 'b' 'r']
 
 rule token = parse
   (** Layout *)
@@ -56,25 +65,28 @@ rule token = parse
   | "0o" ['0'-'7']+ as n { verif_int lexbuf n } (* Base octale *)
 
   (* Littéraux caractères *)
+  (*
   | '\'' (atom as c) '\'' {
-    let char_value = 
-      try Scanf.sscanf c "\\%c" (fun c -> match c with
-        | 'n' -> '\n'
-        | 't' -> '\t'
-        | 'b' -> '\b'
-        | 'r' -> '\r'
-        | '\\' -> '\\'
-        | '\'' -> '\''
-        | _ -> error lexbuf "Invalid escape sequence")
-      with _ -> 
-        if String.length c = 1 then c.[0]
-        else error lexbuf "Invalid character literal"
-    in
-    CHAR char_value
-    }
+    if String.length c = 1 then CHAR c.[0]
+    else (
+      if String.length c > 2 && String.sub c 0 3 = "\\0x"
+      then CHAR (Scanf.sscanf c "\\0x%x" (fun x -> Char.chr x))
+      else CHAR (Scanf.unescaped c).[0])
+  }
+  *)
+  | '\'' (atom as c) '\'' {
+    if String.length c = 1 then CHAR c.[0]
+    else (
+      let res = Str.global_replace (Str.regexp "\\\\0x") "\\\\x" c in
+      CHAR (Scanf.unescaped res).[0])
+  }
     
   (* Littéraux chaînes de caractères *)
-  | '"' (atom | '\'' | '\"')* '"' { STRING (Lexing.lexeme lexbuf) }
+  | '"' ((atom_ss_guill_double | '\'' | '\\' '"' )* as s) '"' {
+    let res = Str.global_replace (Str.regexp "\\\\0x") "\\\\x" s in
+    STRING (Scanf.unescaped res)
+   }
+  | '"' ((atom_ss_guill_double | '\'' | '\\' '"' )* as s) { error lexbuf "Unterminated string." }
 
   (* Mots-clés *)
   | "type" { TYPE }
@@ -129,6 +141,7 @@ rule token = parse
   | ']' { RCROCH }
   | '.' { POINT }
   | ';' { SEQ } (* Pour les séquencements *)
+  | ';' { LOCADEF } (* Pour les définitions locales *)
   | '{' { LACCOL }
   | '}' { RACCOL }
   | '\\' { BSLASH }
