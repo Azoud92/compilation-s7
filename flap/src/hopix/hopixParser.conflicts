@@ -1,70 +1,66 @@
 
-** Conflict (shift/reduce) in state 265.
-** Tokens involved: LET FUN
-** The following explanations concentrate on token LET.
+** Conflict (shift/reduce) in state 268.
+** Token involved: SEQ
 ** This state is reached from program after reading:
 
-LET ident ANNOT type_scheme EGAL expr
+LET ident EGAL LET ident ANNOT type_scheme EGAL expr
 
 ** The derivations that appear below have the following common factor:
 ** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
 
 program 
 definitions EOF 
-(?)
-
-** In state 265, looking ahead at LET, shifting is permitted
-** because of the following sub-derivation:
-
-definition 
-vdefinition 
-LET ident ANNOT type_scheme EGAL expr 
-                                 expr expr 
-                                      vdefinition LOCADEF expr 
-                                      . LET ident EGAL expr 
-
-** In state 265, looking ahead at LET, reducing production
-** vdefinition -> LET ident ANNOT type_scheme EGAL expr
-** is permitted because of the following sub-derivation:
-
-definition definitions // lookahead token appears because definitions can begin with LET
-vdefinition // lookahead token is inherited
-LET ident ANNOT type_scheme EGAL expr . 
-
-** Conflict (shift/reduce) in state 261.
-** Tokens involved: LET FUN
-** The following explanations concentrate on token LET.
-** This state is reached from program after reading:
-
-LET ident EGAL expr
-
-** The derivations that appear below have the following common factor:
-** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
-
-program 
-definitions EOF 
-(?)
-
-** In state 261, looking ahead at LET, shifting is permitted
-** because of the following sub-derivation:
-
 definition 
 vdefinition 
 LET ident EGAL expr 
-               expr expr 
-                    vdefinition LOCADEF expr 
-                    . LET ident EGAL expr 
+               (?)
 
-** In state 261, looking ahead at LET, reducing production
+** In state 268, looking ahead at SEQ, shifting is permitted
+** because of the following sub-derivation:
+
+vdefinition SEQ expr 
+LET ident ANNOT type_scheme EGAL expr 
+                                 expr . SEQ expr 
+
+** In state 268, looking ahead at SEQ, reducing production
+** vdefinition -> LET ident ANNOT type_scheme EGAL expr
+** is permitted because of the following sub-derivation:
+
+vdefinition SEQ expr // lookahead token appears
+LET ident ANNOT type_scheme EGAL expr . 
+
+** Conflict (shift/reduce) in state 264.
+** Token involved: SEQ
+** This state is reached from program after reading:
+
+LET ident EGAL LET ident EGAL expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 264, looking ahead at SEQ, shifting is permitted
+** because of the following sub-derivation:
+
+vdefinition SEQ expr 
+LET ident EGAL expr 
+               expr . SEQ expr 
+
+** In state 264, looking ahead at SEQ, reducing production
 ** vdefinition -> LET ident EGAL expr
 ** is permitted because of the following sub-derivation:
 
-definition definitions // lookahead token appears because definitions can begin with LET
-vdefinition // lookahead token is inherited
+vdefinition SEQ expr // lookahead token appears
 LET ident EGAL expr . 
 
-** Conflict (shift/reduce) in state 255.
-** Tokens involved: WHILE STRING SEQ POINT MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** Conflict (shift/reduce) in state 258.
+** Tokens involved: WHILE STRING SEQ POINT MATCH LPAREN LECTURE LACCOL INT IF IDENT FOR EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
 ** The following explanations concentrate on token WHILE.
 ** This state is reached from program after reading:
 
@@ -80,21 +76,21 @@ vdefinition
 LET ident EGAL expr 
                (?)
 
-** In state 255, looking ahead at WHILE, reducing production
+** In state 258, looking ahead at WHILE, reducing production
 ** expr -> REF expr
 ** is permitted because of the following sub-derivation:
 
 expr expr // lookahead token appears because expr can begin with WHILE
 REF expr . 
 
-** In state 255, looking ahead at WHILE, shifting is permitted
+** In state 258, looking ahead at WHILE, shifting is permitted
 ** because of the following sub-derivation:
 
 REF expr 
     expr expr 
          . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
 
-** Conflict (shift/reduce) in state 230.
+** Conflict (shift/reduce) in state 233.
 ** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
 ** The following explanations concentrate on token WHILE.
 ** This state is reached from program after reading:
@@ -111,90 +107,86 @@ vdefinition
 LET ident EGAL expr 
                (?)
 
-** In state 230, looking ahead at WHILE, reducing production
+** In state 233, looking ahead at WHILE, reducing production
 ** expr -> LECTURE expr
 ** is permitted because of the following sub-derivation:
 
 expr expr // lookahead token appears because expr can begin with WHILE
 LECTURE expr . 
 
-** In state 230, looking ahead at WHILE, shifting is permitted
+** In state 233, looking ahead at WHILE, shifting is permitted
 ** because of the following sub-derivation:
 
 LECTURE expr 
         expr expr 
              . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
 
-** Conflict (shift/reduce) in state 203.
-** Tokens involved: LET FUN
-** The following explanations concentrate on token LET.
+** Conflict (shift/reduce) in state 206.
+** Token involved: SEQ
 ** This state is reached from program after reading:
 
-FUN ident pattern EGAL expr
+LET ident EGAL FUN ident pattern EGAL expr
 
 ** The derivations that appear below have the following common factor:
 ** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
 
 program 
 definitions EOF 
-(?)
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
 
-** In state 203, looking ahead at LET, reducing production
+** In state 206, looking ahead at SEQ, shifting is permitted
+** because of the following sub-derivation:
+
+vdefinition SEQ expr 
+FUN fun_def and_fun_def 
+    ident pattern EGAL expr 
+                       expr . SEQ expr 
+
+** In state 206, looking ahead at SEQ, reducing production
 ** fun_def -> ident pattern EGAL expr
 ** is permitted because of the following sub-derivation:
 
-definition definitions // lookahead token appears because definitions can begin with LET
-vdefinition // lookahead token is inherited
+vdefinition SEQ expr // lookahead token appears
 FUN fun_def and_fun_def // lookahead token is inherited because and_fun_def can vanish
     ident pattern EGAL expr . 
 
-** In state 203, looking ahead at LET, shifting is permitted
-** because of the following sub-derivation:
-
-definition 
-vdefinition 
-FUN fun_def and_fun_def 
-    ident pattern EGAL expr 
-                       expr expr 
-                            vdefinition LOCADEF expr 
-                            . LET ident EGAL expr 
-
-** Conflict (shift/reduce) in state 197.
-** Tokens involved: LET FUN
-** The following explanations concentrate on token LET.
+** Conflict (shift/reduce) in state 200.
+** Token involved: SEQ
 ** This state is reached from program after reading:
 
-FUN ANNOT type_scheme ident pattern EGAL expr
+LET ident EGAL FUN ANNOT type_scheme ident pattern EGAL expr
 
 ** The derivations that appear below have the following common factor:
 ** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
 
 program 
 definitions EOF 
-(?)
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
 
-** In state 197, looking ahead at LET, reducing production
+** In state 200, looking ahead at SEQ, shifting is permitted
+** because of the following sub-derivation:
+
+vdefinition SEQ expr 
+FUN fun_def and_fun_def 
+    ANNOT type_scheme ident pattern EGAL expr 
+                                         expr . SEQ expr 
+
+** In state 200, looking ahead at SEQ, reducing production
 ** fun_def -> ANNOT type_scheme ident pattern EGAL expr
 ** is permitted because of the following sub-derivation:
 
-definition definitions // lookahead token appears because definitions can begin with LET
-vdefinition // lookahead token is inherited
+vdefinition SEQ expr // lookahead token appears
 FUN fun_def and_fun_def // lookahead token is inherited because and_fun_def can vanish
     ANNOT type_scheme ident pattern EGAL expr . 
 
-** In state 197, looking ahead at LET, shifting is permitted
-** because of the following sub-derivation:
-
-definition 
-vdefinition 
-FUN fun_def and_fun_def 
-    ANNOT type_scheme ident pattern EGAL expr 
-                                         expr expr 
-                                              vdefinition LOCADEF expr 
-                                              . LET ident EGAL expr 
-
-** Conflict (shift/reduce) in state 181.
-** Tokens involved: WHILE STRING SEQ POINT MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** Conflict (shift/reduce) in state 184.
+** Tokens involved: WHILE STRING SEQ POINT MATCH LPAREN LECTURE LACCOL INT IF IDENT FOR EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
 ** The following explanations concentrate on token WHILE.
 ** This state is reached from program after reading:
 
@@ -210,52 +202,21 @@ vdefinition
 LET ident EGAL expr 
                (?)
 
-** In state 181, looking ahead at WHILE, reducing production
+** In state 184, looking ahead at WHILE, reducing production
 ** expr -> BSLASH pattern FLECHE expr
 ** is permitted because of the following sub-derivation:
 
 expr expr // lookahead token appears because expr can begin with WHILE
 BSLASH pattern FLECHE expr . 
 
-** In state 181, looking ahead at WHILE, shifting is permitted
+** In state 184, looking ahead at WHILE, shifting is permitted
 ** because of the following sub-derivation:
 
 BSLASH pattern FLECHE expr 
                       expr expr 
                            . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
 
-** Conflict (shift/reduce) in state 177.
-** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
-** The following explanations concentrate on token WHILE.
-** This state is reached from program after reading:
-
-LET ident EGAL apply_binop expr
-
-** The derivations that appear below have the following common factor:
-** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
-
-program 
-definitions EOF 
-definition 
-vdefinition 
-LET ident EGAL expr 
-               (?)
-
-** In state 177, looking ahead at WHILE, reducing production
-** expr -> apply_binop expr
-** is permitted because of the following sub-derivation:
-
-expr expr // lookahead token appears because expr can begin with WHILE
-apply_binop expr . 
-
-** In state 177, looking ahead at WHILE, shifting is permitted
-** because of the following sub-derivation:
-
-apply_binop expr 
-            expr expr 
-                 . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
-
-** Conflict (shift/reduce) in state 170.
+** Conflict (shift/reduce) in state 175.
 ** Token involved: LPAREN
 ** This state is reached from program after reading:
 
@@ -271,7 +232,7 @@ vdefinition
 LET ident EGAL expr 
                (?)
 
-** In state 170, looking ahead at LPAREN, reducing production
+** In state 175, looking ahead at LPAREN, reducing production
 ** opt_parent_expr ->
 ** is permitted because of the following sub-derivation:
 
@@ -279,13 +240,13 @@ expr expr // lookahead token appears because expr can begin with LPAREN
 constr_id opt_chevr opt_parent_expr // lookahead token is inherited
                     . 
 
-** In state 170, looking ahead at LPAREN, shifting is permitted
+** In state 175, looking ahead at LPAREN, shifting is permitted
 ** because of the following sub-derivation:
 
 constr_id opt_chevr opt_parent_expr 
                     . LPAREN expr expr_lst RPAREN 
 
-** Conflict (shift/reduce) in state 168.
+** Conflict (shift/reduce) in state 173.
 ** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
 ** The following explanations concentrate on token WHILE.
 ** This state is reached from program after reading:
@@ -302,21 +263,21 @@ vdefinition
 LET ident EGAL expr 
                (?)
 
-** In state 168, looking ahead at WHILE, reducing production
+** In state 173, looking ahead at WHILE, reducing production
 ** expr -> expr expr
 ** is permitted because of the following sub-derivation:
 
 expr expr // lookahead token appears because expr can begin with WHILE
 expr expr . 
 
-** In state 168, looking ahead at WHILE, shifting is permitted
+** In state 173, looking ahead at WHILE, shifting is permitted
 ** because of the following sub-derivation:
 
 expr expr 
      expr expr 
           . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
 
-** Conflict (shift/reduce) in state 165.
+** Conflict (shift/reduce) in state 172.
 ** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
 ** The following explanations concentrate on token WHILE.
 ** This state is reached from program after reading:
@@ -333,21 +294,362 @@ vdefinition
 LET ident EGAL expr 
                (?)
 
-** In state 165, looking ahead at WHILE, reducing production
+** In state 172, looking ahead at WHILE, reducing production
 ** expr -> expr AFFECT expr
 ** is permitted because of the following sub-derivation:
 
 expr expr // lookahead token appears because expr can begin with WHILE
 expr AFFECT expr . 
 
-** In state 165, looking ahead at WHILE, shifting is permitted
+** In state 172, looking ahead at WHILE, shifting is permitted
 ** because of the following sub-derivation:
 
 expr AFFECT expr 
             expr expr 
                  . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
 
-** Conflict (shift/reduce) in state 149.
+** Conflict (shift/reduce) in state 170.
+** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr COMP_AND expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 170, looking ahead at WHILE, reducing production
+** expr -> expr COMP_AND expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr COMP_AND expr . 
+
+** In state 170, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr COMP_AND expr 
+              expr expr 
+                   . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 168.
+** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr COMP_OR expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 168, looking ahead at WHILE, reducing production
+** expr -> expr COMP_OR expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr COMP_OR expr . 
+
+** In state 168, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr COMP_OR expr 
+             expr expr 
+                  . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 166.
+** Tokens involved: WHILE STRING SEQ POINT MATCH LPAREN LECTURE LACCOL INT IF IDENT FOR EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr DIV expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 166, looking ahead at WHILE, reducing production
+** expr -> expr DIV expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr DIV expr . 
+
+** In state 166, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr DIV expr 
+         expr expr 
+              . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 164.
+** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr EST_EGAL expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 164, looking ahead at WHILE, reducing production
+** expr -> expr EST_EGAL expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr EST_EGAL expr . 
+
+** In state 164, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr EST_EGAL expr 
+              expr expr 
+                   . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 162.
+** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr EST_INF expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 162, looking ahead at WHILE, reducing production
+** expr -> expr EST_INF expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr EST_INF expr . 
+
+** In state 162, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr EST_INF expr 
+             expr expr 
+                  . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 160.
+** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr EST_INF_EGAL expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 160, looking ahead at WHILE, reducing production
+** expr -> expr EST_INF_EGAL expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr EST_INF_EGAL expr . 
+
+** In state 160, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr EST_INF_EGAL expr 
+                  expr expr 
+                       . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 158.
+** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr EST_SUP expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 158, looking ahead at WHILE, reducing production
+** expr -> expr EST_SUP expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr EST_SUP expr . 
+
+** In state 158, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr EST_SUP expr 
+             expr expr 
+                  . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 156.
+** Tokens involved: WHILE STRING SEQ POINT MATCH LPAREN LECTURE LACCOL INT IF IDENT FOR EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr MOINS expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 156, looking ahead at WHILE, reducing production
+** expr -> expr MOINS expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr MOINS expr . 
+
+** In state 156, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr MOINS expr 
+           expr expr 
+                . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 154.
+** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr EST_SUP_EGAL expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 154, looking ahead at WHILE, reducing production
+** expr -> expr EST_SUP_EGAL expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr EST_SUP_EGAL expr . 
+
+** In state 154, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr EST_SUP_EGAL expr 
+                  expr expr 
+                       . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 152.
+** Tokens involved: WHILE STRING SEQ POINT MATCH LPAREN LECTURE LACCOL INT IF IDENT FOR EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr FOIS expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 152, looking ahead at WHILE, reducing production
+** expr -> expr FOIS expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr FOIS expr . 
+
+** In state 152, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr FOIS expr 
+          expr expr 
+               . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 150.
+** Tokens involved: WHILE STRING SEQ POINT MATCH LPAREN LECTURE LACCOL INT IF IDENT FOR EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
+** The following explanations concentrate on token WHILE.
+** This state is reached from program after reading:
+
+LET ident EGAL expr PLUS expr
+
+** The derivations that appear below have the following common factor:
+** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
+
+program 
+definitions EOF 
+definition 
+vdefinition 
+LET ident EGAL expr 
+               (?)
+
+** In state 150, looking ahead at WHILE, reducing production
+** expr -> expr PLUS expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr PLUS expr . 
+
+** In state 150, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+expr PLUS expr 
+          expr expr 
+               . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** Conflict (shift/reduce) in state 145.
 ** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
 ** The following explanations concentrate on token WHILE.
 ** This state is reached from program after reading:
@@ -364,26 +666,26 @@ vdefinition
 LET ident EGAL expr 
                (?)
 
-** In state 149, looking ahead at WHILE, reducing production
-** expr -> expr SEQ expr
-** is permitted because of the following sub-derivation:
-
-expr expr // lookahead token appears because expr can begin with WHILE
-expr SEQ expr . 
-
-** In state 149, looking ahead at WHILE, shifting is permitted
+** In state 145, looking ahead at WHILE, shifting is permitted
 ** because of the following sub-derivation:
 
 expr SEQ expr 
          expr expr 
               . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
 
-** Conflict (shift/reduce) in state 147.
+** In state 145, looking ahead at WHILE, reducing production
+** expr -> expr SEQ expr
+** is permitted because of the following sub-derivation:
+
+expr expr // lookahead token appears because expr can begin with WHILE
+expr SEQ expr . 
+
+** Conflict (shift/reduce) in state 143.
 ** Tokens involved: WHILE STRING SEQ REF POINT PLUS MOINS MATCH LPAREN LET LECTURE LACCOL INT IF IDENT FUN FOR FOIS EST_SUP_EGAL EST_SUP EST_INF_EGAL EST_INF EST_EGAL DO DIV CONSTR_ID COMP_OR COMP_AND CHAR BSLASH AFFECT
 ** The following explanations concentrate on token WHILE.
 ** This state is reached from program after reading:
 
-LET ident EGAL vdefinition LOCADEF expr
+LET ident EGAL vdefinition SEQ expr
 
 ** The derivations that appear below have the following common factor:
 ** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
@@ -395,21 +697,21 @@ vdefinition
 LET ident EGAL expr 
                (?)
 
-** In state 147, looking ahead at WHILE, reducing production
-** expr -> vdefinition LOCADEF expr
+** In state 143, looking ahead at WHILE, shifting is permitted
+** because of the following sub-derivation:
+
+vdefinition SEQ expr 
+                expr expr 
+                     . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
+
+** In state 143, looking ahead at WHILE, reducing production
+** expr -> vdefinition SEQ expr
 ** is permitted because of the following sub-derivation:
 
 expr expr // lookahead token appears because expr can begin with WHILE
-vdefinition LOCADEF expr . 
+vdefinition SEQ expr . 
 
-** In state 147, looking ahead at WHILE, shifting is permitted
-** because of the following sub-derivation:
-
-vdefinition LOCADEF expr 
-                    expr expr 
-                         . WHILE LPAREN expr RPAREN LACCOL expr RACCOL 
-
-** Conflict (shift/reduce) in state 106.
+** Conflict (shift/reduce) in state 102.
 ** Token involved: FLECHE
 ** This state is reached from program after reading:
 
@@ -425,21 +727,21 @@ vdefinition
 LET ident EGAL expr 
                (?)
 
-** In state 106, looking ahead at FLECHE, reducing production
+** In state 102, looking ahead at FLECHE, reducing production
 ** pattern -> pattern ANNOT type_
 ** is permitted because of the following sub-derivation:
 
 BSLASH pattern FLECHE expr // lookahead token appears
        pattern ANNOT type_ . 
 
-** In state 106, looking ahead at FLECHE, shifting is permitted
+** In state 102, looking ahead at FLECHE, shifting is permitted
 ** because of the following sub-derivation:
 
 BSLASH pattern FLECHE expr 
        pattern ANNOT type_ 
                      type_ . FLECHE type_ 
 
-** Conflict (shift/reduce) in state 104.
+** Conflict (shift/reduce) in state 100.
 ** Tokens involved: DISJONCT CONJONCT ANNOT
 ** The following explanations concentrate on token DISJONCT.
 ** This state is reached from program after reading:
@@ -457,20 +759,20 @@ FUN fun_def and_fun_def
     ident pattern EGAL expr 
           (?)
 
-** In state 104, looking ahead at DISJONCT, shifting is permitted
+** In state 100, looking ahead at DISJONCT, shifting is permitted
 ** because of the following sub-derivation:
 
 pattern CONJONCT pattern 
                  pattern . DISJONCT pattern 
 
-** In state 104, looking ahead at DISJONCT, reducing production
+** In state 100, looking ahead at DISJONCT, reducing production
 ** pattern -> pattern CONJONCT pattern
 ** is permitted because of the following sub-derivation:
 
 pattern DISJONCT pattern // lookahead token appears
 pattern CONJONCT pattern . 
 
-** Conflict (shift/reduce) in state 102.
+** Conflict (shift/reduce) in state 98.
 ** Tokens involved: DISJONCT CONJONCT ANNOT
 ** The following explanations concentrate on token DISJONCT.
 ** This state is reached from program after reading:
@@ -488,116 +790,15 @@ FUN fun_def and_fun_def
     ident pattern EGAL expr 
           (?)
 
-** In state 102, looking ahead at DISJONCT, shifting is permitted
+** In state 98, looking ahead at DISJONCT, shifting is permitted
 ** because of the following sub-derivation:
 
 pattern DISJONCT pattern 
                  pattern . DISJONCT pattern 
 
-** In state 102, looking ahead at DISJONCT, reducing production
+** In state 98, looking ahead at DISJONCT, reducing production
 ** pattern -> pattern DISJONCT pattern
 ** is permitted because of the following sub-derivation:
 
 pattern DISJONCT pattern // lookahead token appears
 pattern DISJONCT pattern . 
-
-** Conflict (reduce/reduce) in state 34.
-** Tokens involved: VIRGULE UPLET TYPE RPAREN RCHEVRON RACCOL LET IDENT FUN FLECHE EXTERN EOF EGAL DISJONCT CONJONCT ANNOT
-** The following explanations concentrate on token UPLET.
-** This state is reached from program after reading:
-
-FUN ANNOT opt_croch_tvars type_ UPLET type_ UPLET type_ opt_uplets
-
-** The derivations that appear below have the following common factor:
-** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
-
-program 
-definitions EOF 
-definition 
-vdefinition 
-FUN fun_def and_fun_def 
-    ANNOT type_scheme ident pattern EGAL expr 
-          opt_croch_tvars type_ 
-                          (?)
-
-** In state 34, looking ahead at UPLET, reducing production
-** opt_uplets -> UPLET type_ opt_uplets
-** is permitted because of the following sub-derivation:
-
-type_ UPLET type_ opt_uplets // lookahead token appears
-type_ UPLET type_ opt_uplets // lookahead token is inherited
-                  UPLET type_ opt_uplets . 
-
-** In state 34, looking ahead at UPLET, reducing production
-** type_ -> type_ UPLET type_ opt_uplets
-** is permitted because of the following sub-derivation:
-
-type_ UPLET type_ opt_uplets // lookahead token appears because opt_uplets can begin with UPLET
-            type_ UPLET type_ opt_uplets . 
-
-** Conflict (shift/reduce) in state 31.
-** Tokens involved: UPLET FLECHE
-** The following explanations concentrate on token UPLET.
-** This state is reached from program after reading:
-
-FUN ANNOT opt_croch_tvars type_ UPLET type_ UPLET type_
-
-** The derivations that appear below have the following common factor:
-** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
-
-program 
-definitions EOF 
-definition 
-vdefinition 
-FUN fun_def and_fun_def 
-    ANNOT type_scheme ident pattern EGAL expr 
-          opt_croch_tvars type_ 
-                          (?)
-
-** In state 31, looking ahead at UPLET, reducing production
-** opt_uplets ->
-** is permitted because of the following sub-derivation:
-
-type_ UPLET type_ opt_uplets // lookahead token appears because opt_uplets can begin with UPLET
-            type_ UPLET type_ opt_uplets // lookahead token is inherited
-                              . 
-
-** In state 31, looking ahead at UPLET, shifting is permitted
-** because of the following sub-derivation:
-
-type_ UPLET type_ opt_uplets 
-                  UPLET type_ opt_uplets 
-                              . UPLET type_ opt_uplets 
-
-** Conflict (shift/reduce) in state 29.
-** Tokens involved: UPLET FLECHE
-** The following explanations concentrate on token UPLET.
-** This state is reached from program after reading:
-
-FUN ANNOT opt_croch_tvars type_ UPLET type_
-
-** The derivations that appear below have the following common factor:
-** (The question mark symbol (?) represents the spot where the derivations begin to differ.)
-
-program 
-definitions EOF 
-definition 
-vdefinition 
-FUN fun_def and_fun_def 
-    ANNOT type_scheme ident pattern EGAL expr 
-          opt_croch_tvars type_ 
-                          (?)
-
-** In state 29, looking ahead at UPLET, reducing production
-** opt_uplets ->
-** is permitted because of the following sub-derivation:
-
-type_ UPLET type_ opt_uplets // lookahead token appears
-type_ UPLET type_ opt_uplets // lookahead token is inherited
-                  . 
-
-** In state 29, looking ahead at UPLET, shifting is permitted
-** because of the following sub-derivation:
-
-type_ UPLET type_ opt_uplets 
-                  . UPLET type_ opt_uplets 

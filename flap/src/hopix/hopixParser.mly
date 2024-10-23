@@ -7,7 +7,7 @@
 
 %token EOF
 %token TYPE EXTERN LET FUN AND MATCH IF THEN ELSE REF WHILE DO UNTIL FOR FROM TO
-%token LCHEVRON RCHEVRON LPAREN RPAREN VIRGULE LECTURE EGAL FLECHE UPLET AFFECT ANNOT UNIV DISJONCT CONJONCT BRANCHE LACCOL RACCOL LCROCH RCROCH SEQ BSLASH POINT LOCADEF
+%token LCHEVRON RCHEVRON LPAREN RPAREN VIRGULE LECTURE EGAL FLECHE AFFECT ANNOT UNIV DISJONCT CONJONCT LACCOL RACCOL LCROCH RCROCH SEQ BSLASH POINT
 %token PLUS MOINS FOIS DIV COMP_AND COMP_OR EST_EGAL EST_INF_EGAL EST_SUP_EGAL EST_INF EST_SUP
 %token<string> IDENT CONSTR_ID TYPE_VARIABLE STRING
 %token<int64> INT
@@ -15,11 +15,17 @@
 
 %start<HopixAST.t> program
 
+%nonassoc LET FUN
+
+%right FLECHE
+
 %left PLUS MOINS
 %left FOIS DIV
 
-%right FLECHE
 %left REF
+
+%left EGAL
+
 
 %%
 
@@ -93,9 +99,9 @@ other_record:
   | VIRGULE lbl=located(label) ANNOT ty=located(type_) record_lst=other_record { (lbl, ty) :: record_lst }
 
 type_:
+  | type1=located(type_) FOIS type2=located(type_) { TyTuple ([type1; type2]) }
   | t_con=IDENT ty_lst=opt_chevr_types { TyCon (TCon t_con, ty_lst) }
   | type1=located(type_) FLECHE type2=located(type_) { TyArrow (type1, type2) }
-  | type1=located(type_) UPLET type2=located(type_) lst=opt_uplets { TyTuple (type1 :: type2 :: lst) }
   | ty_var=TYPE_VARIABLE { TyVar (TId ty_var) }
   | LPAREN ty=type_ RPAREN { ty }
 
@@ -103,9 +109,6 @@ opt_chevr_types:
   | { [] }
   | LCHEVRON t=types RCHEVRON { t }
 
-opt_uplets:
-  | { [] }
-  | UPLET ty=located(type_) lst=opt_uplets { ty :: lst }
 
 type_scheme:
   | ty_var_lst=opt_croch_tvars ty=located(type_) { ForallTy (ty_var_lst, ty) }
@@ -117,16 +120,13 @@ opt_croch_tvars:
 t_variable:
   | ty_var=TYPE_VARIABLE { TId ty_var }
 
-expr:
-  | lit=located(literal) { Literal lit }
+/* TODO : à completer/ajuster les 3 regles et adapter le reste du code en conséquence
+expr: 
   | var_id=v_id lst=opt_chevr { Variable(var_id, lst) }
-  | constr=located(constr_id) t_lst=opt_chevr e_lst=opt_parent_expr { Tagged(constr, t_lst, e_lst) }
-  | LPAREN RPAREN { Tuple [] }
+  | constr=located(constr_id) t_lst=opt_chevr e_lst=opt_parent_expr { Tagged(constr, t_lst, e_lst) }  
   | LPAREN e1=located(expr) VIRGULE e2=located(expr) lst=expr_lst RPAREN { Tuple (e1::e2::lst) }
   | LACCOL lbl=located(label) EGAL e=located(expr) record_lst=other_record_egal RACCOL t_lst=opt_chevr{ Record ((lbl, e) :: record_lst, t_lst) }
   | e=located(expr) POINT lbl=located(label) t_lst=opt_chevr { Field (e, lbl, t_lst) }
-  | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
-  | vdef=vdefinition LOCADEF expr=located(expr) { Define (vdef, expr) }
   | BSLASH pattern=located(pattern) FLECHE expr=located(expr) { Fun (FunctionDefinition (pattern, expr)) }
   | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
   | apply_binop=located(apply_binop) e2=located(expr) { Apply (apply_binop, e2) }
@@ -141,18 +141,52 @@ expr:
   | LPAREN expr=expr RPAREN { expr }
   | LPAREN expr=located(expr) ANNOT ty=located(type_) RPAREN { TypeAnnotation (expr, ty) }
 
+expr_delimited: 
+  | lit=located(literal) { Literal lit }
+  | LPAREN RPAREN { Tuple [] }
+
+expr_app: 
+  | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
+  | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }
+*/
+
+
+expr: /* TODO : à retirer si on garde les 3 regles du dessus */
+  | lit=located(literal) { Literal lit }
+  | LPAREN RPAREN { Tuple [] }
+  | var_id=v_id lst=opt_chevr { Variable(var_id, lst) }
+  | constr=located(constr_id) t_lst=opt_chevr e_lst=opt_parent_expr { Tagged(constr, t_lst, e_lst) }  
+  | LPAREN e1=located(expr) VIRGULE e2=located(expr) lst=expr_lst RPAREN { Tuple (e1::e2::lst) }
+  | LACCOL lbl=located(label) EGAL e=located(expr) record_lst=other_record_egal RACCOL t_lst=opt_chevr{ Record ((lbl, e) :: record_lst, t_lst) }
+  | e=located(expr) POINT lbl=located(label) t_lst=opt_chevr { Field (e, lbl, t_lst) }
+  | BSLASH pattern=located(pattern) FLECHE expr=located(expr) { Fun (FunctionDefinition (pattern, expr)) }
+  | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
+  | apply_binop=located(apply_binop) e2=located(expr) { Apply (apply_binop, e2) }
+  | MATCH LPAREN expr=located(expr) RPAREN LACCOL branches=branches RACCOL { Case (expr, branches) }
+  | IF LPAREN e1=located(expr) RPAREN THEN LACCOL e2=located(expr) RACCOL opt_else=opt_else { IfThenElse (e1, e2, opt_else) }
+  | REF expr=located(expr) { Ref expr }
+  | e1=located(expr) AFFECT e2=located(expr) { Assign (e1, e2) }
+  | LECTURE expr=located(expr) { Read expr }
+  | WHILE LPAREN e1=located(expr) RPAREN LACCOL e2=located(expr) RACCOL { While (e1, e2) }
+  | DO LACCOL e1=located(expr) RACCOL UNTIL LPAREN e2=located(expr) RPAREN { While (e2, e1) }
+  | FOR var_id=located(ident) FROM LPAREN e1=located(expr) RPAREN TO LPAREN e2=located(expr) RPAREN LACCOL e3=located(expr) RACCOL { For (var_id, e1, e2, e3) }
+  | LPAREN expr=expr RPAREN { expr }
+  | LPAREN expr=located(expr) ANNOT ty=located(type_) RPAREN { TypeAnnotation (expr, ty) }
+  | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
+  | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }
+
 vdefinition:
   | LET var_id=located(ident) EGAL e=located(expr) { SimpleValue (var_id, None, e) }
   | LET var_id=located(ident) ANNOT t_scheme=located(type_scheme) EGAL e=located(expr) { SimpleValue (var_id, Some (t_scheme), e) }
   | FUN fun_def=fun_def lst=and_fun_def { RecFunctions(fun_def :: lst) }
 
-apply_binop:
+%inline apply_binop:
   | expr=located(expr) variable_op=located(variable_op) { Apply (variable_op, expr) }
 
-variable_op:
+%inline variable_op:
   | ident_op=located(ident_op) { Variable (ident_op, None) }
 
-ident_op:
+%inline ident_op:
   | op=binop { Id op }
 
 v_id:
@@ -201,14 +235,14 @@ other_record_egal:
 
 opt_bar_branch:
   | { [] }
-  | BRANCHE { [] }
+  | DISJONCT { [] }
 
 branches:
   | opt_bar_branch branche=located(branch) lst=branch_lst { branche :: lst }
 
 branch_lst:
   | { [] }
-  | BRANCHE branche=located(branch) lst=branch_lst { branche :: lst }
+  | DISJONCT branche=located(branch) lst=branch_lst { branche :: lst }
 
 branch:
   | pattern=located(pattern) FLECHE expr=located(expr) { Branch (pattern, expr) }

@@ -130,18 +130,15 @@ rule token = parse
   | '!' { LECTURE }
   | '=' { EGAL }
   | "->" { FLECHE }
-  | "*" { UPLET } (* pour les n-uplets *)
   | ":=" { AFFECT }
   | ':' { ANNOT }
   | '_' { UNIV } (* Le motif universel non liant *)
   | '|' { DISJONCT } (* Pour la disjonction dans les motifs *)
   | '&' { CONJONCT } (* Pour la conjonction dans les motifs *)
-  | '|' { BRANCHE } (* Pour les listes de cas *)
   | '[' { LCROCH }
   | ']' { RCROCH }
   | '.' { POINT }
   | ';' { SEQ } (* Pour les séquencements *)
-  | ';' { LOCADEF } (* Pour les définitions locales *)
   | '{' { LACCOL }
   | '}' { RACCOL }
   | '\\' { BSLASH }
