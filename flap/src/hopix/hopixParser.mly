@@ -15,6 +15,8 @@
 
 %start<HopixAST.t> program
 
+%left SEQ
+
 %nonassoc LET FUN
 
 %right FLECHE
@@ -25,6 +27,7 @@
 %left REF
 
 %left EGAL
+
 
 
 %%
@@ -150,12 +153,12 @@ expr:
   | LPAREN RPAREN { Tuple [] }
   | e=expr_app {e}
 
+
 expr_app: 
   | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
   | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }
-  | e1=located(expr_simple) e2=located(expr) { Apply (e1, e2) }
+  | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
   | e=expr_simple {e}
-
 
 /*
 expr:
