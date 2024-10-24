@@ -102,6 +102,10 @@ other_record:
   | VIRGULE lbl=located(label) ANNOT ty=located(type_) record_lst=other_record { (lbl, ty) :: record_lst }
 
 type_:
+  | type1=located(type_tuple) FLECHE type2=located(type_) { TyArrow (type1, type2) }
+  | t=type_tuple { t }
+
+type_tuple:
   | tuple=separated_nonempty_list(FOIS, located(other_type)) { 
     match tuple with 
       | [t] -> Position.value t
@@ -109,9 +113,8 @@ type_:
 
 other_type:
   | t_con=IDENT ty_lst=opt_chevr_types { TyCon (TCon t_con, ty_lst) }
-  | type1=located(other_type) FLECHE type2=located(other_type) { TyArrow (type1, type2) }
   | ty_var=TYPE_VARIABLE { TyVar (TId ty_var) }
-  | LPAREN ty=other_type RPAREN { ty }
+  | LPAREN ty=type_ RPAREN { ty }
 
 opt_chevr_types:
   | { [] }
@@ -155,7 +158,7 @@ expr:
 
 
 expr_app: 
-  | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
+  | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] } (* Conflit entre ça et les déf locales *)
   | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }
   | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
   | e=expr_simple {e}
@@ -268,6 +271,7 @@ pattern:
   | lit=located(literal) { PLiteral lit }
   | p1=located(pattern) DISJONCT p2=located(pattern) { POr [p1; p2] }
   | p1=located(pattern) CONJONCT p2=located(pattern) { PAnd [p1; p2] }
+  | LPAREN p=pattern RPAREN { p }
 
 literal:
   | entier=INT { LInt entier }
