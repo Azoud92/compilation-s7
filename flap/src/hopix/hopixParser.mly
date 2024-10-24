@@ -99,11 +99,16 @@ other_record:
   | VIRGULE lbl=located(label) ANNOT ty=located(type_) record_lst=other_record { (lbl, ty) :: record_lst }
 
 type_:
-  | type1=located(type_) FOIS type2=located(type_) { TyTuple ([type1; type2]) }
+  | tuple=separated_nonempty_list(FOIS, located(other_type)) { 
+    match tuple with 
+      | [t] -> Position.value t
+      | _ -> TyTuple tuple }
+
+other_type:
   | t_con=IDENT ty_lst=opt_chevr_types { TyCon (TCon t_con, ty_lst) }
-  | type1=located(type_) FLECHE type2=located(type_) { TyArrow (type1, type2) }
+  | type1=located(other_type) FLECHE type2=located(other_type) { TyArrow (type1, type2) }
   | ty_var=TYPE_VARIABLE { TyVar (TId ty_var) }
-  | LPAREN ty=type_ RPAREN { ty }
+  | LPAREN ty=other_type RPAREN { ty }
 
 opt_chevr_types:
   | { [] }
@@ -120,15 +125,14 @@ opt_croch_tvars:
 t_variable:
   | ty_var=TYPE_VARIABLE { TId ty_var }
 
-/* TODO : à completer/ajuster les 3 regles et adapter le reste du code en conséquence
-expr: 
+/* TODO : à completer/ajuster les 3 regles et adapter le reste du code en conséquence*/
+expr_simple: 
   | var_id=v_id lst=opt_chevr { Variable(var_id, lst) }
   | constr=located(constr_id) t_lst=opt_chevr e_lst=opt_parent_expr { Tagged(constr, t_lst, e_lst) }  
   | LPAREN e1=located(expr) VIRGULE e2=located(expr) lst=expr_lst RPAREN { Tuple (e1::e2::lst) }
   | LACCOL lbl=located(label) EGAL e=located(expr) record_lst=other_record_egal RACCOL t_lst=opt_chevr{ Record ((lbl, e) :: record_lst, t_lst) }
   | e=located(expr) POINT lbl=located(label) t_lst=opt_chevr { Field (e, lbl, t_lst) }
   | BSLASH pattern=located(pattern) FLECHE expr=located(expr) { Fun (FunctionDefinition (pattern, expr)) }
-  | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
   | apply_binop=located(apply_binop) e2=located(expr) { Apply (apply_binop, e2) }
   | MATCH LPAREN expr=located(expr) RPAREN LACCOL branches=branches RACCOL { Case (expr, branches) }
   | IF LPAREN e1=located(expr) RPAREN THEN LACCOL e2=located(expr) RACCOL opt_else=opt_else { IfThenElse (e1, e2, opt_else) }
@@ -141,17 +145,20 @@ expr:
   | LPAREN expr=expr RPAREN { expr }
   | LPAREN expr=located(expr) ANNOT ty=located(type_) RPAREN { TypeAnnotation (expr, ty) }
 
-expr_delimited: 
+expr: 
   | lit=located(literal) { Literal lit }
   | LPAREN RPAREN { Tuple [] }
+  | e=expr_app {e}
 
 expr_app: 
   | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
   | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }
-*/
+  | e1=located(expr_simple) e2=located(expr) { Apply (e1, e2) }
+  | e=expr_simple {e}
 
 
-expr: /* TODO : à retirer si on garde les 3 regles du dessus */
+/*
+expr:
   | lit=located(literal) { Literal lit }
   | LPAREN RPAREN { Tuple [] }
   | var_id=v_id lst=opt_chevr { Variable(var_id, lst) }
@@ -173,7 +180,7 @@ expr: /* TODO : à retirer si on garde les 3 regles du dessus */
   | LPAREN expr=expr RPAREN { expr }
   | LPAREN expr=located(expr) ANNOT ty=located(type_) RPAREN { TypeAnnotation (expr, ty) }
   | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
-  | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }
+  | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }*/
 
 vdefinition:
   | LET var_id=located(ident) EGAL e=located(expr) { SimpleValue (var_id, None, e) }
