@@ -28,6 +28,9 @@
 
 %left EGAL
 
+%left DISJONCT
+%left CONJONCT
+%nonassoc ANNOT
 
 %%
 
@@ -142,8 +145,8 @@ expr_simple:
   | MATCH LPAREN expr=located(expr) RPAREN LACCOL branches=branches RACCOL { Case (expr, branches) }
   | IF LPAREN e1=located(expr) RPAREN THEN LACCOL e2=located(expr) RACCOL opt_else=opt_else { IfThenElse (e1, e2, opt_else) }
   | REF expr=located(expr) { Ref expr }
-  | e1=located(expr) AFFECT e2=located(expr) { Assign (e1, e2) }
   | LECTURE expr=located(expr) { Read expr }
+  | e1=located(expr_app) AFFECT e2=located(expr) { Assign (e1, e2) }
   | WHILE LPAREN e1=located(expr) RPAREN LACCOL e2=located(expr) RACCOL { While (e1, e2) }
   | DO LACCOL e1=located(expr) RACCOL UNTIL LPAREN e2=located(expr) RPAREN { While (e2, e1) }
   | FOR var_id=located(ident) FROM LPAREN e1=located(expr) RPAREN TO LPAREN e2=located(expr) RPAREN LACCOL e3=located(expr) RACCOL { For (var_id, e1, e2, e3) }
@@ -156,11 +159,13 @@ expr:
   | e=expr_app {e}
 
 expr_app: 
-  | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] } (* Conflit entre ça et les déf locales *)
   | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }
-  | e1=located(expr_simple) e2=located(expr) { Apply (e1, e2) }
+  | apply=located(appl) SEQ e=located(expr) { Sequence [apply; e] }
+  | apply=appl { apply }
   | e=expr_simple {e}
 
+appl:
+  | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
 
 /*
 expr:
