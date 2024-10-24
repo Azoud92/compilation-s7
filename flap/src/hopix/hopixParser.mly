@@ -146,47 +146,36 @@ expr_simple:
   | e1=located(expr) AFFECT e2=located(expr) { Assign (e1, e2) }
   | LECTURE expr=located(expr) { Read expr }
   | WHILE LPAREN e1=located(expr) RPAREN LACCOL e2=located(expr) RACCOL { While (e1, e2) }
-  | DO LACCOL e1=located(expr) RACCOL UNTIL LPAREN e2=located(expr) RPAREN { While (e2, e1) }
   | FOR var_id=located(ident) FROM LPAREN e1=located(expr) RPAREN TO LPAREN e2=located(expr) RPAREN LACCOL e3=located(expr) RACCOL { For (var_id, e1, e2, e3) }
   | LPAREN expr=expr RPAREN { expr }
   | LPAREN expr=located(expr) ANNOT ty=located(type_) RPAREN { TypeAnnotation (expr, ty) }
+  | do_until=located(do_until) { 
+    let expr = Position.value do_until in
+    match expr with
+    | While (_, e2) -> Sequence [e2; do_until]
+    | _ -> expr
+}
 
-expr: 
+do_until:
+  | DO LACCOL e1=located(expr) RACCOL UNTIL LPAREN e2=located(expr) RPAREN { While (e2, e1) }
+
+expr:
+  | e=expr_suite {e}
+  | apply=expr_seq_app { apply }
+
+expr_suite: 
   | lit=located(literal) { Literal lit }
   | LPAREN RPAREN { Tuple [] }
   | e=expr_app {e}
 
 
 expr_app: 
-  | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] } (* Conflit entre ça et les déf locales *)
   | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }
-  | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
+  | apply=located(expr_seq_app) SEQ e2=located(expr) { Sequence [apply; e2] }
   | e=expr_simple {e}
 
-/*
-expr:
-  | lit=located(literal) { Literal lit }
-  | LPAREN RPAREN { Tuple [] }
-  | var_id=v_id lst=opt_chevr { Variable(var_id, lst) }
-  | constr=located(constr_id) t_lst=opt_chevr e_lst=opt_parent_expr { Tagged(constr, t_lst, e_lst) }  
-  | LPAREN e1=located(expr) VIRGULE e2=located(expr) lst=expr_lst RPAREN { Tuple (e1::e2::lst) }
-  | LACCOL lbl=located(label) EGAL e=located(expr) record_lst=other_record_egal RACCOL t_lst=opt_chevr{ Record ((lbl, e) :: record_lst, t_lst) }
-  | e=located(expr) POINT lbl=located(label) t_lst=opt_chevr { Field (e, lbl, t_lst) }
-  | BSLASH pattern=located(pattern) FLECHE expr=located(expr) { Fun (FunctionDefinition (pattern, expr)) }
+expr_seq_app:
   | e1=located(expr) e2=located(expr) { Apply (e1, e2) }
-  | apply_binop=located(apply_binop) e2=located(expr) { Apply (apply_binop, e2) }
-  | MATCH LPAREN expr=located(expr) RPAREN LACCOL branches=branches RACCOL { Case (expr, branches) }
-  | IF LPAREN e1=located(expr) RPAREN THEN LACCOL e2=located(expr) RACCOL opt_else=opt_else { IfThenElse (e1, e2, opt_else) }
-  | REF expr=located(expr) { Ref expr }
-  | e1=located(expr) AFFECT e2=located(expr) { Assign (e1, e2) }
-  | LECTURE expr=located(expr) { Read expr }
-  | WHILE LPAREN e1=located(expr) RPAREN LACCOL e2=located(expr) RACCOL { While (e1, e2) }
-  | DO LACCOL e1=located(expr) RACCOL UNTIL LPAREN e2=located(expr) RPAREN { While (e2, e1) }
-  | FOR var_id=located(ident) FROM LPAREN e1=located(expr) RPAREN TO LPAREN e2=located(expr) RPAREN LACCOL e3=located(expr) RACCOL { For (var_id, e1, e2, e3) }
-  | LPAREN expr=expr RPAREN { expr }
-  | LPAREN expr=located(expr) ANNOT ty=located(type_) RPAREN { TypeAnnotation (expr, ty) }
-  | e1=located(expr) SEQ e2=located(expr) { Sequence [e1; e2] }
-  | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }*/
 
 vdefinition:
   | LET var_id=located(ident) EGAL e=located(expr) { SimpleValue (var_id, None, e) }
