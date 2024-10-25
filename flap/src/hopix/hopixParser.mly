@@ -7,28 +7,28 @@
 
 %token EOF
 %token TYPE EXTERN LET FUN AND MATCH IF THEN ELSE REF WHILE DO UNTIL FOR FROM TO
-%token LCHEVRON RCHEVRON LPAREN RPAREN VIRGULE LECTURE EGAL FLECHE AFFECT ANNOT UNIV DISJONCT CONJONCT LACCOL RACCOL LCROCH RCROCH SEQ BSLASH POINT
-%token PLUS MOINS FOIS DIV COMP_AND COMP_OR EST_EGAL EST_INF_EGAL EST_SUP_EGAL EST_INF EST_SUP
+%token LCHEVRON RCHEVRON LPAREN RPAREN VIRGULE LECTURE EGAL FLECHE AFFECT ANNOT UNIV BARRE CONJONCT LACCOL RACCOL LCROCH RCROCH POINT_VIRGULE BSLASH POINT
+%token PLUS MOINS ETOILE DIV COMP_AND COMP_OR EST_EGAL EST_INF_EGAL EST_SUP_EGAL EST_INF EST_SUP
 %token<string> IDENT CONSTR_ID TYPE_VARIABLE STRING
 %token<int64> INT
 %token<char> CHAR
 
 %start<HopixAST.t> program
 
-%left SEQ
+%left POINT_VIRGULE
 
 %nonassoc LET FUN
 
 %right FLECHE
 
 %left PLUS MOINS
-%left FOIS DIV
+%left ETOILE DIV
 
 %left REF
 
 %left EGAL
 
-%left DISJONCT
+%left BARRE
 %left CONJONCT
 %nonassoc ANNOT
 
@@ -86,7 +86,7 @@ label:
 
 opt_bar:
   | { [] }
-  | DISJONCT { [] }
+  | BARRE { [] }
 
 opt_paren_types:
   | { [] }
@@ -98,7 +98,7 @@ types:
 
 other_constr:
   | { [] }
-  | DISJONCT constr=located(constr_id) ty_lst=opt_paren_types constr_lst=other_constr { (constr, ty_lst) :: constr_lst }
+  | BARRE constr=located(constr_id) ty_lst=opt_paren_types constr_lst=other_constr { (constr, ty_lst) :: constr_lst }
 
 other_record:
   | { [] }
@@ -109,7 +109,7 @@ type_:
   | t=type_tuple { t }
 
 type_tuple:
-  | tuple=separated_nonempty_list(FOIS, located(other_type)) { 
+  | tuple=separated_nonempty_list(ETOILE, located(other_type)) { 
     match tuple with 
       | [t] -> Position.value t
       | _ -> TyTuple tuple }
@@ -172,8 +172,8 @@ expr_suite:
   | e=expr_app {e}
 
 expr_app: 
-  | vdef=vdefinition SEQ expr=located(expr) { Define (vdef, expr) }
-  | apply=located(appl) SEQ e=located(expr) { Sequence [apply; e] }
+  | vdef=vdefinition POINT_VIRGULE expr=located(expr) { Define (vdef, expr) }
+  | apply=located(appl) POINT_VIRGULE e=located(expr) { Sequence [apply; e] }
   | e=expr_simple {e}
 
 appl:
@@ -227,7 +227,7 @@ other_record_egal:
 %inline binop:
   | PLUS { "`+`" }
   | MOINS { "`-`" }
-  | FOIS { "`*`" }
+  | ETOILE { "`*`" }
   | DIV { "`/`" }
   | COMP_AND { "`&&`" }
   | COMP_OR { "`||`" }
@@ -239,14 +239,14 @@ other_record_egal:
 
 opt_bar_branch:
   | { [] }
-  | DISJONCT { [] }
+  | BARRE { [] }
 
 branches:
   | opt_bar_branch branche=located(branch) lst=branch_lst { branche :: lst }
 
 branch_lst:
   | { [] }
-  | DISJONCT branche=located(branch) lst=branch_lst { branche :: lst }
+  | BARRE branche=located(branch) lst=branch_lst { branche :: lst }
 
 branch:
   | pattern=located(pattern) FLECHE expr=located(expr) { Branch (pattern, expr) }
@@ -260,7 +260,7 @@ pattern:
   | constr=located(constr_id) t_lst=opt_chevr e_lst=opt_parent_pattern { PTaggedValue (constr, t_lst, e_lst) }
   | LACCOL lbl=located(label) EGAL pattern=located(pattern) record_lst=other_record_pattern RACCOL t_lst=opt_chevr { PRecord ((lbl, pattern) :: record_lst, t_lst) }
   | lit=located(literal) { PLiteral lit }
-  | p1=located(pattern) DISJONCT p2=located(pattern) { POr [p1; p2] }
+  | p1=located(pattern) BARRE p2=located(pattern) { POr [p1; p2] }
   | p1=located(pattern) CONJONCT p2=located(pattern) { PAnd [p1; p2] }
   | LPAREN p=pattern RPAREN { p }
 

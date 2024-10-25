@@ -65,15 +65,6 @@ rule token = parse
   | "0o" ['0'-'7']+ as n { verif_int lexbuf n } (* Base octale *)
 
   (* Littéraux caractères *)
-  (*
-  | '\'' (atom as c) '\'' {
-    if String.length c = 1 then CHAR c.[0]
-    else (
-      if String.length c > 2 && String.sub c 0 3 = "\\0x"
-      then CHAR (Scanf.sscanf c "\\0x%x" (fun x -> Char.chr x))
-      else CHAR (Scanf.unescaped c).[0])
-  }
-  *)
   | '\'' (atom as c) '\'' {
     if String.length c = 1 then CHAR c.[0]
     else (
@@ -109,7 +100,7 @@ rule token = parse
   (* Opérateurs *)
   | '+' { PLUS }
   | '-' { MOINS }
-  | '*' { FOIS }
+  | '*' { ETOILE }
   | '/' { DIV }
 
   (* Comparaisons *)
@@ -133,12 +124,12 @@ rule token = parse
   | ":=" { AFFECT }
   | ':' { ANNOT }
   | '_' { UNIV } (* Le motif universel non liant *)
-  | '|' { DISJONCT } (* Pour la disjonction dans les motifs *)
+  | '|' { BARRE } (* Pour la disjonction dans les motifs *)
   | '&' { CONJONCT } (* Pour la conjonction dans les motifs *)
   | '[' { LCROCH }
   | ']' { RCROCH }
   | '.' { POINT }
-  | ';' { SEQ } (* Pour les séquencements *)
+  | ';' { POINT_VIRGULE } (* Pour les séquencements *)
   | '{' { LACCOL }
   | '}' { RACCOL }
   | '\\' { BSLASH }
