@@ -304,6 +304,12 @@ let initial_runtime () = {
   environment = primitives;
 }
 
+type mem = value Memory.t
+type 'a stateful = mem -> 'a * mem
+let return : 'a -> 'a stateful = fun v m -> v, m
+let ( >>= ) xm f m = let x, m = xm m in f x m
+let ( let+ ) = ( >>= )
+
 let rec evaluate runtime ast =
   try
     let runtime' = List.fold_left definition runtime ast in
@@ -324,14 +330,166 @@ failwith "Students! This is your job!"
 and expression' environment memory e =
   expression (position e) environment memory (value e)
 
-(** [expression pos runtime e] evaluates into a value [v] if
+  (** [expression pos runtime e] evaluates into a value [v] if
 
                           E, M ⊢ e ⇓ v, M'
 
    and E = [runtime.environment], M = [runtime.memory].
 *)
-and expression _ environment memory =
-failwith "Students! This is your job!"
+and expression pos environment memory = function
+  | Literal l ->
+      (match Position.value l with (* Position.value sinon on a des problèmes comme c'est located, on veut accéder à la valeur direct *)
+        | LInt n -> return (VInt n)
+        | LChar c -> return (VChar c)
+        | LString s -> return (VString s)
+      )
+
+  | Variable (id, _) ->
+      let id = Position.value id in
+      return (Environment.lookup pos id environment)
+
+  | Tagged (constr, _, expr_lst) ->
+    let constr = Position.value constr in
+    let+ values = tagged_value pos environment memory (List.map Position.value expr_lst) in
+    return (VTagged (constr, values))
+
+  | Tuple expr_lst ->
+    let+ values = tuple_value pos environment memory (List.map Position.value expr_lst) in
+    return (VTuple values)
+
+  | Record (enreg, _) ->
+    let+ values = record_value pos environment memory enreg in
+    return (VRecord values)
+
+  | Field (expr, label, _) ->
+    let+ v = expression pos environment memory (Position.value expr) in
+    let label = Position.value label in
+    field_value v label
+
+  | Sequence exprs ->
+    seq_value pos environment memory (List.map Position.value exprs)
+
+  (* TODO les déf. locales :
+  | Define (val_def, expr) ->
+
+    Et les applications :
+  | Apply (expr1, expr2) ->
+  *)
+
+  | Ref expr ->
+    let+ v = expression pos environment memory (Position.value expr) in
+    let a = Memory.allocate memory Mint.one v in (* On alloue un bloc de taille 1 initialisé avec v *)
+    return (VLocation a)
+
+  | Read expr ->
+    let+ v = expression pos environment memory (Position.value expr) in
+    read_value v
+
+  | Assign (expr1, expr2) ->
+    let+ v1 = expression pos environment memory (Position.value expr1) in
+    let+ v2 = expression pos environment memory (Position.value expr2) in
+    asgn_values v1 v2
+
+  (* TODO les matchs :
+  | Case (expr, branches) ->
+  *)
+
+  | IfThenElse (expr1, expr2, expr3) ->
+    let+ v1 = expression pos environment memory (Position.value expr1) in
+    if_value pos environment memory v1 expr2 expr3
+
+  | While (expr1, expr2) ->
+    let+ v1 = expression pos environment memory (Position.value expr1) in
+    while_value pos environment memory v1 expr2
+
+  (* TODO : les do-while *)
+
+  | For (x, expr1, expr2, expr3) -> (* Les boucles For avec x la variable, expr1 l'initialisation, expr2 la condition d'itération, expr3 ce qu'on fait *)
+    let+ v1 = expression pos environment memory (Position.value expr1) in (* On évalue l'initialisation *)
+    let+ v2 = expression pos environment memory (Position.value expr2) in (* On évalue la condition d'itération *)
+    for_value pos environment memory x v1 v2 expr3 (* On évalue la boucle; expr3 car ce qu'on fait peut ne pas être évalué / l'être plusieurs fois *)
+
+  | _ -> failwith "Students! This is your job!"
+
+and tagged_value pos environment memory = function (* Les constructeurs *)
+  | [] -> return []
+  | expr :: exprs ->
+    let+ v = expression pos environment memory expr in (* On évalue la valeur courante *)
+    let+ vs = tagged_value pos environment memory exprs in (* Puis le reste du constructeur *)
+    return (v :: vs) (* On retourne la valeur courante évaluée et le reste du constructeur évalué lui aussi *)
+
+and tuple_value pos environment memory = function (* Les tuples *)
+  | [] -> return []
+  | expr :: exprs ->
+    let+ v = expression pos environment memory expr in (* On évalue la valeur courante *)
+    let+ vs = tuple_value pos environment memory exprs in (* Puis le reste du tuple *)
+    return (v :: vs) (* On retourne la valeur courante évaluée et le reste du tuple évalué lui aussi *)
+
+and record_value pos environment memory = function (* Les enregistrements *)
+  | [] -> return []
+  | (label, expr) :: enreg ->
+    let+ v = expression pos environment memory (Position.value expr) in (* On évalue l'expression courante de l'enregistrement *)
+    let+ vs = record_value pos environment memory enreg in (* Le reste de l'enregistrement *)
+    return ((Position.value label, v) :: vs) (* et on retourne le champ courant évalué avec le reste de l'enregistrement *)
+
+and field_value v label = (* Les champs *)
+  match v with
+  | VRecord enreg ->
+    (match List.assoc_opt label enreg with (* On cherche le champ dans l'enregistrement *)
+      | Some v -> return v
+      | None -> failwith "Erreur : le champ n'existe pas"
+    )
+  | _ -> failwith "ill-typed"
+
+and seq_value pos environment memory = function (* Les séquences *)
+| [] -> return VUnit (* Pas d'expression donc Unit *)
+| [expr] -> expression pos environment memory expr (* Une seule expression donc on l'évalue *)
+| expr :: exprs -> (* Liste non vide d'expressions *)
+    let+ v = expression pos environment memory expr in (* Déjà on évalue l'expression courante *)
+    match v with 
+    | VUnit -> seq_value pos environment memory exprs (* Si le résultat c'est unit c'est bon donc on continue avec les suivantes *)
+    | _ -> failwith "ill-typed"
+
+and read_value v = (* Les déréférencements *)
+  match v with
+  | VLocation a -> (* v contient un bloc de mémoire *)
+    fun m ->
+      let block = Memory.dereference m a in (* On récupère le bloc de mémoire lié à v *)
+      Memory.read block Mint.zero, m (* On retourne la valeur de v et la mémoire inchangée *)
+  | _ -> failwith "ill-typed"
+
+and asgn_values v1 v2 = (* Les assignations *)
+  match v1 with
+  | VLocation a -> (* v1 contient un bloc de mémoire *)
+    fun m ->
+      let block = Memory.dereference m a in (* On récupère le bloc de mémoire lié à v1 *)
+      Memory.write block Mint.zero v2; (* On remplace la valeur de v1 par v2 *)
+      VUnit, m (* On retourne VUnit et la mémoire mise à jour *)
+  | _ -> failwith "ill-typed"
+
+and if_value pos environment memory v1 expr2 expr3 = (* Les If Then Else *)
+  match value_as_bool v1 with
+  | true -> expression pos environment memory (Position.value expr2) (* Si v1 est True on va dans le Then *)
+  | false -> expression pos environment memory (Position.value expr3) (* Sinon dans le Else *)
+
+and while_value pos environment memory v1 expr2 = (* les While *)
+  match value_as_bool v1 with
+  | true ->
+    let+ _ = expression pos environment memory (Position.value expr2) in (* Si v1 est True on exécute 1 tour de boucle *)
+    while_value pos environment memory v1 expr2 (* Puis on réitère *)
+  | false -> return VUnit (* Sinon on s'arrête *)
+
+and for_value pos environment memory x v1 v2 expr3 = (* Les boucles For *)
+  match v1, v2 with
+  | VInt n1, VInt n2 -> (* On a bien deux nombres entiers pour l'init. et la condition *)
+    if n1 > n2 then return VUnit (* Finde boucle donc on s'arrête en renvoyant unit *)
+    else
+      let env = Environment.bind environment (Position.value x) v1 in (* On fait pointer x vers n1 dans l'environnement comme demandé dans le sujet *)
+      let+ _ = expression pos env memory (Position.value expr3) in (* On exécute le corps de la boucle *)
+      let n1 = Int64.add n1 1L in (* Obligé de faire comme ça pour incrémenter sinon on a une erreur comme c'est des Int64 on peut pas faire n1 + 1 *)
+      let v1 = VInt n1 in (* On maj l'initialisation *)
+      for_value pos env memory x v1 v2 expr3 (* On réitère *)
+  | _ -> failwith "ill-typed"
 
 (** This function returns the difference between two runtimes. *)
 and extract_observable runtime runtime' =
