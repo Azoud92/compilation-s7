@@ -368,13 +368,14 @@ and expression pos environment memory = function
 
   | Sequence exprs ->
     seq_value pos environment memory (List.map Position.value exprs)
-
-  (* TODO les déf. locales :
+  
   | Define (val_def, expr) ->
-
-    Et les applications :
+    define_value pos environment memory (Position.value expr) val_def
+  
   | Apply (expr1, expr2) ->
-  *)
+    let+ val1 = expression pos environment memory (Position.value expr1) in
+    let+ val2 = expression pos environment memory (Position.value expr2) in
+    apply_value pos memory val1 val2
 
   | Ref expr ->
     let+ v = expression pos environment memory (Position.value expr) in
@@ -390,9 +391,9 @@ and expression pos environment memory = function
     let+ v2 = expression pos environment memory (Position.value expr2) in
     asgn_values v1 v2
 
-  (* TODO les matchs :
   | Case (expr, branches) ->
-  *)
+    let+ value = expression pos environment memory (Position.value expr) in
+    case_value pos environment memory value branches
 
   | IfThenElse (expr1, expr2, expr3) ->
     let+ v1 = expression pos environment memory (Position.value expr1) in
@@ -410,6 +411,53 @@ and expression pos environment memory = function
     for_value pos environment memory x v1 v2 expr3 (* On évalue la boucle; expr3 car ce qu'on fait peut ne pas être évalué / l'être plusieurs fois *)
 
   | _ -> failwith "Students! This is your job!"
+
+
+and case_value pos environment memory value = function
+  | [] -> failwith "Erreur : Le pattern matché n'existe pas"
+  | branch_located :: branches ->
+    let Branch (pattern, expr) = Position.value branch_located in
+      match match_pattern pos environment value (Position.value pattern) with
+      | None -> case_value pos environment memory value branches
+      | Some env -> expression pos env memory (Position.value expr)
+
+and match_pattern pos environment value pattern =
+  failwith "Students! This is your job!"
+
+and apply_value pos memory v1 v2 =
+  match v1 with
+  | VPrimitive (_, f) -> return (f memory v2)
+  | VClosure (env, pattern, expr) -> 
+    let new_env = bind_pattern pos env v2 (Position.value pattern) in
+    expression pos new_env memory (Position.value expr)
+  | _ -> failwith "ill-typed"
+
+and bind_pattern pos environment v = function
+(* A verifier/completer*)
+  | PWildcard -> environment
+  | PVariable id -> Environment.bind environment (Position.value id) v
+  | PTypeAnnotation (p, _) -> bind_pattern pos environment v (Position.value p)
+  | PTuple patterns -> 
+    let vs = match v with 
+      | VTuple vs -> vs
+      | _ -> failwith "ill-typed" in
+    List.fold_left2 (fun env v p -> bind_pattern pos env v (Position.value p)) environment vs patterns
+  | _ -> failwith "ill-typed"
+
+
+and define_value pos environment memory e = function
+  | SimpleValue (id, _, expr) -> 
+      let+ v = expression pos environment memory (Position.value expr) in
+      let new_env = Environment.bind environment (Position.value id) v in
+      expression pos new_env memory e
+
+  | RecFunctions defs -> 
+      let closures = List.map (fun (id, _, _) -> (Position.value id, ref VUnit)) defs in
+      let new_env = List.fold_left (fun env (id, closure_ref) -> Environment.bind env id !closure_ref) environment closures in
+      List.iter2 (fun (_, _, FunctionDefinition (pattern, expr)) (_, closure_ref) ->
+        closure_ref := VClosure (new_env, pattern, expr)
+      ) defs closures;
+      expression pos new_env memory e
 
 and tagged_value pos environment memory = function (* Les constructeurs *)
   | [] -> return []
