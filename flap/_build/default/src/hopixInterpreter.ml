@@ -378,6 +378,9 @@ and expression pos environment memory = function
     let (new_env, new_mem) = define_value pos environment memory val_def in
     expression pos new_env new_mem (Position.value expr)
   
+  | Fun (FunctionDefinition (pattern, expr)) -> (* Les fonctions anonymes *)
+    return (VClosure (environment, pattern, expr))
+
   | Apply (expr1, expr2) ->
     let+ val1 = expression pos environment memory (Position.value expr1) in
     let+ val2 = expression pos environment memory (Position.value expr2) in
@@ -405,11 +408,9 @@ and expression pos environment memory = function
     let+ v1 = expression pos environment memory (Position.value expr1) in
     if_value pos environment memory v1 expr2 expr3
 
-(* TODO : régler la boucle infinie du while
-  | While (expr1, expr2) ->
-    let+ v1 = expression pos environment memory (Position.value expr1) in
-    while_value pos environment memory v1 expr2
-*)
+  | While (expr_condition, expr2) ->
+    while_value pos environment memory expr_condition expr2
+
   (* TODO : les do-while *)
 
   | For (x, expr1, expr2, expr3) -> (* Les boucles For avec x la variable, expr1 l'initialisation, expr2 la condition d'itération, expr3 ce qu'on fait *)
@@ -453,7 +454,7 @@ and bind_pattern pos environment v = function
 
 
 and define_value pos environment memory = function
-  | SimpleValue (id, _, expr) -> 
+  | SimpleValue (id, _, expr) ->
       let (v, new_mem) = expression pos environment memory (Position.value expr) memory in
       let new_env = Environment.bind environment (Position.value id) v in
       (new_env, new_mem)
@@ -527,12 +528,13 @@ and if_value pos environment memory v1 expr2 expr3 = (* Les If Then Else *)
   | true -> expression pos environment memory (Position.value expr2) (* Si v1 est True on va dans le Then *)
   | false -> expression pos environment memory (Position.value expr3) (* Sinon dans le Else *)
 
-and while_value pos environment memory v1 expr2 = (* les While *)
+and while_value pos environment memory expr_condition expr2 = (* les While *)
+  let (v1, new_mem) = expression pos environment memory (Position.value expr_condition) memory in (* On évalue la condition pour savoir si on est tjs dans la boucle *)
   match value_as_bool v1 with
   | true ->
-    let+ _ = expression pos environment memory (Position.value expr2) in (* Si v1 est True on exécute 1 tour de boucle *)
-    while_value pos environment memory v1 expr2 (* Puis on réitère *)
-  | false -> return VUnit (* Sinon on s'arrête *)
+    let+ _ = expression pos environment new_mem (Position.value expr2) in (* On exécute le corps de la boucle *)
+    while_value pos environment new_mem expr_condition expr2 (* On réitère *)
+  | false -> return VUnit (* Si la condition est fausse on sort de la boucle donc on renvoie unit *)
 
 and for_value pos environment memory x v1 v2 expr3 = (* Les boucles For *)
   match v1, v2 with
