@@ -1,1 +1,1 @@
-src/hopixLexer.pp.ml: Error HopixParser Lexing Position
+src/hopixLexer.pp.ml: Error HopixParser Int64 Lexing Position Scanf Str String

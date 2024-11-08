@@ -325,7 +325,11 @@ let rec evaluate runtime ast =
 
 *)
 and definition runtime d =
-failwith "Students! This is your job!"
+  match Position.value d with
+  | DefineValue val_def ->
+    let (new_env, new_mem) = define_value (Position.dummy) runtime.environment runtime.memory val_def in
+    { environment = new_env; memory = new_mem }
+  | _ -> runtime    
 
 and expression' environment memory e =
   expression (position e) environment memory (value e)
@@ -368,9 +372,10 @@ and expression pos environment memory = function
 
   | Sequence exprs ->
     seq_value pos environment memory (List.map Position.value exprs)
-  
+
   | Define (val_def, expr) ->
-    define_value pos environment memory (Position.value expr) val_def
+    let (new_env, new_mem) = define_value pos environment memory val_def in
+    expression pos new_env new_mem (Position.value expr)
   
   | Apply (expr1, expr2) ->
     let+ val1 = expression pos environment memory (Position.value expr1) in
@@ -399,10 +404,11 @@ and expression pos environment memory = function
     let+ v1 = expression pos environment memory (Position.value expr1) in
     if_value pos environment memory v1 expr2 expr3
 
+(* TODO : régler la boucle infinie du while
   | While (expr1, expr2) ->
     let+ v1 = expression pos environment memory (Position.value expr1) in
     while_value pos environment memory v1 expr2
-
+*)
   (* TODO : les do-while *)
 
   | For (x, expr1, expr2, expr3) -> (* Les boucles For avec x la variable, expr1 l'initialisation, expr2 la condition d'itération, expr3 ce qu'on fait *)
@@ -445,11 +451,11 @@ and bind_pattern pos environment v = function
   | _ -> failwith "ill-typed"
 
 
-and define_value pos environment memory e = function
+and define_value pos environment memory = function
   | SimpleValue (id, _, expr) -> 
-      let+ v = expression pos environment memory (Position.value expr) in
+      let (v, new_mem) = expression pos environment memory (Position.value expr) memory in
       let new_env = Environment.bind environment (Position.value id) v in
-      expression pos new_env memory e
+      (new_env, new_mem)
 
   | RecFunctions defs -> 
       let closures = List.map (fun (id, _, _) -> (Position.value id, ref VUnit)) defs in
@@ -457,7 +463,7 @@ and define_value pos environment memory e = function
       List.iter2 (fun (_, _, FunctionDefinition (pattern, expr)) (_, closure_ref) ->
         closure_ref := VClosure (new_env, pattern, expr)
       ) defs closures;
-      expression pos new_env memory e
+      (new_env, memory)
 
 and tagged_value pos environment memory = function (* Les constructeurs *)
   | [] -> return []

@@ -159,9 +159,6 @@ module Mint = Dune__exe__Mint
 (** @canonical Dune__exe.Optimizers *)
 module Optimizers = Dune__exe__Optimizers
 
-(** @canonical Dune__exe.Option *)
-module Option = Dune__exe__Option
-
 (** @canonical Dune__exe.Options *)
 module Options = Dune__exe__Options
 

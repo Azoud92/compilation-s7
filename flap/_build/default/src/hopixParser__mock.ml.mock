@@ -1,38 +1,2400 @@
 
 type token = 
+  | WHILE
+  | VIRGULE
+  | UNTIL
+  | UNIV
+  | TYPE_VARIABLE of (
+# 12 "src/hopixParser.mly"
+      (string)
+# 11 "src/hopixParser__mock.ml.mock"
+)
+  | TYPE
+  | TO
+  | THEN
+  | STRING of (
+# 12 "src/hopixParser.mly"
+      (string)
+# 19 "src/hopixParser__mock.ml.mock"
+)
+  | RPAREN
+  | REF
+  | RCROCH
+  | RCHEVRON
+  | RACCOL
+  | POINT_VIRGULE
+  | POINT
+  | PLUS
+  | MOINS
+  | MATCH
+  | LPAREN
+  | LET
+  | LECTURE
+  | LCROCH
+  | LCHEVRON
+  | LACCOL
+  | INT of (
+# 13 "src/hopixParser.mly"
+      (int64)
+# 40 "src/hopixParser__mock.ml.mock"
+)
+  | IF
+  | IDENT of (
+# 12 "src/hopixParser.mly"
+      (string)
+# 46 "src/hopixParser__mock.ml.mock"
+)
+  | FUN
+  | FROM
+  | FOR
+  | FLECHE
+  | EXTERN
+  | ETOILE
+  | EST_SUP_EGAL
+  | EST_SUP
+  | EST_INF_EGAL
+  | EST_INF
+  | EST_EGAL
   | EOF
+  | ELSE
+  | EGAL
+  | DO
+  | DIV
+  | CONSTR_ID of (
+# 12 "src/hopixParser.mly"
+      (string)
+# 67 "src/hopixParser__mock.ml.mock"
+)
+  | CONJONCT
+  | COMP_OR
+  | COMP_AND
+  | CHAR of (
+# 14 "src/hopixParser.mly"
+      (char)
+# 75 "src/hopixParser__mock.ml.mock"
+)
+  | BSLASH
+  | BARRE
+  | ANNOT
+  | AND
+  | AFFECT
 
 # 1 "src/hopixParser.mly"
    (* -*- tuareg -*- *)
 
   open HopixAST
-  open Position
 
 
 
-# 14 "src/hopixParser__mock.ml.mock"
+# 90 "src/hopixParser__mock.ml.mock"
 
 let menhir_begin_marker =
   0
 
-and xv_program =
+and (xv_vdefinition, xv_variable_op, xv_v_id, xv_types, xv_type_variables, xv_type_tuple, xv_type_scheme, xv_type_definition, xv_type_, xv_tdefinition, xv_tcon, xv_t_vars, xv_t_variable, xv_separated_nonempty_list_ETOILE_located_other_type__, xv_program, xv_pattern_lst, xv_pattern, xv_other_type, xv_other_record_pattern, xv_other_record_egal, xv_other_record, xv_other_constr, xv_opt_types, xv_opt_parent_pattern, xv_opt_parent_expr, xv_opt_paren_types, xv_opt_else, xv_opt_croch_tvars, xv_opt_chevr_types, xv_opt_chevr, xv_opt_bar_branch, xv_opt_bar, xv_located_variable_op_, xv_located_type_tuple_, xv_located_type_scheme_, xv_located_type__, xv_located_tcon_, xv_located_t_variable_, xv_located_pattern_, xv_located_other_type_, xv_located_litt_else_, xv_located_literal_, xv_located_label_, xv_located_ident_op_, xv_located_ident_, xv_located_expr_app_, xv_located_expr_, xv_located_do_until_, xv_located_definition_, xv_located_constr_id_, xv_located_branch_, xv_located_apply_binop_, xv_located_appl_, xv_litt_else, xv_literal, xv_label, xv_ident_op, xv_ident, xv_fun_def, xv_expr_suite, xv_expr_simple, xv_expr_lst, xv_expr_app, xv_expr, xv_do_until, xv_definitions, xv_definition, xv_constr_id, xv_branches, xv_branch_lst, xv_branch, xv_binop, xv_apply_binop, xv_appl, xv_and_fun_def) =
   let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
-# 16 "src/hopixParser.mly"
-        _1
-# 23 "src/hopixParser__mock.ml.mock"
-   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : (
+# 252 "<standard.mly>"
+                    xs
+# 99 "src/hopixParser__mock.ml.mock"
+   : 'tv_separated_nonempty_list_ETOILE_located_other_type__) (_startpos_xs_ : Lexing.position) (_endpos_xs_ : Lexing.position) (_startofs_xs_ : int) (_endofs_xs_ : int) (_loc_xs_ : Lexing.position * Lexing.position) (
+# 252 "<standard.mly>"
+        _2
+# 103 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 252 "<standard.mly>"
+  x
+# 107 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_other_type_) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_separated_nonempty_list_ETOILE_located_other_type__ ->
+    
+# 253 "<standard.mly>"
+    ( x :: xs )
+# 112 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 249 "<standard.mly>"
+  x
+# 117 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_other_type_) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_separated_nonempty_list_ETOILE_located_other_type__ ->
+    
+# 250 "<standard.mly>"
+    ( [ x ] )
+# 122 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 185 "src/hopixParser.mly"
+                        lst
+# 127 "src/hopixParser__mock.ml.mock"
+   : 'tv_and_fun_def) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 185 "src/hopixParser.mly"
+        fun_def
+# 131 "src/hopixParser__mock.ml.mock"
+   : 'tv_fun_def) (_startpos_fun_def_ : Lexing.position) (_endpos_fun_def_ : Lexing.position) (_startofs_fun_def_ : int) (_endofs_fun_def_ : int) (_loc_fun_def_ : Lexing.position * Lexing.position) (
+# 185 "src/hopixParser.mly"
+   _1
+# 135 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_vdefinition ->
+    
+# 185 "src/hopixParser.mly"
+                                        ( RecFunctions(fun_def :: lst) )
+# 140 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 184 "src/hopixParser.mly"
+                                                                       e
+# 145 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) (
+# 184 "src/hopixParser.mly"
+                                                                 _5
+# 149 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__5_ : Lexing.position) (_endpos__5_ : Lexing.position) (_startofs__5_ : int) (_endofs__5_ : int) (_loc__5_ : Lexing.position * Lexing.position) (
+# 184 "src/hopixParser.mly"
+                                    t_scheme
+# 153 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type_scheme_) (_startpos_t_scheme_ : Lexing.position) (_endpos_t_scheme_ : Lexing.position) (_startofs_t_scheme_ : int) (_endofs_t_scheme_ : int) (_loc_t_scheme_ : Lexing.position * Lexing.position) (
+# 184 "src/hopixParser.mly"
+                             _3
+# 157 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 184 "src/hopixParser.mly"
+        var_id
+# 161 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_ident_) (_startpos_var_id_ : Lexing.position) (_endpos_var_id_ : Lexing.position) (_startofs_var_id_ : int) (_endofs_var_id_ : int) (_loc_var_id_ : Lexing.position * Lexing.position) (
+# 184 "src/hopixParser.mly"
+   _1
+# 165 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_vdefinition ->
+    
+# 184 "src/hopixParser.mly"
+                                                                                       ( SimpleValue (var_id, Some (t_scheme), e) )
+# 170 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 183 "src/hopixParser.mly"
+                                   e
+# 175 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) (
+# 183 "src/hopixParser.mly"
+                             _3
+# 179 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 183 "src/hopixParser.mly"
+        var_id
+# 183 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_ident_) (_startpos_var_id_ : Lexing.position) (_endpos_var_id_ : Lexing.position) (_startofs_var_id_ : int) (_endofs_var_id_ : int) (_loc_var_id_ : Lexing.position * Lexing.position) (
+# 183 "src/hopixParser.mly"
+   _1
+# 187 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_vdefinition ->
+    
+# 183 "src/hopixParser.mly"
+                                                   ( SimpleValue (var_id, None, e) )
+# 192 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 191 "src/hopixParser.mly"
+    ident_op
+# 197 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_ident_op_) (_startpos_ident_op_ : Lexing.position) (_endpos_ident_op_ : Lexing.position) (_startofs_ident_op_ : int) (_endofs_ident_op_ : int) (_loc_ident_op_ : Lexing.position * Lexing.position) : 'tv_variable_op ->
+    
+# 191 "src/hopixParser.mly"
+                               ( Variable (ident_op, None) )
+# 202 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 197 "src/hopixParser.mly"
+    var_id
+# 207 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_ident_) (_startpos_var_id_ : Lexing.position) (_endpos_var_id_ : Lexing.position) (_startofs_var_id_ : int) (_endofs_var_id_ : int) (_loc_var_id_ : Lexing.position * Lexing.position) : 'tv_v_id ->
+    
+# 197 "src/hopixParser.mly"
+                          ( var_id )
+# 212 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 97 "src/hopixParser.mly"
+                             lst
+# 217 "src/hopixParser__mock.ml.mock"
+   : 'tv_types) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 97 "src/hopixParser.mly"
+                    _2
+# 221 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 97 "src/hopixParser.mly"
+    t
+# 225 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type__) (_startpos_t_ : Lexing.position) (_endpos_t_ : Lexing.position) (_startofs_t_ : int) (_endofs_t_ : int) (_loc_t_ : Lexing.position * Lexing.position) : 'tv_types ->
+    
+# 97 "src/hopixParser.mly"
+                                       ( t :: lst )
+# 230 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 96 "src/hopixParser.mly"
+    t
+# 235 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type__) (_startpos_t_ : Lexing.position) (_endpos_t_ : Lexing.position) (_startofs_t_ : int) (_endofs_t_ : int) (_loc_t_ : Lexing.position * Lexing.position) : 'tv_types ->
+    
+# 96 "src/hopixParser.mly"
+                     ( [t] )
+# 240 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 56 "src/hopixParser.mly"
+                                                  _4
+# 245 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 56 "src/hopixParser.mly"
+                                        lst
+# 249 "src/hopixParser__mock.ml.mock"
+   : 'tv_t_vars) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 56 "src/hopixParser.mly"
+             ty_var
+# 253 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_t_variable_) (_startpos_ty_var_ : Lexing.position) (_endpos_ty_var_ : Lexing.position) (_startofs_ty_var_ : int) (_endofs_ty_var_ : int) (_loc_ty_var_ : Lexing.position * Lexing.position) (
+# 56 "src/hopixParser.mly"
+   _1
+# 257 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_type_variables ->
+    
+# 56 "src/hopixParser.mly"
+                                                            ( ty_var :: lst )
+# 262 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_type_variables ->
+    
+# 55 "src/hopixParser.mly"
+    ( [] )
+# 268 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 112 "src/hopixParser.mly"
+    tuple
+# 273 "src/hopixParser__mock.ml.mock"
+   : 'tv_separated_nonempty_list_ETOILE_located_other_type__) (_startpos_tuple_ : Lexing.position) (_endpos_tuple_ : Lexing.position) (_startofs_tuple_ : int) (_endofs_tuple_ : int) (_loc_tuple_ : Lexing.position * Lexing.position) : 'tv_type_tuple ->
+    
+# 112 "src/hopixParser.mly"
+                                                               ( 
+    match tuple with 
+      | [t] -> Position.value t
+      | _ -> TyTuple tuple )
+# 281 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 128 "src/hopixParser.mly"
+                               ty
+# 286 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type__) (_startpos_ty_ : Lexing.position) (_endpos_ty_ : Lexing.position) (_startofs_ty_ : int) (_endofs_ty_ : int) (_loc_ty_ : Lexing.position * Lexing.position) (
+# 128 "src/hopixParser.mly"
+    ty_var_lst
+# 290 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_croch_tvars) (_startpos_ty_var_lst_ : Lexing.position) (_endpos_ty_var_lst_ : Lexing.position) (_startofs_ty_var_lst_ : int) (_endofs_ty_var_lst_ : int) (_loc_ty_var_lst_ : Lexing.position * Lexing.position) : 'tv_type_scheme ->
+    
+# 128 "src/hopixParser.mly"
+                                                 ( ForallTy (ty_var_lst, ty) )
+# 295 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 64 "src/hopixParser.mly"
+         t_def
+# 300 "src/hopixParser__mock.ml.mock"
+   : 'tv_tdefinition) (_startpos_t_def_ : Lexing.position) (_endpos_t_def_ : Lexing.position) (_startofs_t_def_ : int) (_endofs_t_def_ : int) (_loc_t_def_ : Lexing.position * Lexing.position) (
+# 64 "src/hopixParser.mly"
+   _1
+# 304 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_type_definition ->
+    
+# 64 "src/hopixParser.mly"
+                           ( t_def )
+# 309 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_type_definition ->
+    
+# 63 "src/hopixParser.mly"
+    ( Abstract )
+# 315 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 109 "src/hopixParser.mly"
+    t
+# 320 "src/hopixParser__mock.ml.mock"
+   : 'tv_type_tuple) (_startpos_t_ : Lexing.position) (_endpos_t_ : Lexing.position) (_startofs_t_ : int) (_endofs_t_ : int) (_loc_t_ : Lexing.position * Lexing.position) : 'tv_type_ ->
+    
+# 109 "src/hopixParser.mly"
+                 ( t )
+# 325 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 108 "src/hopixParser.mly"
+                                     type2
+# 330 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type__) (_startpos_type2_ : Lexing.position) (_endpos_type2_ : Lexing.position) (_startofs_type2_ : int) (_endofs_type2_ : int) (_loc_type2_ : Lexing.position * Lexing.position) (
+# 108 "src/hopixParser.mly"
+                             _2
+# 334 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 108 "src/hopixParser.mly"
+    type1
+# 338 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type_tuple_) (_startpos_type1_ : Lexing.position) (_endpos_type1_ : Lexing.position) (_startofs_type1_ : int) (_endofs_type1_ : int) (_loc_type1_ : Lexing.position * Lexing.position) : 'tv_type_ ->
+    
+# 108 "src/hopixParser.mly"
+                                                          ( TyArrow (type1, type2) )
+# 343 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 79 "src/hopixParser.mly"
+                                                                             _6
+# 348 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__6_ : Lexing.position) (_endpos__6_ : Lexing.position) (_startofs__6_ : int) (_endofs__6_ : int) (_loc__6_ : Lexing.position * Lexing.position) (
+# 79 "src/hopixParser.mly"
+                                                      record_lst
+# 352 "src/hopixParser__mock.ml.mock"
+   : 'tv_other_record) (_startpos_record_lst_ : Lexing.position) (_endpos_record_lst_ : Lexing.position) (_startofs_record_lst_ : int) (_endofs_record_lst_ : int) (_loc_record_lst_ : Lexing.position * Lexing.position) (
+# 79 "src/hopixParser.mly"
+                                    ty
+# 356 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type__) (_startpos_ty_ : Lexing.position) (_endpos_ty_ : Lexing.position) (_startofs_ty_ : int) (_endofs_ty_ : int) (_loc_ty_ : Lexing.position * Lexing.position) (
+# 79 "src/hopixParser.mly"
+                             _3
+# 360 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 79 "src/hopixParser.mly"
+           lbl
+# 364 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_label_) (_startpos_lbl_ : Lexing.position) (_endpos_lbl_ : Lexing.position) (_startofs_lbl_ : int) (_endofs_lbl_ : int) (_loc_lbl_ : Lexing.position * Lexing.position) (
+# 79 "src/hopixParser.mly"
+   _1
+# 368 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_tdefinition ->
+    
+# 79 "src/hopixParser.mly"
+                                                                                     ( DefineRecordType ((lbl, ty) :: record_lst) )
+# 373 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 78 "src/hopixParser.mly"
+                                                             constr_lst
+# 378 "src/hopixParser__mock.ml.mock"
+   : 'tv_other_constr) (_startpos_constr_lst_ : Lexing.position) (_endpos_constr_lst_ : Lexing.position) (_startofs_constr_lst_ : int) (_endofs_constr_lst_ : int) (_loc_constr_lst_ : Lexing.position * Lexing.position) (
+# 78 "src/hopixParser.mly"
+                                      ty_lst
+# 382 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_paren_types) (_startpos_ty_lst_ : Lexing.position) (_endpos_ty_lst_ : Lexing.position) (_startofs_ty_lst_ : int) (_endofs_ty_lst_ : int) (_loc_ty_lst_ : Lexing.position * Lexing.position) (
+# 78 "src/hopixParser.mly"
+            constr
+# 386 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_constr_id_) (_startpos_constr_ : Lexing.position) (_endpos_constr_ : Lexing.position) (_startofs_constr_ : int) (_endofs_constr_ : int) (_loc_constr_ : Lexing.position * Lexing.position) (
+# 78 "src/hopixParser.mly"
+   _1
+# 390 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_bar) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_tdefinition ->
+    
+# 78 "src/hopixParser.mly"
+                                                                                     ( DefineSumType ((constr, ty_lst) :: constr_lst) )
+# 395 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 52 "src/hopixParser.mly"
+    t_con
+# 400 "src/hopixParser__mock.ml.mock"
+   : (
 # 12 "src/hopixParser.mly"
+      (string)
+# 404 "src/hopixParser__mock.ml.mock"
+  )) (_startpos_t_con_ : Lexing.position) (_endpos_t_con_ : Lexing.position) (_startofs_t_con_ : int) (_endofs_t_con_ : int) (_loc_t_con_ : Lexing.position * Lexing.position) : 'tv_tcon ->
+    
+# 52 "src/hopixParser.mly"
+                ( TCon t_con )
+# 409 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 60 "src/hopixParser.mly"
+                                       lst
+# 414 "src/hopixParser__mock.ml.mock"
+   : 'tv_t_vars) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 60 "src/hopixParser.mly"
+            ty_var
+# 418 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_t_variable_) (_startpos_ty_var_ : Lexing.position) (_endpos_ty_var_ : Lexing.position) (_startofs_ty_var_ : int) (_endofs_ty_var_ : int) (_loc_ty_var_ : Lexing.position * Lexing.position) (
+# 60 "src/hopixParser.mly"
+   _1
+# 422 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_t_vars ->
+    
+# 60 "src/hopixParser.mly"
+                                                  ( ty_var :: lst )
+# 427 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_t_vars ->
+    
+# 59 "src/hopixParser.mly"
+    ( [] )
+# 433 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 135 "src/hopixParser.mly"
+    ty_var
+# 438 "src/hopixParser__mock.ml.mock"
+   : (
+# 12 "src/hopixParser.mly"
+      (string)
+# 442 "src/hopixParser__mock.ml.mock"
+  )) (_startpos_ty_var_ : Lexing.position) (_endpos_ty_var_ : Lexing.position) (_startofs_ty_var_ : int) (_endofs_ty_var_ : int) (_loc_ty_var_ : Lexing.position * Lexing.position) : 'tv_t_variable ->
+    
+# 135 "src/hopixParser.mly"
+                         ( TId ty_var )
+# 447 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 40 "src/hopixParser.mly"
+   _1
+# 452 "src/hopixParser__mock.ml.mock"
+   : 'tv_error) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : (
+# 16 "src/hopixParser.mly"
       (HopixAST.t)
-# 27 "src/hopixParser__mock.ml.mock"
+# 456 "src/hopixParser__mock.ml.mock"
   ) ->
     (
-# 17 "src/hopixParser.mly"
-(
-   []
-)
-# 34 "src/hopixParser__mock.ml.mock"
+# 40 "src/hopixParser.mly"
+          ( raise (Failure "Syntax error") )
+# 461 "src/hopixParser__mock.ml.mock"
      : 'tv_program) in
-  ((let rec diverge() = diverge() in diverge()) : 'tv_program)
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 39 "src/hopixParser.mly"
+                    _2
+# 466 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 39 "src/hopixParser.mly"
+    defs
+# 470 "src/hopixParser__mock.ml.mock"
+   : 'tv_definitions) (_startpos_defs_ : Lexing.position) (_endpos_defs_ : Lexing.position) (_startofs_defs_ : int) (_endofs_defs_ : int) (_loc_defs_ : Lexing.position * Lexing.position) : (
+# 16 "src/hopixParser.mly"
+      (HopixAST.t)
+# 474 "src/hopixParser__mock.ml.mock"
+  ) ->
+    (
+# 39 "src/hopixParser.mly"
+                         ( defs )
+# 479 "src/hopixParser__mock.ml.mock"
+     : 'tv_program) in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 278 "src/hopixParser.mly"
+                                     lst
+# 484 "src/hopixParser__mock.ml.mock"
+   : 'tv_pattern_lst) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 278 "src/hopixParser.mly"
+            pattern
+# 488 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_pattern_ : Lexing.position) (_endpos_pattern_ : Lexing.position) (_startofs_pattern_ : int) (_endofs_pattern_ : int) (_loc_pattern_ : Lexing.position * Lexing.position) (
+# 278 "src/hopixParser.mly"
+   _1
+# 492 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_pattern_lst ->
+    
+# 278 "src/hopixParser.mly"
+                                                     ( pattern :: lst )
+# 497 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_pattern_lst ->
+    
+# 277 "src/hopixParser.mly"
+    ( [] )
+# 503 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 265 "src/hopixParser.mly"
+                    _3
+# 508 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 265 "src/hopixParser.mly"
+           p
+# 512 "src/hopixParser__mock.ml.mock"
+   : 'tv_pattern) (_startpos_p_ : Lexing.position) (_endpos_p_ : Lexing.position) (_startofs_p_ : int) (_endofs_p_ : int) (_loc_p_ : Lexing.position * Lexing.position) (
+# 265 "src/hopixParser.mly"
+   _1
+# 516 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 265 "src/hopixParser.mly"
+                            ( p )
+# 521 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 264 "src/hopixParser.mly"
+                                 p2
+# 526 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_p2_ : Lexing.position) (_endpos_p2_ : Lexing.position) (_startofs_p2_ : int) (_endofs_p2_ : int) (_loc_p2_ : Lexing.position * Lexing.position) (
+# 264 "src/hopixParser.mly"
+                       _2
+# 530 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 264 "src/hopixParser.mly"
+    p1
+# 534 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_p1_ : Lexing.position) (_endpos_p1_ : Lexing.position) (_startofs_p1_ : int) (_endofs_p1_ : int) (_loc_p1_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 264 "src/hopixParser.mly"
+                                                     ( PAnd [p1; p2] )
+# 539 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 263 "src/hopixParser.mly"
+                              p2
+# 544 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_p2_ : Lexing.position) (_endpos_p2_ : Lexing.position) (_startofs_p2_ : int) (_endofs_p2_ : int) (_loc_p2_ : Lexing.position * Lexing.position) (
+# 263 "src/hopixParser.mly"
+                       _2
+# 548 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 263 "src/hopixParser.mly"
+    p1
+# 552 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_p1_ : Lexing.position) (_endpos_p1_ : Lexing.position) (_startofs_p1_ : int) (_endofs_p1_ : int) (_loc_p1_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 263 "src/hopixParser.mly"
+                                                  ( POr [p1; p2] )
+# 557 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 262 "src/hopixParser.mly"
+    lit
+# 562 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_literal_) (_startpos_lit_ : Lexing.position) (_endpos_lit_ : Lexing.position) (_startofs_lit_ : int) (_endofs_lit_ : int) (_loc_lit_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 262 "src/hopixParser.mly"
+                         ( PLiteral lit )
+# 567 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 261 "src/hopixParser.mly"
+                                                                                                   t_lst
+# 572 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_chevr) (_startpos_t_lst_ : Lexing.position) (_endpos_t_lst_ : Lexing.position) (_startofs_t_lst_ : int) (_endofs_t_lst_ : int) (_loc_t_lst_ : Lexing.position * Lexing.position) (
+# 261 "src/hopixParser.mly"
+                                                                                           _6
+# 576 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__6_ : Lexing.position) (_endpos__6_ : Lexing.position) (_startofs__6_ : int) (_endofs__6_ : int) (_loc__6_ : Lexing.position * Lexing.position) (
+# 261 "src/hopixParser.mly"
+                                                            record_lst
+# 580 "src/hopixParser__mock.ml.mock"
+   : 'tv_other_record_pattern) (_startpos_record_lst_ : Lexing.position) (_endpos_record_lst_ : Lexing.position) (_startofs_record_lst_ : int) (_endofs_record_lst_ : int) (_loc_record_lst_ : Lexing.position * Lexing.position) (
+# 261 "src/hopixParser.mly"
+                                   pattern
+# 584 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_pattern_ : Lexing.position) (_endpos_pattern_ : Lexing.position) (_startofs_pattern_ : int) (_endofs_pattern_ : int) (_loc_pattern_ : Lexing.position * Lexing.position) (
+# 261 "src/hopixParser.mly"
+                             _3
+# 588 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 261 "src/hopixParser.mly"
+           lbl
+# 592 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_label_) (_startpos_lbl_ : Lexing.position) (_endpos_lbl_ : Lexing.position) (_startofs_lbl_ : int) (_endofs_lbl_ : int) (_loc_lbl_ : Lexing.position * Lexing.position) (
+# 261 "src/hopixParser.mly"
+   _1
+# 596 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 261 "src/hopixParser.mly"
+                                                                                                                   ( PRecord ((lbl, pattern) :: record_lst, t_lst) )
+# 601 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 260 "src/hopixParser.mly"
+                                              e_lst
+# 606 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_parent_pattern) (_startpos_e_lst_ : Lexing.position) (_endpos_e_lst_ : Lexing.position) (_startofs_e_lst_ : int) (_endofs_e_lst_ : int) (_loc_e_lst_ : Lexing.position * Lexing.position) (
+# 260 "src/hopixParser.mly"
+                              t_lst
+# 610 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_chevr) (_startpos_t_lst_ : Lexing.position) (_endpos_t_lst_ : Lexing.position) (_startofs_t_lst_ : int) (_endofs_t_lst_ : int) (_loc_t_lst_ : Lexing.position * Lexing.position) (
+# 260 "src/hopixParser.mly"
+    constr
+# 614 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_constr_id_) (_startpos_constr_ : Lexing.position) (_endpos_constr_ : Lexing.position) (_startofs_constr_ : int) (_endofs_constr_ : int) (_loc_constr_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 260 "src/hopixParser.mly"
+                                                                       ( PTaggedValue (constr, t_lst, e_lst) )
+# 619 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 259 "src/hopixParser.mly"
+                                   ty
+# 624 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type__) (_startpos_ty_ : Lexing.position) (_endpos_ty_ : Lexing.position) (_startofs_ty_ : int) (_endofs_ty_ : int) (_loc_ty_ : Lexing.position * Lexing.position) (
+# 259 "src/hopixParser.mly"
+                            _2
+# 628 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 259 "src/hopixParser.mly"
+    pattern
+# 632 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_pattern_ : Lexing.position) (_endpos_pattern_ : Lexing.position) (_startofs_pattern_ : int) (_endofs_pattern_ : int) (_loc_pattern_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 259 "src/hopixParser.mly"
+                                                     ( PTypeAnnotation (pattern, ty) )
+# 637 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 258 "src/hopixParser.mly"
+                                                   _4
+# 642 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 258 "src/hopixParser.mly"
+                                    lst
+# 646 "src/hopixParser__mock.ml.mock"
+   : 'tv_pattern_lst) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 258 "src/hopixParser.mly"
+           pattern
+# 650 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_pattern_ : Lexing.position) (_endpos_pattern_ : Lexing.position) (_startofs_pattern_ : int) (_endofs_pattern_ : int) (_loc_pattern_ : Lexing.position * Lexing.position) (
+# 258 "src/hopixParser.mly"
+   _1
+# 654 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 258 "src/hopixParser.mly"
+                                                           ( PTuple (pattern :: lst) )
+# 659 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 257 "src/hopixParser.mly"
+          _2
+# 664 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 257 "src/hopixParser.mly"
+   _1
+# 668 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 257 "src/hopixParser.mly"
+                  ( PTuple [] )
+# 673 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 256 "src/hopixParser.mly"
+   _1
+# 678 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 256 "src/hopixParser.mly"
+         ( PWildcard )
+# 683 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 255 "src/hopixParser.mly"
+    var_id
+# 688 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_ident_) (_startpos_var_id_ : Lexing.position) (_endpos_var_id_ : Lexing.position) (_startofs_var_id_ : int) (_endofs_var_id_ : int) (_loc_var_id_ : Lexing.position * Lexing.position) : 'tv_pattern ->
+    
+# 255 "src/hopixParser.mly"
+                          ( PVariable var_id )
+# 693 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 120 "src/hopixParser.mly"
+                   _3
+# 698 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 120 "src/hopixParser.mly"
+           ty
+# 702 "src/hopixParser__mock.ml.mock"
+   : 'tv_type_) (_startpos_ty_ : Lexing.position) (_endpos_ty_ : Lexing.position) (_startofs_ty_ : int) (_endofs_ty_ : int) (_loc_ty_ : Lexing.position * Lexing.position) (
+# 120 "src/hopixParser.mly"
+   _1
+# 706 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_other_type ->
+    
+# 120 "src/hopixParser.mly"
+                           ( ty )
+# 711 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 119 "src/hopixParser.mly"
+    ty_var
+# 716 "src/hopixParser__mock.ml.mock"
+   : (
+# 12 "src/hopixParser.mly"
+      (string)
+# 720 "src/hopixParser__mock.ml.mock"
+  )) (_startpos_ty_var_ : Lexing.position) (_endpos_ty_var_ : Lexing.position) (_startofs_ty_var_ : int) (_endofs_ty_var_ : int) (_loc_ty_var_ : Lexing.position * Lexing.position) : 'tv_other_type ->
+    
+# 119 "src/hopixParser.mly"
+                         ( TyVar (TId ty_var) )
+# 725 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 118 "src/hopixParser.mly"
+                ty_lst
+# 730 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_chevr_types) (_startpos_ty_lst_ : Lexing.position) (_endpos_ty_lst_ : Lexing.position) (_startofs_ty_lst_ : int) (_endofs_ty_lst_ : int) (_loc_ty_lst_ : Lexing.position * Lexing.position) (
+# 118 "src/hopixParser.mly"
+    t_con
+# 734 "src/hopixParser__mock.ml.mock"
+   : (
+# 12 "src/hopixParser.mly"
+      (string)
+# 738 "src/hopixParser__mock.ml.mock"
+  )) (_startpos_t_con_ : Lexing.position) (_endpos_t_con_ : Lexing.position) (_startofs_t_con_ : int) (_endofs_t_con_ : int) (_loc_t_con_ : Lexing.position * Lexing.position) : 'tv_other_type ->
+    
+# 118 "src/hopixParser.mly"
+                                       ( TyCon (TCon t_con, ty_lst) )
+# 743 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 282 "src/hopixParser.mly"
+                                                            record_lst
+# 748 "src/hopixParser__mock.ml.mock"
+   : 'tv_other_record_pattern) (_startpos_record_lst_ : Lexing.position) (_endpos_record_lst_ : Lexing.position) (_startofs_record_lst_ : int) (_endofs_record_lst_ : int) (_loc_record_lst_ : Lexing.position * Lexing.position) (
+# 282 "src/hopixParser.mly"
+                                   pattern
+# 752 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_pattern_ : Lexing.position) (_endpos_pattern_ : Lexing.position) (_startofs_pattern_ : int) (_endofs_pattern_ : int) (_loc_pattern_ : Lexing.position * Lexing.position) (
+# 282 "src/hopixParser.mly"
+                             _3
+# 756 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 282 "src/hopixParser.mly"
+           lbl
+# 760 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_label_) (_startpos_lbl_ : Lexing.position) (_endpos_lbl_ : Lexing.position) (_startofs_lbl_ : int) (_endofs_lbl_ : int) (_loc_lbl_ : Lexing.position * Lexing.position) (
+# 282 "src/hopixParser.mly"
+  _1
+# 764 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_other_record_pattern ->
+    
+# 282 "src/hopixParser.mly"
+                                                                                            ( (lbl, pattern) :: record_lst )
+# 769 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_other_record_pattern ->
+    
+# 281 "src/hopixParser.mly"
+   ( [] )
+# 775 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 224 "src/hopixParser.mly"
+                                                       record_lst
+# 780 "src/hopixParser__mock.ml.mock"
+   : 'tv_other_record_egal) (_startpos_record_lst_ : Lexing.position) (_endpos_record_lst_ : Lexing.position) (_startofs_record_lst_ : int) (_endofs_record_lst_ : int) (_loc_record_lst_ : Lexing.position * Lexing.position) (
+# 224 "src/hopixParser.mly"
+                                    expr
+# 784 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 224 "src/hopixParser.mly"
+                              _3
+# 788 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 224 "src/hopixParser.mly"
+            lbl
+# 792 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_label_) (_startpos_lbl_ : Lexing.position) (_endpos_lbl_ : Lexing.position) (_startofs_lbl_ : int) (_endofs_lbl_ : int) (_loc_lbl_ : Lexing.position * Lexing.position) (
+# 224 "src/hopixParser.mly"
+   _1
+# 796 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_other_record_egal ->
+    
+# 224 "src/hopixParser.mly"
+                                                                                    ( (lbl, expr) :: record_lst )
+# 801 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_other_record_egal ->
+    
+# 223 "src/hopixParser.mly"
+    ( [] )
+# 807 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 105 "src/hopixParser.mly"
+                                                       record_lst
+# 812 "src/hopixParser__mock.ml.mock"
+   : 'tv_other_record) (_startpos_record_lst_ : Lexing.position) (_endpos_record_lst_ : Lexing.position) (_startofs_record_lst_ : int) (_endofs_record_lst_ : int) (_loc_record_lst_ : Lexing.position * Lexing.position) (
+# 105 "src/hopixParser.mly"
+                                     ty
+# 816 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type__) (_startpos_ty_ : Lexing.position) (_endpos_ty_ : Lexing.position) (_startofs_ty_ : int) (_endofs_ty_ : int) (_loc_ty_ : Lexing.position * Lexing.position) (
+# 105 "src/hopixParser.mly"
+                              _3
+# 820 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 105 "src/hopixParser.mly"
+            lbl
+# 824 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_label_) (_startpos_lbl_ : Lexing.position) (_endpos_lbl_ : Lexing.position) (_startofs_lbl_ : int) (_endofs_lbl_ : int) (_loc_lbl_ : Lexing.position * Lexing.position) (
+# 105 "src/hopixParser.mly"
+   _1
+# 828 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_other_record ->
+    
+# 105 "src/hopixParser.mly"
+                                                                               ( (lbl, ty) :: record_lst )
+# 833 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_other_record ->
+    
+# 104 "src/hopixParser.mly"
+    ( [] )
+# 839 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 101 "src/hopixParser.mly"
+                                                           constr_lst
+# 844 "src/hopixParser__mock.ml.mock"
+   : 'tv_other_constr) (_startpos_constr_lst_ : Lexing.position) (_endpos_constr_lst_ : Lexing.position) (_startofs_constr_lst_ : int) (_endofs_constr_lst_ : int) (_loc_constr_lst_ : Lexing.position * Lexing.position) (
+# 101 "src/hopixParser.mly"
+                                    ty_lst
+# 848 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_paren_types) (_startpos_ty_lst_ : Lexing.position) (_endpos_ty_lst_ : Lexing.position) (_startofs_ty_lst_ : int) (_endofs_ty_lst_ : int) (_loc_ty_lst_ : Lexing.position * Lexing.position) (
+# 101 "src/hopixParser.mly"
+          constr
+# 852 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_constr_id_) (_startpos_constr_ : Lexing.position) (_endpos_constr_ : Lexing.position) (_startofs_constr_ : int) (_endofs_constr_ : int) (_loc_constr_ : Lexing.position * Lexing.position) (
+# 101 "src/hopixParser.mly"
+   _1
+# 856 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_other_constr ->
+    
+# 101 "src/hopixParser.mly"
+                                                                                   ( (constr, ty_lst) :: constr_lst )
+# 861 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_other_constr ->
+    
+# 100 "src/hopixParser.mly"
+    ( [] )
+# 867 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 205 "src/hopixParser.mly"
+    t_lst
+# 872 "src/hopixParser__mock.ml.mock"
+   : 'tv_types) (_startpos_t_lst_ : Lexing.position) (_endpos_t_lst_ : Lexing.position) (_startofs_t_lst_ : int) (_endofs_t_lst_ : int) (_loc_t_lst_ : Lexing.position * Lexing.position) : 'tv_opt_types ->
+    
+# 205 "src/hopixParser.mly"
+                ( t_lst )
+# 877 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_opt_types ->
+    
+# 204 "src/hopixParser.mly"
+    ( [] )
+# 883 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 274 "src/hopixParser.mly"
+                                             _4
+# 888 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 274 "src/hopixParser.mly"
+                              lst
+# 892 "src/hopixParser__mock.ml.mock"
+   : 'tv_pattern_lst) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 274 "src/hopixParser.mly"
+           p
+# 896 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_p_ : Lexing.position) (_endpos_p_ : Lexing.position) (_startofs_p_ : int) (_endofs_p_ : int) (_loc_p_ : Lexing.position * Lexing.position) (
+# 274 "src/hopixParser.mly"
+   _1
+# 900 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_opt_parent_pattern ->
+    
+# 274 "src/hopixParser.mly"
+                                                     ( p :: lst )
+# 905 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_opt_parent_pattern ->
+    
+# 273 "src/hopixParser.mly"
+    ( [] )
+# 911 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 209 "src/hopixParser.mly"
+                                       _4
+# 916 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 209 "src/hopixParser.mly"
+                           lst
+# 920 "src/hopixParser__mock.ml.mock"
+   : 'tv_expr_lst) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 209 "src/hopixParser.mly"
+           e
+# 924 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) (
+# 209 "src/hopixParser.mly"
+   _1
+# 928 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_opt_parent_expr ->
+    
+# 209 "src/hopixParser.mly"
+                                               ( e :: lst )
+# 933 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_opt_parent_expr ->
+    
+# 208 "src/hopixParser.mly"
+    ( [] )
+# 939 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 93 "src/hopixParser.mly"
+                    _3
+# 944 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 93 "src/hopixParser.mly"
+           lst
+# 948 "src/hopixParser__mock.ml.mock"
+   : 'tv_types) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 93 "src/hopixParser.mly"
+   _1
+# 952 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_opt_paren_types ->
+    
+# 93 "src/hopixParser.mly"
+                            ( lst )
+# 957 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_opt_paren_types ->
+    
+# 92 "src/hopixParser.mly"
+    ( [] )
+# 963 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 217 "src/hopixParser.mly"
+                                  _4
+# 968 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 217 "src/hopixParser.mly"
+                expr
+# 972 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 217 "src/hopixParser.mly"
+        _2
+# 976 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 217 "src/hopixParser.mly"
+   _1
+# 980 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_opt_else ->
+    
+# 217 "src/hopixParser.mly"
+                                          ( expr )
+# 985 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 216 "src/hopixParser.mly"
+    lit_else
+# 990 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_litt_else_) (_startpos_lit_else_ : Lexing.position) (_endpos_lit_else_ : Lexing.position) (_startofs_lit_else_ : int) (_endofs_lit_else_ : int) (_loc_lit_else_ : Lexing.position * Lexing.position) : 'tv_opt_else ->
+    
+# 216 "src/hopixParser.mly"
+                                ( lit_else )
+# 995 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 132 "src/hopixParser.mly"
+                                                _4
+# 1000 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 132 "src/hopixParser.mly"
+                                      lst
+# 1004 "src/hopixParser__mock.ml.mock"
+   : 'tv_t_vars) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 132 "src/hopixParser.mly"
+           ty_var
+# 1008 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_t_variable_) (_startpos_ty_var_ : Lexing.position) (_endpos_ty_var_ : Lexing.position) (_startofs_ty_var_ : int) (_endofs_ty_var_ : int) (_loc_ty_var_ : Lexing.position * Lexing.position) (
+# 132 "src/hopixParser.mly"
+   _1
+# 1012 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_opt_croch_tvars ->
+    
+# 132 "src/hopixParser.mly"
+                                                        ( ty_var :: lst )
+# 1017 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_opt_croch_tvars ->
+    
+# 131 "src/hopixParser.mly"
+    ( [] )
+# 1023 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 124 "src/hopixParser.mly"
+                    _3
+# 1028 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 124 "src/hopixParser.mly"
+             t
+# 1032 "src/hopixParser__mock.ml.mock"
+   : 'tv_types) (_startpos_t_ : Lexing.position) (_endpos_t_ : Lexing.position) (_startofs_t_ : int) (_endofs_t_ : int) (_loc_t_ : Lexing.position * Lexing.position) (
+# 124 "src/hopixParser.mly"
+   _1
+# 1036 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_opt_chevr_types ->
+    
+# 124 "src/hopixParser.mly"
+                              ( t )
+# 1041 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_opt_chevr_types ->
+    
+# 123 "src/hopixParser.mly"
+    ( [] )
+# 1047 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 201 "src/hopixParser.mly"
+                          _3
+# 1052 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 201 "src/hopixParser.mly"
+             lst
+# 1056 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_types) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 201 "src/hopixParser.mly"
+   _1
+# 1060 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_opt_chevr ->
+    
+# 201 "src/hopixParser.mly"
+                                    (Some (lst))
+# 1065 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_opt_chevr ->
+    
+# 200 "src/hopixParser.mly"
+    (None)
+# 1071 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 242 "src/hopixParser.mly"
+   _1
+# 1076 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_opt_bar_branch ->
+    
+# 242 "src/hopixParser.mly"
+          ( [] )
+# 1081 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_opt_bar_branch ->
+    
+# 241 "src/hopixParser.mly"
+    ( [] )
+# 1087 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 89 "src/hopixParser.mly"
+   _1
+# 1092 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_opt_bar ->
+    
+# 89 "src/hopixParser.mly"
+          ( [] )
+# 1097 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_opt_bar ->
+    
+# 88 "src/hopixParser.mly"
+    ( [] )
+# 1103 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1108 "src/hopixParser__mock.ml.mock"
+   : 'tv_variable_op) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_variable_op_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1115 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1120 "src/hopixParser__mock.ml.mock"
+   : 'tv_type_tuple) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_type_tuple_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1127 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1132 "src/hopixParser__mock.ml.mock"
+   : 'tv_type_scheme) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_type_scheme_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1139 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1144 "src/hopixParser__mock.ml.mock"
+   : 'tv_type_) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_type__ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1151 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1156 "src/hopixParser__mock.ml.mock"
+   : 'tv_tcon) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_tcon_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1163 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1168 "src/hopixParser__mock.ml.mock"
+   : 'tv_t_variable) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_t_variable_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1175 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1180 "src/hopixParser__mock.ml.mock"
+   : 'tv_pattern) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_pattern_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1187 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1192 "src/hopixParser__mock.ml.mock"
+   : 'tv_other_type) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_other_type_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1199 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1204 "src/hopixParser__mock.ml.mock"
+   : 'tv_litt_else) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_litt_else_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1211 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1216 "src/hopixParser__mock.ml.mock"
+   : 'tv_literal) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_literal_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1223 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1228 "src/hopixParser__mock.ml.mock"
+   : 'tv_label) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_label_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1235 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1240 "src/hopixParser__mock.ml.mock"
+   : 'tv_ident_op) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_ident_op_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1247 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1252 "src/hopixParser__mock.ml.mock"
+   : 'tv_ident) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_ident_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1259 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1264 "src/hopixParser__mock.ml.mock"
+   : 'tv_expr_app) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_expr_app_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1271 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1276 "src/hopixParser__mock.ml.mock"
+   : 'tv_expr) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_expr_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1283 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1288 "src/hopixParser__mock.ml.mock"
+   : 'tv_do_until) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_do_until_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1295 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1300 "src/hopixParser__mock.ml.mock"
+   : 'tv_definition) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_definition_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1307 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1312 "src/hopixParser__mock.ml.mock"
+   : 'tv_constr_id) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_constr_id_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1319 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1324 "src/hopixParser__mock.ml.mock"
+   : 'tv_branch) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_branch_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1331 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1336 "src/hopixParser__mock.ml.mock"
+   : 'tv_apply_binop) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_apply_binop_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1343 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 284 "src/hopixParser.mly"
+                    x
+# 1348 "src/hopixParser__mock.ml.mock"
+   : 'tv_appl) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : 'tv_located_appl_ ->
+    
+# 284 "src/hopixParser.mly"
+                        (
+  Position.with_poss _startpos _endpos x
+)
+# 1355 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_litt_else ->
+    
+# 220 "src/hopixParser.mly"
+    ( Tuple [] )
+# 1361 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 270 "src/hopixParser.mly"
+    str
+# 1366 "src/hopixParser__mock.ml.mock"
+   : (
+# 12 "src/hopixParser.mly"
+      (string)
+# 1370 "src/hopixParser__mock.ml.mock"
+  )) (_startpos_str_ : Lexing.position) (_endpos_str_ : Lexing.position) (_startofs_str_ : int) (_endofs_str_ : int) (_loc_str_ : Lexing.position * Lexing.position) : 'tv_literal ->
+    
+# 270 "src/hopixParser.mly"
+               ( LString str )
+# 1375 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 269 "src/hopixParser.mly"
+    ch
+# 1380 "src/hopixParser__mock.ml.mock"
+   : (
+# 14 "src/hopixParser.mly"
+      (char)
+# 1384 "src/hopixParser__mock.ml.mock"
+  )) (_startpos_ch_ : Lexing.position) (_endpos_ch_ : Lexing.position) (_startofs_ch_ : int) (_endofs_ch_ : int) (_loc_ch_ : Lexing.position * Lexing.position) : 'tv_literal ->
+    
+# 269 "src/hopixParser.mly"
+            ( LChar ch )
+# 1389 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 268 "src/hopixParser.mly"
+    entier
+# 1394 "src/hopixParser__mock.ml.mock"
+   : (
+# 13 "src/hopixParser.mly"
+      (int64)
+# 1398 "src/hopixParser__mock.ml.mock"
+  )) (_startpos_entier_ : Lexing.position) (_endpos_entier_ : Lexing.position) (_startofs_entier_ : int) (_endofs_entier_ : int) (_loc_entier_ : Lexing.position * Lexing.position) : 'tv_literal ->
+    
+# 268 "src/hopixParser.mly"
+               ( LInt entier )
+# 1403 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 85 "src/hopixParser.mly"
+    lbl
+# 1408 "src/hopixParser__mock.ml.mock"
+   : (
+# 12 "src/hopixParser.mly"
+      (string)
+# 1412 "src/hopixParser__mock.ml.mock"
+  )) (_startpos_lbl_ : Lexing.position) (_endpos_lbl_ : Lexing.position) (_startofs_lbl_ : int) (_endofs_lbl_ : int) (_loc_lbl_ : Lexing.position * Lexing.position) : 'tv_label ->
+    
+# 85 "src/hopixParser.mly"
+              ( LId lbl )
+# 1417 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 194 "src/hopixParser.mly"
+    op
+# 1422 "src/hopixParser__mock.ml.mock"
+   : 'tv_binop) (_startpos_op_ : Lexing.position) (_endpos_op_ : Lexing.position) (_startofs_op_ : int) (_endofs_op_ : int) (_loc_op_ : Lexing.position * Lexing.position) : 'tv_ident_op ->
+    
+# 194 "src/hopixParser.mly"
+             ( Id op )
+# 1427 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 67 "src/hopixParser.mly"
+    id
+# 1432 "src/hopixParser__mock.ml.mock"
+   : (
+# 12 "src/hopixParser.mly"
+      (string)
+# 1436 "src/hopixParser__mock.ml.mock"
+  )) (_startpos_id_ : Lexing.position) (_endpos_id_ : Lexing.position) (_startofs_id_ : int) (_endofs_id_ : int) (_loc_id_ : Lexing.position * Lexing.position) : 'tv_ident ->
+    
+# 67 "src/hopixParser.mly"
+               ( Id id )
+# 1441 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 75 "src/hopixParser.mly"
+                                                        e
+# 1446 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) (
+# 75 "src/hopixParser.mly"
+                                                  _3
+# 1450 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 75 "src/hopixParser.mly"
+                          pattern
+# 1454 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_pattern_ : Lexing.position) (_endpos_pattern_ : Lexing.position) (_startofs_pattern_ : int) (_endofs_pattern_ : int) (_loc_pattern_ : Lexing.position * Lexing.position) (
+# 75 "src/hopixParser.mly"
+    var_id
+# 1458 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_ident_) (_startpos_var_id_ : Lexing.position) (_endpos_var_id_ : Lexing.position) (_startofs_var_id_ : int) (_endofs_var_id_ : int) (_loc_var_id_ : Lexing.position * Lexing.position) : 'tv_fun_def ->
+    
+# 75 "src/hopixParser.mly"
+                                                                        ( (var_id, None, FunctionDefinition (pattern, e)) )
+# 1463 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 74 "src/hopixParser.mly"
+                                                                                            e
+# 1468 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) (
+# 74 "src/hopixParser.mly"
+                                                                                      _5
+# 1472 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__5_ : Lexing.position) (_endpos__5_ : Lexing.position) (_startofs__5_ : int) (_endofs__5_ : int) (_loc__5_ : Lexing.position * Lexing.position) (
+# 74 "src/hopixParser.mly"
+                                                              pattern
+# 1476 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_pattern_ : Lexing.position) (_endpos_pattern_ : Lexing.position) (_startofs_pattern_ : int) (_endofs_pattern_ : int) (_loc_pattern_ : Lexing.position * Lexing.position) (
+# 74 "src/hopixParser.mly"
+                                        var_id
+# 1480 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_ident_) (_startpos_var_id_ : Lexing.position) (_endpos_var_id_ : Lexing.position) (_startofs_var_id_ : int) (_endofs_var_id_ : int) (_loc_var_id_ : Lexing.position * Lexing.position) (
+# 74 "src/hopixParser.mly"
+          t_scheme
+# 1484 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type_scheme_) (_startpos_t_scheme_ : Lexing.position) (_endpos_t_scheme_ : Lexing.position) (_startofs_t_scheme_ : int) (_endofs_t_scheme_ : int) (_loc_t_scheme_ : Lexing.position * Lexing.position) (
+# 74 "src/hopixParser.mly"
+   _1
+# 1488 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_fun_def ->
+    
+# 74 "src/hopixParser.mly"
+                                                                                                            ( (var_id, Some (t_scheme), FunctionDefinition (pattern, e)) )
+# 1493 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 172 "src/hopixParser.mly"
+    e
+# 1498 "src/hopixParser__mock.ml.mock"
+   : 'tv_expr_app) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) : 'tv_expr_suite ->
+    
+# 172 "src/hopixParser.mly"
+               (e)
+# 1503 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 171 "src/hopixParser.mly"
+          _2
+# 1508 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 171 "src/hopixParser.mly"
+   _1
+# 1512 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_suite ->
+    
+# 171 "src/hopixParser.mly"
+                  ( Tuple [] )
+# 1517 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 170 "src/hopixParser.mly"
+    lit
+# 1522 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_literal_) (_startpos_lit_ : Lexing.position) (_endpos_lit_ : Lexing.position) (_startofs_lit_ : int) (_endofs_lit_ : int) (_loc_lit_ : Lexing.position * Lexing.position) : 'tv_expr_suite ->
+    
+# 170 "src/hopixParser.mly"
+                         ( Literal lit )
+# 1527 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 155 "src/hopixParser.mly"
+    do_until
+# 1532 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_do_until_) (_startpos_do_until_ : Lexing.position) (_endpos_do_until_ : Lexing.position) (_startofs_do_until_ : int) (_endofs_do_until_ : int) (_loc_do_until_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 155 "src/hopixParser.mly"
+                               ( 
+    let expr = Position.value do_until in
+    match expr with
+    | While (_, e2) -> Sequence [e2; do_until]
+    | _ -> expr
+)
+# 1542 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 154 "src/hopixParser.mly"
+                                                     _5
+# 1547 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__5_ : Lexing.position) (_endpos__5_ : Lexing.position) (_startofs__5_ : int) (_endofs__5_ : int) (_loc__5_ : Lexing.position * Lexing.position) (
+# 154 "src/hopixParser.mly"
+                                    ty
+# 1551 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type__) (_startpos_ty_ : Lexing.position) (_endpos_ty_ : Lexing.position) (_startofs_ty_ : int) (_endofs_ty_ : int) (_loc_ty_ : Lexing.position * Lexing.position) (
+# 154 "src/hopixParser.mly"
+                             _3
+# 1555 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 154 "src/hopixParser.mly"
+           expr
+# 1559 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 154 "src/hopixParser.mly"
+   _1
+# 1563 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 154 "src/hopixParser.mly"
+                                                             ( TypeAnnotation (expr, ty) )
+# 1568 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 153 "src/hopixParser.mly"
+                    _3
+# 1573 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 153 "src/hopixParser.mly"
+           expr
+# 1577 "src/hopixParser__mock.ml.mock"
+   : 'tv_expr) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 153 "src/hopixParser.mly"
+   _1
+# 1581 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 153 "src/hopixParser.mly"
+                            ( expr )
+# 1586 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                                                                                                                           _13
+# 1591 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__13_ : Lexing.position) (_endpos__13_ : Lexing.position) (_startofs__13_ : int) (_endofs__13_ : int) (_loc__13_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                                                                                                           e3
+# 1595 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e3_ : Lexing.position) (_endpos_e3_ : Lexing.position) (_startofs_e3_ : int) (_endofs_e3_ : int) (_loc_e3_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                                                                                                   _11
+# 1599 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__11_ : Lexing.position) (_endpos__11_ : Lexing.position) (_startofs__11_ : int) (_endofs__11_ : int) (_loc__11_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                                                                                            _10
+# 1603 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__10_ : Lexing.position) (_endpos__10_ : Lexing.position) (_startofs__10_ : int) (_endofs__10_ : int) (_loc__10_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                                                                            e2
+# 1607 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e2_ : Lexing.position) (_endpos_e2_ : Lexing.position) (_startofs_e2_ : int) (_endofs_e2_ : int) (_loc_e2_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                                                                    _8
+# 1611 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__8_ : Lexing.position) (_endpos__8_ : Lexing.position) (_startofs__8_ : int) (_endofs__8_ : int) (_loc__8_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                                                                 _7
+# 1615 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__7_ : Lexing.position) (_endpos__7_ : Lexing.position) (_startofs__7_ : int) (_endofs__7_ : int) (_loc__7_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                                                          _6
+# 1619 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__6_ : Lexing.position) (_endpos__6_ : Lexing.position) (_startofs__6_ : int) (_endofs__6_ : int) (_loc__6_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                                          e1
+# 1623 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e1_ : Lexing.position) (_endpos_e1_ : Lexing.position) (_startofs_e1_ : int) (_endofs_e1_ : int) (_loc_e1_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                                  _4
+# 1627 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+                             _3
+# 1631 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+        var_id
+# 1635 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_ident_) (_startpos_var_id_ : Lexing.position) (_endpos_var_id_ : Lexing.position) (_startofs_var_id_ : int) (_endofs_var_id_ : int) (_loc_var_id_ : Lexing.position * Lexing.position) (
+# 152 "src/hopixParser.mly"
+   _1
+# 1639 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 152 "src/hopixParser.mly"
+                                                                                                                                   ( For (var_id, e1, e2, e3) )
+# 1644 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 151 "src/hopixParser.mly"
+                                                                _7
+# 1649 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__7_ : Lexing.position) (_endpos__7_ : Lexing.position) (_startofs__7_ : int) (_endofs__7_ : int) (_loc__7_ : Lexing.position * Lexing.position) (
+# 151 "src/hopixParser.mly"
+                                                e2
+# 1653 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e2_ : Lexing.position) (_endpos_e2_ : Lexing.position) (_startofs_e2_ : int) (_endofs_e2_ : int) (_loc_e2_ : Lexing.position * Lexing.position) (
+# 151 "src/hopixParser.mly"
+                                        _5
+# 1657 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__5_ : Lexing.position) (_endpos__5_ : Lexing.position) (_startofs__5_ : int) (_endofs__5_ : int) (_loc__5_ : Lexing.position * Lexing.position) (
+# 151 "src/hopixParser.mly"
+                                 _4
+# 1661 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 151 "src/hopixParser.mly"
+                 e1
+# 1665 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e1_ : Lexing.position) (_endpos_e1_ : Lexing.position) (_startofs_e1_ : int) (_endofs_e1_ : int) (_loc_e1_ : Lexing.position * Lexing.position) (
+# 151 "src/hopixParser.mly"
+         _2
+# 1669 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 151 "src/hopixParser.mly"
+   _1
+# 1673 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 151 "src/hopixParser.mly"
+                                                                        ( While (e1, e2) )
+# 1678 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 150 "src/hopixParser.mly"
+                                e2
+# 1683 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e2_ : Lexing.position) (_endpos_e2_ : Lexing.position) (_startofs_e2_ : int) (_endofs_e2_ : int) (_loc_e2_ : Lexing.position * Lexing.position) (
+# 150 "src/hopixParser.mly"
+                        _2
+# 1687 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 150 "src/hopixParser.mly"
+    e1
+# 1691 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_app_) (_startpos_e1_ : Lexing.position) (_endpos_e1_ : Lexing.position) (_startofs_e1_ : int) (_endofs_e1_ : int) (_loc_e1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 150 "src/hopixParser.mly"
+                                                 ( Assign (e1, e2) )
+# 1696 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 149 "src/hopixParser.mly"
+            expr
+# 1701 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 149 "src/hopixParser.mly"
+   _1
+# 1705 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 149 "src/hopixParser.mly"
+                               ( Read expr )
+# 1710 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 148 "src/hopixParser.mly"
+        expr
+# 1715 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 148 "src/hopixParser.mly"
+   _1
+# 1719 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 148 "src/hopixParser.mly"
+                           ( Ref expr )
+# 1724 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 147 "src/hopixParser.mly"
+                                                                          opt_else
+# 1729 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_else) (_startpos_opt_else_ : Lexing.position) (_endpos_opt_else_ : Lexing.position) (_startofs_opt_else_ : int) (_endofs_opt_else_ : int) (_loc_opt_else_ : Lexing.position * Lexing.position) (
+# 147 "src/hopixParser.mly"
+                                                                  _8
+# 1733 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__8_ : Lexing.position) (_endpos__8_ : Lexing.position) (_startofs__8_ : int) (_endofs__8_ : int) (_loc__8_ : Lexing.position * Lexing.position) (
+# 147 "src/hopixParser.mly"
+                                                  e2
+# 1737 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e2_ : Lexing.position) (_endpos_e2_ : Lexing.position) (_startofs_e2_ : int) (_endofs_e2_ : int) (_loc_e2_ : Lexing.position * Lexing.position) (
+# 147 "src/hopixParser.mly"
+                                          _6
+# 1741 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__6_ : Lexing.position) (_endpos__6_ : Lexing.position) (_startofs__6_ : int) (_endofs__6_ : int) (_loc__6_ : Lexing.position * Lexing.position) (
+# 147 "src/hopixParser.mly"
+                                     _5
+# 1745 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__5_ : Lexing.position) (_endpos__5_ : Lexing.position) (_startofs__5_ : int) (_endofs__5_ : int) (_loc__5_ : Lexing.position * Lexing.position) (
+# 147 "src/hopixParser.mly"
+                              _4
+# 1749 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 147 "src/hopixParser.mly"
+              e1
+# 1753 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e1_ : Lexing.position) (_endpos_e1_ : Lexing.position) (_startofs_e1_ : int) (_endofs_e1_ : int) (_loc_e1_ : Lexing.position * Lexing.position) (
+# 147 "src/hopixParser.mly"
+      _2
+# 1757 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 147 "src/hopixParser.mly"
+   _1
+# 1761 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 147 "src/hopixParser.mly"
+                                                                                            ( IfThenElse (e1, e2, opt_else) )
+# 1766 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 146 "src/hopixParser.mly"
+                                                                   _7
+# 1771 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__7_ : Lexing.position) (_endpos__7_ : Lexing.position) (_startofs__7_ : int) (_endofs__7_ : int) (_loc__7_ : Lexing.position * Lexing.position) (
+# 146 "src/hopixParser.mly"
+                                                  branches
+# 1775 "src/hopixParser__mock.ml.mock"
+   : 'tv_branches) (_startpos_branches_ : Lexing.position) (_endpos_branches_ : Lexing.position) (_startofs_branches_ : int) (_endofs_branches_ : int) (_loc_branches_ : Lexing.position * Lexing.position) (
+# 146 "src/hopixParser.mly"
+                                          _5
+# 1779 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__5_ : Lexing.position) (_endpos__5_ : Lexing.position) (_startofs__5_ : int) (_endofs__5_ : int) (_loc__5_ : Lexing.position * Lexing.position) (
+# 146 "src/hopixParser.mly"
+                                   _4
+# 1783 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 146 "src/hopixParser.mly"
+                 expr
+# 1787 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 146 "src/hopixParser.mly"
+         _2
+# 1791 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 146 "src/hopixParser.mly"
+   _1
+# 1795 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 146 "src/hopixParser.mly"
+                                                                           ( Case (expr, branches) )
+# 1800 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 145 "src/hopixParser.mly"
+                                     e2
+# 1805 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e2_ : Lexing.position) (_endpos_e2_ : Lexing.position) (_startofs_e2_ : int) (_endofs_e2_ : int) (_loc_e2_ : Lexing.position * Lexing.position) (
+# 145 "src/hopixParser.mly"
+    apply_binop
+# 1809 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_apply_binop_) (_startpos_apply_binop_ : Lexing.position) (_endpos_apply_binop_ : Lexing.position) (_startofs_apply_binop_ : int) (_endofs_apply_binop_ : int) (_loc_apply_binop_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 145 "src/hopixParser.mly"
+                                                      ( Apply (apply_binop, e2) )
+# 1814 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 144 "src/hopixParser.mly"
+                                           expr
+# 1819 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 144 "src/hopixParser.mly"
+                                   _3
+# 1823 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 144 "src/hopixParser.mly"
+           pattern
+# 1827 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_pattern_ : Lexing.position) (_endpos_pattern_ : Lexing.position) (_startofs_pattern_ : int) (_endofs_pattern_ : int) (_loc_pattern_ : Lexing.position * Lexing.position) (
+# 144 "src/hopixParser.mly"
+   _1
+# 1831 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 144 "src/hopixParser.mly"
+                                                              ( Fun (FunctionDefinition (pattern, expr)) )
+# 1836 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 143 "src/hopixParser.mly"
+                                             t_lst
+# 1841 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_chevr) (_startpos_t_lst_ : Lexing.position) (_endpos_t_lst_ : Lexing.position) (_startofs_t_lst_ : int) (_endofs_t_lst_ : int) (_loc_t_lst_ : Lexing.position * Lexing.position) (
+# 143 "src/hopixParser.mly"
+                          lbl
+# 1845 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_label_) (_startpos_lbl_ : Lexing.position) (_endpos_lbl_ : Lexing.position) (_startofs_lbl_ : int) (_endofs_lbl_ : int) (_loc_lbl_ : Lexing.position * Lexing.position) (
+# 143 "src/hopixParser.mly"
+                   _2
+# 1849 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 143 "src/hopixParser.mly"
+    e
+# 1853 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 143 "src/hopixParser.mly"
+                                                             ( Field (e, lbl, t_lst) )
+# 1858 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 142 "src/hopixParser.mly"
+                                                                                       t_lst
+# 1863 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_chevr) (_startpos_t_lst_ : Lexing.position) (_endpos_t_lst_ : Lexing.position) (_startofs_t_lst_ : int) (_endofs_t_lst_ : int) (_loc_t_lst_ : Lexing.position * Lexing.position) (
+# 142 "src/hopixParser.mly"
+                                                                               _6
+# 1867 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__6_ : Lexing.position) (_endpos__6_ : Lexing.position) (_startofs__6_ : int) (_endofs__6_ : int) (_loc__6_ : Lexing.position * Lexing.position) (
+# 142 "src/hopixParser.mly"
+                                                   record_lst
+# 1871 "src/hopixParser__mock.ml.mock"
+   : 'tv_other_record_egal) (_startpos_record_lst_ : Lexing.position) (_endpos_record_lst_ : Lexing.position) (_startofs_record_lst_ : int) (_endofs_record_lst_ : int) (_loc_record_lst_ : Lexing.position * Lexing.position) (
+# 142 "src/hopixParser.mly"
+                                   e
+# 1875 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) (
+# 142 "src/hopixParser.mly"
+                             _3
+# 1879 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 142 "src/hopixParser.mly"
+           lbl
+# 1883 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_label_) (_startpos_lbl_ : Lexing.position) (_endpos_lbl_ : Lexing.position) (_startofs_lbl_ : int) (_endofs_lbl_ : int) (_loc_lbl_ : Lexing.position * Lexing.position) (
+# 142 "src/hopixParser.mly"
+   _1
+# 1887 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 142 "src/hopixParser.mly"
+                                                                                                      ( Record ((lbl, e) :: record_lst, t_lst) )
+# 1892 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 141 "src/hopixParser.mly"
+                                                                 _6
+# 1897 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__6_ : Lexing.position) (_endpos__6_ : Lexing.position) (_startofs__6_ : int) (_endofs__6_ : int) (_loc__6_ : Lexing.position * Lexing.position) (
+# 141 "src/hopixParser.mly"
+                                                     lst
+# 1901 "src/hopixParser__mock.ml.mock"
+   : 'tv_expr_lst) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 141 "src/hopixParser.mly"
+                                    e2
+# 1905 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e2_ : Lexing.position) (_endpos_e2_ : Lexing.position) (_startofs_e2_ : int) (_endofs_e2_ : int) (_loc_e2_ : Lexing.position * Lexing.position) (
+# 141 "src/hopixParser.mly"
+                           _3
+# 1909 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 141 "src/hopixParser.mly"
+           e1
+# 1913 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e1_ : Lexing.position) (_endpos_e1_ : Lexing.position) (_startofs_e1_ : int) (_endofs_e1_ : int) (_loc_e1_ : Lexing.position * Lexing.position) (
+# 141 "src/hopixParser.mly"
+   _1
+# 1917 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 141 "src/hopixParser.mly"
+                                                                         ( Tuple (e1::e2::lst) )
+# 1922 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 140 "src/hopixParser.mly"
+                                              e_lst
+# 1927 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_parent_expr) (_startpos_e_lst_ : Lexing.position) (_endpos_e_lst_ : Lexing.position) (_startofs_e_lst_ : int) (_endofs_e_lst_ : int) (_loc_e_lst_ : Lexing.position * Lexing.position) (
+# 140 "src/hopixParser.mly"
+                              t_lst
+# 1931 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_chevr) (_startpos_t_lst_ : Lexing.position) (_endpos_t_lst_ : Lexing.position) (_startofs_t_lst_ : int) (_endofs_t_lst_ : int) (_loc_t_lst_ : Lexing.position * Lexing.position) (
+# 140 "src/hopixParser.mly"
+    constr
+# 1935 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_constr_id_) (_startpos_constr_ : Lexing.position) (_endpos_constr_ : Lexing.position) (_startofs_constr_ : int) (_endofs_constr_ : int) (_loc_constr_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 140 "src/hopixParser.mly"
+                                                                    ( Tagged(constr, t_lst, e_lst) )
+# 1940 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 139 "src/hopixParser.mly"
+                lst
+# 1945 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_chevr) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 139 "src/hopixParser.mly"
+    var_id
+# 1949 "src/hopixParser__mock.ml.mock"
+   : 'tv_v_id) (_startpos_var_id_ : Lexing.position) (_endpos_var_id_ : Lexing.position) (_startofs_var_id_ : int) (_endofs_var_id_ : int) (_loc_var_id_ : Lexing.position * Lexing.position) : 'tv_expr_simple ->
+    
+# 139 "src/hopixParser.mly"
+                              ( Variable(var_id, lst) )
+# 1954 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 213 "src/hopixParser.mly"
+                               lst
+# 1959 "src/hopixParser__mock.ml.mock"
+   : 'tv_expr_lst) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 213 "src/hopixParser.mly"
+            expr
+# 1963 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 213 "src/hopixParser.mly"
+   _1
+# 1967 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_expr_lst ->
+    
+# 213 "src/hopixParser.mly"
+                                            ( expr::lst )
+# 1972 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_expr_lst ->
+    
+# 212 "src/hopixParser.mly"
+    ( [] )
+# 1978 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 177 "src/hopixParser.mly"
+    e
+# 1983 "src/hopixParser__mock.ml.mock"
+   : 'tv_expr_simple) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) : 'tv_expr_app ->
+    
+# 177 "src/hopixParser.mly"
+                  (e)
+# 1988 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 176 "src/hopixParser.mly"
+                                      e
+# 1993 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) (
+# 176 "src/hopixParser.mly"
+                       _2
+# 1997 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 176 "src/hopixParser.mly"
+    apply
+# 2001 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_appl_) (_startpos_apply_ : Lexing.position) (_endpos_apply_ : Lexing.position) (_startofs_apply_ : int) (_endofs_apply_ : int) (_loc_apply_ : Lexing.position * Lexing.position) : 'tv_expr_app ->
+    
+# 176 "src/hopixParser.mly"
+                                                      ( Sequence [apply; e] )
+# 2006 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 175 "src/hopixParser.mly"
+                                   expr
+# 2011 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 175 "src/hopixParser.mly"
+                    _2
+# 2015 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 175 "src/hopixParser.mly"
+    vdef
+# 2019 "src/hopixParser__mock.ml.mock"
+   : 'tv_vdefinition) (_startpos_vdef_ : Lexing.position) (_endpos_vdef_ : Lexing.position) (_startofs_vdef_ : int) (_endofs_vdef_ : int) (_loc_vdef_ : Lexing.position * Lexing.position) : 'tv_expr_app ->
+    
+# 175 "src/hopixParser.mly"
+                                                      ( Define (vdef, expr) )
+# 2024 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 167 "src/hopixParser.mly"
+    apply
+# 2029 "src/hopixParser__mock.ml.mock"
+   : 'tv_appl) (_startpos_apply_ : Lexing.position) (_endpos_apply_ : Lexing.position) (_startofs_apply_ : int) (_endofs_apply_ : int) (_loc_apply_ : Lexing.position * Lexing.position) : 'tv_expr ->
+    
+# 167 "src/hopixParser.mly"
+               ( apply )
+# 2034 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 166 "src/hopixParser.mly"
+    e
+# 2039 "src/hopixParser__mock.ml.mock"
+   : 'tv_expr_suite) (_startpos_e_ : Lexing.position) (_endpos_e_ : Lexing.position) (_startofs_e_ : int) (_endofs_e_ : int) (_loc_e_ : Lexing.position * Lexing.position) : 'tv_expr ->
+    
+# 166 "src/hopixParser.mly"
+                 (e)
+# 2044 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 163 "src/hopixParser.mly"
+                                                                   _8
+# 2049 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__8_ : Lexing.position) (_endpos__8_ : Lexing.position) (_startofs__8_ : int) (_endofs__8_ : int) (_loc__8_ : Lexing.position * Lexing.position) (
+# 163 "src/hopixParser.mly"
+                                                   e2
+# 2053 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e2_ : Lexing.position) (_endpos_e2_ : Lexing.position) (_startofs_e2_ : int) (_endofs_e2_ : int) (_loc_e2_ : Lexing.position * Lexing.position) (
+# 163 "src/hopixParser.mly"
+                                           _6
+# 2057 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__6_ : Lexing.position) (_endpos__6_ : Lexing.position) (_startofs__6_ : int) (_endofs__6_ : int) (_loc__6_ : Lexing.position * Lexing.position) (
+# 163 "src/hopixParser.mly"
+                                     _5
+# 2061 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__5_ : Lexing.position) (_endpos__5_ : Lexing.position) (_startofs__5_ : int) (_endofs__5_ : int) (_loc__5_ : Lexing.position * Lexing.position) (
+# 163 "src/hopixParser.mly"
+                              _4
+# 2065 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 163 "src/hopixParser.mly"
+              e1
+# 2069 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e1_ : Lexing.position) (_endpos_e1_ : Lexing.position) (_startofs_e1_ : int) (_endofs_e1_ : int) (_loc_e1_ : Lexing.position * Lexing.position) (
+# 163 "src/hopixParser.mly"
+      _2
+# 2073 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 163 "src/hopixParser.mly"
+   _1
+# 2077 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_do_until ->
+    
+# 163 "src/hopixParser.mly"
+                                                                           ( While (e2, e1) )
+# 2082 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 44 "src/hopixParser.mly"
+                            lst
+# 2087 "src/hopixParser__mock.ml.mock"
+   : 'tv_definitions) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 44 "src/hopixParser.mly"
+    def
+# 2091 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_definition_) (_startpos_def_ : Lexing.position) (_endpos_def_ : Lexing.position) (_startofs_def_ : int) (_endofs_def_ : int) (_loc_def_ : Lexing.position * Lexing.position) : 'tv_definitions ->
+    
+# 44 "src/hopixParser.mly"
+                                            ( def :: lst )
+# 2096 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 43 "src/hopixParser.mly"
+    def
+# 2101 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_definition_) (_startpos_def_ : Lexing.position) (_endpos_def_ : Lexing.position) (_startofs_def_ : int) (_endofs_def_ : int) (_loc_def_ : Lexing.position * Lexing.position) : 'tv_definitions ->
+    
+# 43 "src/hopixParser.mly"
+                            ( [def] )
+# 2106 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 49 "src/hopixParser.mly"
+    vdef
+# 2111 "src/hopixParser__mock.ml.mock"
+   : 'tv_vdefinition) (_startpos_vdef_ : Lexing.position) (_endpos_vdef_ : Lexing.position) (_startofs_vdef_ : int) (_endofs_vdef_ : int) (_loc_vdef_ : Lexing.position * Lexing.position) : 'tv_definition ->
+    
+# 49 "src/hopixParser.mly"
+                     ( DefineValue vdef )
+# 2116 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 48 "src/hopixParser.mly"
+                                       t_scheme
+# 2121 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_type_scheme_) (_startpos_t_scheme_ : Lexing.position) (_endpos_t_scheme_ : Lexing.position) (_startofs_t_scheme_ : int) (_endofs_t_scheme_ : int) (_loc_t_scheme_ : Lexing.position * Lexing.position) (
+# 48 "src/hopixParser.mly"
+                                _3
+# 2125 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 48 "src/hopixParser.mly"
+           var_id
+# 2129 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_ident_) (_startpos_var_id_ : Lexing.position) (_endpos_var_id_ : Lexing.position) (_startofs_var_id_ : int) (_endofs_var_id_ : int) (_loc_var_id_ : Lexing.position * Lexing.position) (
+# 48 "src/hopixParser.mly"
+   _1
+# 2133 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_definition ->
+    
+# 48 "src/hopixParser.mly"
+                                                                     ( DeclareExtern (var_id, t_scheme) )
+# 2138 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 47 "src/hopixParser.mly"
+                                                        t_def
+# 2143 "src/hopixParser__mock.ml.mock"
+   : 'tv_type_definition) (_startpos_t_def_ : Lexing.position) (_endpos_t_def_ : Lexing.position) (_startofs_t_def_ : int) (_endofs_t_def_ : int) (_loc_t_def_ : Lexing.position * Lexing.position) (
+# 47 "src/hopixParser.mly"
+                             t_variables
+# 2147 "src/hopixParser__mock.ml.mock"
+   : 'tv_type_variables) (_startpos_t_variables_ : Lexing.position) (_endpos_t_variables_ : Lexing.position) (_startofs_t_variables_ : int) (_endofs_t_variables_ : int) (_loc_t_variables_ : Lexing.position * Lexing.position) (
+# 47 "src/hopixParser.mly"
+         t_con
+# 2151 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_tcon_) (_startpos_t_con_ : Lexing.position) (_endpos_t_con_ : Lexing.position) (_startofs_t_con_ : int) (_endofs_t_con_ : int) (_loc_t_con_ : Lexing.position * Lexing.position) (
+# 47 "src/hopixParser.mly"
+   _1
+# 2155 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_definition ->
+    
+# 47 "src/hopixParser.mly"
+                                                                              ( DefineType (t_con, t_variables, t_def) )
+# 2160 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 82 "src/hopixParser.mly"
+    constr
+# 2165 "src/hopixParser__mock.ml.mock"
+   : (
+# 12 "src/hopixParser.mly"
+      (string)
+# 2169 "src/hopixParser__mock.ml.mock"
+  )) (_startpos_constr_ : Lexing.position) (_endpos_constr_ : Lexing.position) (_startofs_constr_ : int) (_endofs_constr_ : int) (_loc_constr_ : Lexing.position * Lexing.position) : 'tv_constr_id ->
+    
+# 82 "src/hopixParser.mly"
+                     ( KId constr )
+# 2174 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 245 "src/hopixParser.mly"
+                                           lst
+# 2179 "src/hopixParser__mock.ml.mock"
+   : 'tv_branch_lst) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 245 "src/hopixParser.mly"
+                   branche
+# 2183 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_branch_) (_startpos_branche_ : Lexing.position) (_endpos_branche_ : Lexing.position) (_startofs_branche_ : int) (_endofs_branche_ : int) (_loc_branche_ : Lexing.position * Lexing.position) (
+# 245 "src/hopixParser.mly"
+   _1
+# 2187 "src/hopixParser__mock.ml.mock"
+   : 'tv_opt_bar_branch) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_branches ->
+    
+# 245 "src/hopixParser.mly"
+                                                          ( branche :: lst )
+# 2192 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 249 "src/hopixParser.mly"
+                                  lst
+# 2197 "src/hopixParser__mock.ml.mock"
+   : 'tv_branch_lst) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 249 "src/hopixParser.mly"
+          branche
+# 2201 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_branch_) (_startpos_branche_ : Lexing.position) (_endpos_branche_ : Lexing.position) (_startofs_branche_ : int) (_endofs_branche_ : int) (_loc_branche_ : Lexing.position * Lexing.position) (
+# 249 "src/hopixParser.mly"
+   _1
+# 2205 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_branch_lst ->
+    
+# 249 "src/hopixParser.mly"
+                                                 ( branche :: lst )
+# 2210 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_branch_lst ->
+    
+# 248 "src/hopixParser.mly"
+    ( [] )
+# 2216 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 252 "src/hopixParser.mly"
+                                    expr
+# 2221 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) (
+# 252 "src/hopixParser.mly"
+                            _2
+# 2225 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 252 "src/hopixParser.mly"
+    pattern
+# 2229 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_pattern_) (_startpos_pattern_ : Lexing.position) (_endpos_pattern_ : Lexing.position) (_startofs_pattern_ : int) (_endofs_pattern_ : int) (_loc_pattern_ : Lexing.position * Lexing.position) : 'tv_branch ->
+    
+# 252 "src/hopixParser.mly"
+                                                       ( Branch (pattern, expr) )
+# 2234 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 238 "src/hopixParser.mly"
+   _1
+# 2239 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 238 "src/hopixParser.mly"
+            ( "`>?`" )
+# 2244 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 237 "src/hopixParser.mly"
+   _1
+# 2249 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 237 "src/hopixParser.mly"
+            ( "`<?`" )
+# 2254 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 236 "src/hopixParser.mly"
+   _1
+# 2259 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 236 "src/hopixParser.mly"
+                 ( "`>=?`" )
+# 2264 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 235 "src/hopixParser.mly"
+   _1
+# 2269 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 235 "src/hopixParser.mly"
+                 ( "`<=?`" )
+# 2274 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 234 "src/hopixParser.mly"
+   _1
+# 2279 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 234 "src/hopixParser.mly"
+             ( "`=?`" )
+# 2284 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 233 "src/hopixParser.mly"
+   _1
+# 2289 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 233 "src/hopixParser.mly"
+            ( "`||`" )
+# 2294 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 232 "src/hopixParser.mly"
+   _1
+# 2299 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 232 "src/hopixParser.mly"
+             ( "`&&`" )
+# 2304 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 231 "src/hopixParser.mly"
+   _1
+# 2309 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 231 "src/hopixParser.mly"
+        ( "`/`" )
+# 2314 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 230 "src/hopixParser.mly"
+   _1
+# 2319 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 230 "src/hopixParser.mly"
+           ( "`*`" )
+# 2324 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 229 "src/hopixParser.mly"
+   _1
+# 2329 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 229 "src/hopixParser.mly"
+          ( "`-`" )
+# 2334 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 228 "src/hopixParser.mly"
+   _1
+# 2339 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_binop ->
+    
+# 228 "src/hopixParser.mly"
+         ( "`+`" )
+# 2344 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 188 "src/hopixParser.mly"
+                       variable_op
+# 2349 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_variable_op_) (_startpos_variable_op_ : Lexing.position) (_endpos_variable_op_ : Lexing.position) (_startofs_variable_op_ : int) (_endofs_variable_op_ : int) (_loc_variable_op_ : Lexing.position * Lexing.position) (
+# 188 "src/hopixParser.mly"
+    expr
+# 2353 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_expr_ : Lexing.position) (_endpos_expr_ : Lexing.position) (_startofs_expr_ : int) (_endofs_expr_ : int) (_loc_expr_ : Lexing.position * Lexing.position) : 'tv_apply_binop ->
+    
+# 188 "src/hopixParser.mly"
+                                                        ( Apply (variable_op, expr) )
+# 2358 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 180 "src/hopixParser.mly"
+                     e2
+# 2363 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e2_ : Lexing.position) (_endpos_e2_ : Lexing.position) (_startofs_e2_ : int) (_endofs_e2_ : int) (_loc_e2_ : Lexing.position * Lexing.position) (
+# 180 "src/hopixParser.mly"
+    e1
+# 2367 "src/hopixParser__mock.ml.mock"
+   : 'tv_located_expr_) (_startpos_e1_ : Lexing.position) (_endpos_e1_ : Lexing.position) (_startofs_e1_ : int) (_endofs_e1_ : int) (_loc_e1_ : Lexing.position * Lexing.position) : 'tv_appl ->
+    
+# 180 "src/hopixParser.mly"
+                                      ( Apply (e1, e2) )
+# 2372 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 71 "src/hopixParser.mly"
+                        lst
+# 2377 "src/hopixParser__mock.ml.mock"
+   : 'tv_and_fun_def) (_startpos_lst_ : Lexing.position) (_endpos_lst_ : Lexing.position) (_startofs_lst_ : int) (_endofs_lst_ : int) (_loc_lst_ : Lexing.position * Lexing.position) (
+# 71 "src/hopixParser.mly"
+        fun_def
+# 2381 "src/hopixParser__mock.ml.mock"
+   : 'tv_fun_def) (_startpos_fun_def_ : Lexing.position) (_endpos_fun_def_ : Lexing.position) (_startofs_fun_def_ : int) (_endofs_fun_def_ : int) (_loc_fun_def_ : Lexing.position * Lexing.position) (
+# 71 "src/hopixParser.mly"
+   _1
+# 2385 "src/hopixParser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : 'tv_and_fun_def ->
+    
+# 71 "src/hopixParser.mly"
+                                        ( fun_def :: lst )
+# 2390 "src/hopixParser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : 'tv_and_fun_def ->
+    
+# 70 "src/hopixParser.mly"
+    ( [] )
+# 2396 "src/hopixParser__mock.ml.mock"
+     in
+  ((let rec diverge() = diverge() in diverge()) : 'tv_vdefinition * 'tv_variable_op * 'tv_v_id * 'tv_types * 'tv_type_variables * 'tv_type_tuple * 'tv_type_scheme * 'tv_type_definition * 'tv_type_ * 'tv_tdefinition * 'tv_tcon * 'tv_t_vars * 'tv_t_variable * 'tv_separated_nonempty_list_ETOILE_located_other_type__ * 'tv_program * 'tv_pattern_lst * 'tv_pattern * 'tv_other_type * 'tv_other_record_pattern * 'tv_other_record_egal * 'tv_other_record * 'tv_other_constr * 'tv_opt_types * 'tv_opt_parent_pattern * 'tv_opt_parent_expr * 'tv_opt_paren_types * 'tv_opt_else * 'tv_opt_croch_tvars * 'tv_opt_chevr_types * 'tv_opt_chevr * 'tv_opt_bar_branch * 'tv_opt_bar * 'tv_located_variable_op_ * 'tv_located_type_tuple_ * 'tv_located_type_scheme_ * 'tv_located_type__ * 'tv_located_tcon_ * 'tv_located_t_variable_ * 'tv_located_pattern_ * 'tv_located_other_type_ * 'tv_located_litt_else_ * 'tv_located_literal_ * 'tv_located_label_ * 'tv_located_ident_op_ * 'tv_located_ident_ * 'tv_located_expr_app_ * 'tv_located_expr_ * 'tv_located_do_until_ * 'tv_located_definition_ * 'tv_located_constr_id_ * 'tv_located_branch_ * 'tv_located_apply_binop_ * 'tv_located_appl_ * 'tv_litt_else * 'tv_literal * 'tv_label * 'tv_ident_op * 'tv_ident * 'tv_fun_def * 'tv_expr_suite * 'tv_expr_simple * 'tv_expr_lst * 'tv_expr_app * 'tv_expr * 'tv_do_until * 'tv_definitions * 'tv_definition * 'tv_constr_id * 'tv_branches * 'tv_branch_lst * 'tv_branch * 'tv_binop * 'tv_apply_binop * 'tv_appl * 'tv_and_fun_def)
 
 and menhir_end_marker =
   0
