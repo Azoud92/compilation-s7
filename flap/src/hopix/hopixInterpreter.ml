@@ -377,7 +377,7 @@ and expression pos environment memory = function
     let (new_env, new_mem) = define_value pos environment memory val_def in
     expression pos new_env new_mem (Position.value expr)
   
-  | Fun (FunctionDefinition (pattern, expr)) -> (* Les fonctions anonymes *)
+  | Fun (FunctionDefinition (pattern, expr)) ->
     return (VClosure (environment, pattern, expr))
 
   | Apply (expr1, expr2) ->
@@ -417,7 +417,7 @@ and expression pos environment memory = function
     let+ v2 = expression pos environment memory (Position.value expr2) in (* On évalue la condition d'itération *)
     for_value pos environment memory x v1 v2 expr3 (* On évalue la boucle; expr3 car ce qu'on fait peut ne pas être évalué / l'être plusieurs fois *)
 
-  | _ -> failwith "Students! This is your job!"
+  | _ -> failwith "ill-typed"
 
 
 and case_value pos environment memory value = function
@@ -428,8 +428,54 @@ and case_value pos environment memory value = function
       | None -> case_value pos environment memory value branches
       | Some env -> expression pos env memory (Position.value expr)
 
-and match_pattern pos environment value pattern =
-  failwith "Students! This is your job!"
+and match_pattern pos environment value = function
+  | PWildcard -> Some environment
+  | PVariable id -> Some (Environment.bind environment (Position.value id) value)
+  | PTypeAnnotation (p, _) -> match_pattern pos environment value (Position.value p)
+  | PLiteral l -> 
+    (match value, Position.value l with
+      | VInt n1, LInt n2 when n1 = n2 -> Some environment
+      | VChar c1, LChar c2 when c1 = c2 -> Some environment
+      | VString s1, LString s2 when s1 = s2 -> Some environment
+      | _ -> None)
+  | PTuple patterns -> 
+    (match value with
+      | VTuple values when List.length values = List.length patterns -> 
+        fold_patterns pos environment values patterns
+      | _ -> None)
+  | PTaggedValue (constr, _, patterns) -> 
+    (match value with
+      | VTagged (tag, values) when tag = Position.value constr && List.length values = List.length patterns -> 
+        fold_patterns pos environment values patterns
+      | _ -> None)
+  | PRecord (fields, _) ->
+    (match value with
+      | VRecord record ->
+        List.fold_left (fun acc (label, pattern) ->
+          match acc, List.assoc_opt (Position.value label) record with
+            | None, _ | _, None -> None
+            | Some env, Some v -> match_pattern pos env v (Position.value pattern)
+          ) (Some environment) fields
+      | _ -> None)
+  | POr patterns -> 
+    List.fold_left (fun acc p ->
+      match acc with
+        | Some _ -> acc
+        | None -> match_pattern pos environment value (Position.value p)
+      ) None patterns
+  | PAnd patterns -> 
+    List.fold_left (fun acc p ->
+      match acc with
+        | None -> None
+        | Some env -> match_pattern pos env value (Position.value p)
+      ) (Some environment) patterns
+
+and fold_patterns pos environment values patterns = (* Fonction auxiliaire pour eviter la répétition dans PTuple et PTaggedValue *)
+  List.fold_left2 (fun acc v p ->
+    match acc with
+    | None -> None
+    | Some env -> match_pattern pos env v (Position.value p)
+  ) (Some environment) values patterns
 
 and apply_value pos memory v1 v2 =
   match v1 with
@@ -440,7 +486,6 @@ and apply_value pos memory v1 v2 =
   | _ -> failwith "ill-typed"
 
 and bind_pattern pos environment v = function
-(* A verifier/completer*)
   | PWildcard -> environment
   | PVariable id -> Environment.bind environment (Position.value id) v
   | PTypeAnnotation (p, _) -> bind_pattern pos environment v (Position.value p)
@@ -451,20 +496,19 @@ and bind_pattern pos environment v = function
     List.fold_left2 (fun env v p -> bind_pattern pos env v (Position.value p)) environment vs patterns
   | _ -> failwith "ill-typed"
 
-
 and define_value pos environment memory = function
   | SimpleValue (id, _, expr) ->
-      let (v, new_mem) = expression pos environment memory (Position.value expr) memory in
+      let v, new_mem = expression pos environment memory (Position.value expr) memory in
       let new_env = Environment.bind environment (Position.value id) v in
       (new_env, new_mem)
-
-  | RecFunctions defs -> 
-      let closures = List.map (fun (id, _, _) -> (Position.value id, ref VUnit)) defs in
-      let new_env = List.fold_left (fun env (id, closure_ref) -> Environment.bind env id !closure_ref) environment closures in
-      List.iter2 (fun (_, _, FunctionDefinition (pattern, expr)) (_, closure_ref) ->
-        closure_ref := VClosure (new_env, pattern, expr)
-      ) defs closures;
-      (new_env, memory)
+  | RecFunctions defs ->
+    let closures = List.map (fun (id, _, _) -> (Position.value id, ref VUnit)) defs in
+    let temp_env = List.fold_left (fun env (id, closure_ref) -> Environment.bind env id !closure_ref) environment closures in
+    List.iter2 (fun (_, _, FunctionDefinition (pattern, expr)) (_, closure_ref) ->
+      closure_ref := VClosure (temp_env, pattern, expr)
+    ) defs closures;
+    let new_env = List.fold_left (fun env (id, closure_ref) -> Environment.bind env id !closure_ref) environment closures in
+    (new_env, memory)
 
 and tagged_value pos environment memory = function (* Les constructeurs *)
   | [] -> return []

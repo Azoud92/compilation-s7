@@ -2,10 +2,14 @@ fun make (n) =
     if (n =? 0) then { Leaf } else { Node (make (n - 1), make (n - 1)) }
 
 fun count (accu, t) =
-    match (t) {
-    | Leaf -> 1 + accu
-    | Node (l, r) -> count (count (accu, l), r)
-    }
+  match (t) {
+  | Leaf ->
+      Printf.printf "Leaf with accu = %d\n" accu;
+      1 + accu
+  | Node (l, r) ->
+      Printf.printf "Node with accu = %d\n" accu;
+      count (count (accu, l), r)
+  }
 
 let test =
     for i from (0) to (14) {

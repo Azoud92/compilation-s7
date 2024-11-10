@@ -1,9 +1,10 @@
-# dune exec ./testing/flaptest.exe -- tests/02-Interpreter/ --only ko
+# dune exec ./testing/flaptest.exe -- tests/02-Interpreter --only ko
 # OCAMLPARAM: unset
 # Shared cache: disabled
-# Shared cache location: /home/evan/.cache/dune/db
-# Workspace root: /home/evan/compilation-m1-2024/flap
-# Auto-detected concurrency: 24
+# Shared cache location: /home/aliel/.cache/dune/db
+# Workspace root:
+# /mnt/c/Users/aliel/Desktop/M1/S7/Compilation/projet/compilation-m1-2024/flap
+# Auto-detected concurrency: 16
 # Dune context:
 #  { name = "default"
 #  ; kind = "default"
@@ -13,4 +14,4 @@
 #  ; build_dir = In_build_dir "default"
 #  ; instrument_with = []
 #  }
-$ /home/evan/.opam/default/bin/ocamlc.opt -config > /tmp/dune_835f36_output
+$ /home/aliel/.opam/default/bin/ocamlc.opt -config > /tmp/dune_ba133e_output
