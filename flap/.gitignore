@@ -1,4 +1,5 @@
 _build/
+testing/
 src/flap.exe
 src/hopix/hopixParser.automaton
 src/hopix/hopixParser.conflicts

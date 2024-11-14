@@ -504,8 +504,9 @@ and define_value pos environment memory = function
   | RecFunctions defs ->
     let closures = List.map (fun (id, _, _) -> (Position.value id, ref VUnit)) defs in
     let temp_env = List.fold_left (fun env (id, closure_ref) -> Environment.bind env id !closure_ref) environment closures in
-    List.iter2 (fun (_, _, FunctionDefinition (pattern, expr)) (_, closure_ref) ->
-      closure_ref := VClosure (temp_env, pattern, expr)
+    List.iter2 (fun (_, _, FunctionDefinition (pattern, expr)) (id, closure_ref) ->
+      closure_ref := VClosure (temp_env, pattern, expr);
+      Environment.update pos id temp_env !closure_ref
     ) defs closures;
     let new_env = List.fold_left (fun env (id, closure_ref) -> Environment.bind env id !closure_ref) environment closures in
     (new_env, memory)
