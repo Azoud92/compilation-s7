@@ -25,7 +25,21 @@ let check_equal_types pos ~expected ~given =
 let rec check_pattern_linearity
         : identifier list -> pattern Position.located -> identifier list
   = fun vars Position.{ value; position; } ->
-  failwith "Students! This is your job!"
+  match value with
+  | PVariable v ->
+    if List.mem (Position.value v) vars
+    then (* Quand on a plus d'une variable identique (du genre on a x qui figure déjà dans vars) *)
+      HopixTypes.type_error position
+        "Erreur" (* TODO : faire les erreurs propres quand les tests marcheront *)
+    else
+      (Position.value v) :: vars (* Sinon on l'ajoute à vars pour ne pas qu'elle soit en double ensuite*)
+  | PWildcard -> vars (* Le wildcard peut apparaître autant de fois qu'on veut donc on ne fait rien *)
+  | PTypeAnnotation (pattern, _) -> check_pattern_linearity vars pattern (* On vérifie récursivement puisque on a un pattern dans l'annotation *)
+  | PLiteral _ -> vars (* Pas une variable donc on ne fait rien *)
+  | PTaggedValue (_, _, patterns) | PTuple patterns | POr patterns | PAnd patterns ->
+    List.fold_left check_pattern_linearity vars patterns (* Comme les annotations ici c'est la liste de pattern qui nous intéresse donc on vérifie récursivement. On regroupe les 4 cas ensemble car le principe est le même *)
+  | PRecord (fields, _) ->
+    List.fold_left (fun acc (_, pattern) -> check_pattern_linearity acc pattern) vars fields (* Pareil ici on s'intéresse aux champs, on décompose chacun d'entre eux pour parcourir les pattern récursivement *)
 
 (** Type-checking code *)
 
@@ -39,7 +53,10 @@ let check_type_scheme :
 
 let synth_literal : HopixAST.literal -> HopixTypes.aty =
   fun l ->
-  failwith "Students! This is your job!"
+  match l with
+  | LInt _ -> HopixTypes.hint
+  | LString _ -> HopixTypes.hstring
+  | LChar _ -> HopixTypes.hchar
 
 let rec check_pattern :
           HopixTypes.typing_environment ->
