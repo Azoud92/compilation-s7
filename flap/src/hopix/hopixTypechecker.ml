@@ -64,14 +64,91 @@ let rec check_pattern :
           HopixTypes.aty ->
           HopixTypes.typing_environment
   = fun env Position.({ value = p; position = pos; } as pat) expected ->
-  failwith "Students! This is your job!"
+  match p with
+  | PVariable _ | PTypeAnnotation _ | PLiteral _ ->
+    let (given, _) = synth_pattern env pat in
+    let _ = check_equal_types pos ~expected ~given in
+    env
+  
+  | PWildcard -> env
+
+  | PTuple patterns ->
+    let type_destr = HopixTypes.destruct_product_type pos expected in
+    let new_env =
+      List.fold_left2
+        (fun env pattern type_destr ->
+           check_pattern env pattern type_destr)
+        env patterns type_destr
+    in
+    new_env
+
+  | POr patterns | PAnd patterns ->
+    List.fold_left
+      (fun env pattern -> check_pattern env pattern expected)
+      env patterns
+  
+  | _ -> failwith "Students! This is your job!"
 
 and synth_pattern :
       HopixTypes.typing_environment ->
       HopixAST.pattern Position.located ->
       HopixTypes.aty * HopixTypes.typing_environment
   = fun env Position.{ value = p; position = pos; } ->
-  failwith "Students! This is your job!"
+  match p with
+  | PVariable v ->
+    let scheme = HopixTypes.lookup_type_scheme_of_identifier pos (Position.value v) env in
+    let instance = HopixTypes.instantiate_type_scheme scheme [] in
+    (instance, HopixTypes.bind_value (Position.value v) scheme env)
+
+  | PWildcard ->
+    let expected = HopixTypes.ATyVar (HopixAST.TId "_") in
+    let new_env = check_pattern env (Position.{ value = p; position = pos; }) expected in (expected, new_env)
+  
+  | PTypeAnnotation (p, ty) ->
+    let int_ty = HopixTypes.internalize_ty env ty in
+    let new_env = check_pattern env p int_ty in
+    (int_ty, new_env)
+
+  | PLiteral pl ->
+    (synth_literal (Position.value pl), env)
+
+  | PTaggedValue (const, ty, p) ->
+    let scheme = HopixTypes.lookup_type_scheme_of_constructor pos (Position.value const) env in
+    let instance =
+      match ty with
+      | None -> HopixTypes.instantiate_type_scheme scheme []
+      | Some types_lst ->
+        HopixTypes.instantiate_type_scheme scheme (List.map (HopixTypes.internalize_ty env) types_lst) 
+      in
+      let (aty_lst, aty) = HopixTypes.destruct_function_type_maximally pos instance
+    in
+    let new_env =
+      List.fold_left2
+        (fun env pattern expected ->
+           check_pattern env pattern expected)
+        env p aty_lst
+        in
+    (aty, new_env)
+    
+  | PTuple ps ->
+    let (taus, gamma_n) =
+      List.fold_left
+        (fun (taus, gamma) p ->
+          let (tau, gamma') = synth_pattern gamma p in
+          (taus @ [tau], gamma'))
+        ([], env) ps
+    in
+    (ATyTuple taus, gamma_n)
+
+  | POr patterns | PAnd patterns ->
+    let (expected, _) = synth_pattern env (List.hd patterns) in
+    let new_env =
+      List.fold_left
+        (fun env pattern -> check_pattern env pattern expected)
+        env patterns
+    in (expected, new_env)
+
+  | _ -> failwith "Students! This is your job!"
 
 let rec synth_expression :
       HopixTypes.typing_environment ->
