@@ -49,7 +49,11 @@ let check_type_scheme :
       HopixAST.type_scheme ->
       HopixTypes.aty_scheme * HopixTypes.typing_environment
   = fun env pos (ForallTy (ts, ty)) ->
-  failwith "Students! This is your job!"
+  let type_vars = List.map Position.value ts in
+  let new_env = HopixTypes.bind_type_variables pos env type_vars in
+  let aty = HopixTypes.internalize_ty new_env ty in
+  HopixTypes.Scheme (type_vars, aty), new_env
+
 
 let synth_literal : HopixAST.literal -> HopixTypes.aty =
   fun l ->
@@ -73,12 +77,82 @@ and synth_pattern :
   = fun env Position.{ value = p; position = pos; } ->
   failwith "Students! This is your job!"
 
+
+
 let rec synth_expression :
       HopixTypes.typing_environment ->
       HopixAST.expression Position.located ->
       HopixTypes.aty
   = fun env Position.{ value = e; position = pos; } ->
-  failwith "Students! This is your job!"
+  match e with
+  | Literal l -> synth_literal (Position.value l)
+  | Variable (x, tys) -> (
+    try
+      let scheme = HopixTypes.lookup_type_scheme_of_identifier pos (Position.value x) env in
+      match tys with
+      | None -> HopixTypes.instantiate_type_scheme scheme []
+      | Some ty_args ->
+        let arg_types = List.map (HopixTypes.internalize_ty env) ty_args in
+        HopixTypes.instantiate_type_scheme scheme arg_types
+    with
+    | HopixTypes.Unbound (_, _) ->
+      let Id s = Position.value x in
+      HopixTypes.type_error pos (Printf.sprintf "Unbound identifier `%s'." s)
+    )
+  | Record (fields, _) ->
+    let field_types = List.map (fun (_, expr) -> synth_expression env expr) fields in
+    HopixTypes.hprod field_types
+  | Field (record_expr, label, _) ->
+    let record_ty = synth_expression env record_expr in
+    let (_, _, labels) = HopixTypes.lookup_type_constructor_of_label pos (Position.value label) env in
+    let (_, field_ty) =
+      List.find
+        (fun (lbl, _) -> lbl = Position.value label)
+        (List.combine labels (HopixTypes.destruct_product_type pos record_ty))
+      in field_ty
+  | Tuple exprs ->
+    let types = List.map (synth_expression env) exprs in
+    HopixTypes.hprod types
+  | Sequence exprs -> 
+    List.iter (fun e -> let _ = synth_expression env e in ()) (List.rev (List.tl exprs));
+    synth_expression env (List.hd (List.rev exprs))
+  | Define (vdef, e) ->
+    let new_env = check_value_definition env vdef in 
+    synth_expression new_env e
+  | Apply (f, arg) ->
+    let f_ty = synth_expression env f in
+    let arg_ty = synth_expression env arg in
+    let (arg_ty_expected, ret_ty) = HopixTypes.destruct_function_type pos f_ty in
+    check_equal_types pos ~expected:arg_ty_expected ~given:arg_ty;
+    ret_ty
+  | Ref e ->
+    HopixTypes.href (synth_expression env e)
+  | TypeAnnotation (e, ty) -> 
+    let aty = HopixTypes.internalize_ty env ty in
+    let aty' = synth_expression env e in
+    check_equal_types pos ~expected:aty ~given:aty';
+    aty
+  | Tagged (c, tys, exprs) ->
+    let scheme = HopixTypes.lookup_type_scheme_of_constructor pos (Position.value c) env in
+    let instance =
+      match tys with
+      | None -> HopixTypes.instantiate_type_scheme scheme []
+      | Some types_lst ->
+        HopixTypes.instantiate_type_scheme scheme (List.map (HopixTypes.internalize_ty env) types_lst) 
+      in
+      let (aty_lst, aty) = HopixTypes.destruct_function_type_maximally pos instance
+    in
+    List.iter2 (fun expr expected -> check_expression env expr expected) exprs aty_lst;
+    aty
+  | Read e ->
+    let ref_ty = synth_expression env e in
+    HopixTypes.destruct_reference_type pos ref_ty
+  | IfThenElse _ | Case _ | Fun _ -> failwith "On ne peut pas synthétiser ces expressions"
+  | Assign _ -> failwith "Impossible de synthétiser (Assign)"
+  | For _ -> failwith "Impossible de synthétiser (For)"
+  | While _ -> failwith "Impossible de synthétiser (While)"
+  | _ -> failwith "Impossible de synthétiser"
+
 
 and check_expression :
       HopixTypes.typing_environment ->
@@ -86,14 +160,115 @@ and check_expression :
       HopixTypes.aty ->
       unit
   = fun env (Position.{ value = e; position = pos; } as exp) expected ->
-  failwith "Students! This is your job!"
+    match e with
+    | Literal l ->
+      let lit_ty = synth_literal (Position.value l) in
+      check_equal_types pos ~expected ~given:lit_ty
+      | Variable (x, tys) -> (
+        try
+          let scheme = HopixTypes.lookup_type_scheme_of_identifier pos (Position.value x) env in
+          let aty = match tys with
+            | None -> HopixTypes.instantiate_type_scheme scheme []
+            | Some ty_args ->
+              let arg_types = List.map (HopixTypes.internalize_ty env) ty_args in
+              HopixTypes.instantiate_type_scheme scheme arg_types
+          in
+          check_equal_types pos ~expected ~given:aty
+        with
+        | HopixTypes.Unbound (_, _) ->
+          let Id s = Position.value x in
+          HopixTypes.type_error pos (Printf.sprintf "Unbound identifier `%s'." s)
+      )    
+    | Tuple exprs -> 
+      let tuple_ty = synth_expression env { Position.value = Tuple exprs; position = pos } in
+      check_equal_types pos ~expected ~given:tuple_ty
+    | Sequence exprs -> 
+      let seq_ty = synth_expression env { Position.value = Sequence exprs; position = pos } in
+      check_equal_types pos ~expected ~given:seq_ty
+    | IfThenElse (cond, t_branch, f_branch) ->
+      check_expression env cond HopixTypes.hbool;
+      check_expression env t_branch expected;
+      check_expression env f_branch expected
+    | Case (e, branches) ->
+      let expected_ty = synth_expression env e in
+      List.iter (fun ({ Position.value = Branch (p, b); position = pos }) ->
+        let pattern_ty, extended_env = synth_pattern env p in
+        check_equal_types pos ~expected:expected_ty ~given:pattern_ty;
+        check_expression extended_env b expected
+      ) branches
+    | Apply (f, arg) ->
+      let f_ty = synth_expression env f in
+      let arg_ty, ret_ty = HopixTypes.destruct_function_type pos f_ty in
+      check_expression env arg arg_ty;
+      check_equal_types pos ~expected ~given:ret_ty
+    | Fun (FunctionDefinition (p, e)) ->
+      let arg_ty, new_env = synth_pattern env p in
+      let ret_ty = HopixTypes.ATyArrow (arg_ty, expected) in
+      check_expression new_env e ret_ty
+    | Define (vdef, e) ->
+      let new_env = check_value_definition env vdef in
+      check_expression new_env e expected
+    | Record (fields, _) ->
+      let field_types = List.map (fun (_, e) -> synth_expression env e) fields in
+      let record_ty = HopixTypes.hprod field_types in
+      check_equal_types pos ~expected ~given:record_ty
+    | Field (record_expr, label, _) ->
+      let record_ty = synth_expression env record_expr in
+      let field_scheme = HopixTypes.lookup_type_scheme_of_label pos (Position.value label) env in
+      let field_ty = HopixTypes.instantiate_type_scheme field_scheme [] in
+      check_equal_types pos ~expected:field_ty ~given:record_ty
+    | Ref e ->
+      let expr_ty = synth_expression env e in
+      let ref_ty = HopixTypes.href expr_ty in
+      check_equal_types pos ~expected ~given:ref_ty
+    | Assign (e1, e2) ->
+      let e1_ty = synth_expression env e1 in
+      let e2_ty = synth_expression env e2 in
+      let ref_ty = HopixTypes.destruct_reference_type pos e1_ty in
+      check_equal_types pos ~expected:ref_ty ~given:e2_ty;
+      check_equal_types pos ~expected ~given:HopixTypes.hunit
+    | Tagged _ | TypeAnnotation _ | For _ | While _ | Read _ ->
+      let given = synth_expression env exp in
+      check_equal_types pos ~expected ~given
 
 and check_value_definition :
       HopixTypes.typing_environment ->
       HopixAST.value_definition ->
       HopixTypes.typing_environment
   = fun env def ->
-  failwith "Students! This is your job!"
+    match def with
+    | SimpleValue (x, Some tys, e) ->
+      let aty_scheme, new_env = Position.located_pos (check_type_scheme env) tys in
+      let (HopixTypes.Scheme (_, aty)) = aty_scheme in
+      check_expression new_env e aty;
+      HopixTypes.bind_value (Position.value x) aty_scheme env
+    | SimpleValue (x, None, e) ->
+      let aty = synth_expression env e in
+      let aty_scheme = HopixTypes.generalize_type env aty in
+      HopixTypes.bind_value (Position.value x) aty_scheme env
+    | RecFunctions functions ->
+      (* On vérifie d'abord que les fonctions sont bien typées *)
+      let maj_env_with_types (env, types) (f, tys, _) =
+        match tys with
+        | Some tys ->
+          let aty_scheme, _ =
+            Position.located_pos (check_type_scheme env) tys
+          in
+          (HopixTypes.bind_value (Position.value f) aty_scheme env, 
+          (Position.value f, aty_scheme) :: types)
+        | None ->
+          HopixTypes.type_error Position.dummy
+          "Toutes les fonctions récursives doivent être annotées."
+      in
+      let env_ret, func_types = List.fold_left maj_env_with_types (env, []) functions 
+    in
+      List.iter (fun (f, _, FunctionDefinition (p, e)) ->
+        let (HopixTypes.Scheme (_, aty)) = List.assoc (Position.value f) func_types in
+        let arg_types, ret_type = HopixTypes.destruct_function_type Position.dummy aty in
+        let new_env = check_pattern env_ret p arg_types in
+        check_expression new_env e ret_type) functions;
+      env_ret
+
 
 let check_definition env = function
   | DefineValue vdef ->
