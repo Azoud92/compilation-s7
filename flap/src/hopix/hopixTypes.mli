@@ -59,18 +59,7 @@ val destruct_constructed_type : (type_constructor * aty list) destruction_fun
 val destruct_reference_type : aty destruction_fun
 
 (** {2 Typing Contexts} *)
-type type_information =
-  | Abstract
-  | Sum of constructor list
-  | Record of label list
-
-type typing_environment =  {
-  values            : (identifier * aty_scheme) list;
-  constructors      : (constructor * aty_scheme) list;
-  destructors       : (label * aty_scheme) list;
-  type_constructors : (type_constructor * (int * type_information)) list;
-  type_variables    : type_variable list;
-}
+type typing_environment
 
 val initial_typing_environment : unit -> typing_environment
 

@@ -73,7 +73,7 @@ let rec check_pattern :
     let new_env = HopixTypes.bind_value (Position.value v) (HopixTypes.monomorphic_type_scheme expected) env in
     new_env
     
-  | PTypeAnnotation _ | PLiteral _ ->
+  | PTypeAnnotation _ | PLiteral _ | PTaggedValue _ | PRecord _ ->
     let (given, new_env) = synth_pattern env pat in
     let _ = check_equal_types pos ~expected ~given in
     new_env
@@ -90,7 +90,7 @@ let rec check_pattern :
     in
     new_env
 
-  | POr patterns | PAnd patterns ->
+  | PAnd patterns ->
     List.fold_left
       (fun env pattern -> check_pattern env pattern expected)
       env patterns
@@ -103,15 +103,6 @@ and synth_pattern :
       HopixTypes.aty * HopixTypes.typing_environment
   = fun env Position.{ value = p; position = pos; } ->
   match p with
-  | PVariable v ->
-    let scheme = HopixTypes.lookup_type_scheme_of_identifier pos (Position.value v) env in
-    let instance = HopixTypes.instantiate_type_scheme scheme [] in
-    (instance, HopixTypes.bind_value (Position.value v) scheme env)
-
-  | PWildcard ->
-    let expected = HopixTypes.ATyVar (HopixAST.TId "_") in
-    let new_env = check_pattern env (Position.{ value = p; position = pos; }) expected in (expected, new_env)
-  
   | PTypeAnnotation (p, ty) ->
     let int_ty = HopixTypes.internalize_ty env ty in
     let new_env = check_pattern env p int_ty in
@@ -143,25 +134,25 @@ and synth_pattern :
           env p aty_lst
           in
       (aty, new_env)
-      
-    | PTuple ps ->
-      let (taus, gamma_n) =
-        List.fold_left
-          (fun (taus, gamma) p ->
-            let (tau, gamma') = synth_pattern gamma p in
-            (taus @ [tau], gamma'))
-          ([], env) ps
-      in
-      (ATyTuple taus, gamma_n)
+        
+  | PTuple ps ->
+    let (taus, gamma_n) =
+      List.fold_left
+        (fun (taus, gamma) p ->
+          let (tau, gamma') = synth_pattern gamma p in
+          (taus @ [tau], gamma'))
+        ([], env) ps
+    in
+    (ATyTuple taus, gamma_n)
 
-    | POr patterns | PAnd patterns ->
-      let (expected, _) = synth_pattern env (List.hd patterns) in
-      let new_env =
-        List.fold_left
-          (fun env pattern -> check_pattern env pattern expected)
-          env patterns
-      in (expected, new_env)
-
+  | POr patterns | PAnd patterns ->
+    let (expected, _) = synth_pattern env (List.hd patterns) in
+    let new_env =
+      List.fold_left
+        (fun env pattern -> check_pattern env pattern expected)
+        env patterns
+    in (expected, new_env)
+    
     | _ -> failwith "Students! This is your job!"
 
 
@@ -350,9 +341,10 @@ and check_value_definition :
       let env_ret, func_types = List.fold_left maj_env_with_types (env, []) functions 
     in
       List.iter (fun (f, _, FunctionDefinition (p, e)) ->
-        let (HopixTypes.Scheme (_, aty)) = List.assoc (Position.value f) func_types in
+        let (HopixTypes.Scheme (types_vars, aty)) = List.assoc (Position.value f) func_types in
         let arg_types, ret_type = HopixTypes.destruct_function_type Position.dummy aty in
-        let new_env : HopixTypes.typing_environment = check_pattern env_ret p arg_types in
+        let new_env = HopixTypes.bind_type_variables Position.dummy env_ret types_vars in
+        let new_env = check_pattern new_env p arg_types in
         check_expression new_env e ret_type) functions;
       env_ret
 
