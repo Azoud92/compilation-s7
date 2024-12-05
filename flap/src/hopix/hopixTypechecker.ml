@@ -29,17 +29,25 @@ let rec check_pattern_linearity
   | PVariable v ->
     if List.mem (Position.value v) vars
     then (* Quand on a plus d'une variable identique (du genre on a x qui figure déjà dans vars) *)
-      HopixTypes.type_error position
-        "Erreur" (* TODO : faire les erreurs propres quand les tests marcheront *)
+    let id = match Position.value v with HopixAST.Id s -> s in
+    HopixTypes.type_error position
+    (Printf.sprintf "The variable %s has already appeared in this pattern." id)
     else
       (Position.value v) :: vars (* Sinon on l'ajoute à vars pour ne pas qu'elle soit en double ensuite*)
   | PWildcard -> vars (* Le wildcard peut apparaître autant de fois qu'on veut donc on ne fait rien *)
   | PTypeAnnotation (pattern, _) -> check_pattern_linearity vars pattern (* On vérifie récursivement puisque on a un pattern dans l'annotation *)
   | PLiteral _ -> vars (* Pas une variable donc on ne fait rien *)
-  | PTaggedValue (_, _, patterns) | PTuple patterns | POr patterns | PAnd patterns ->
+  | PTaggedValue (_, _, patterns) | PTuple patterns | PAnd patterns ->
     List.fold_left check_pattern_linearity vars patterns (* Comme les annotations ici c'est la liste de pattern qui nous intéresse donc on vérifie récursivement. On regroupe les 4 cas ensemble car le principe est le même *)
   | PRecord (fields, _) ->
     List.fold_left (fun acc (_, pattern) -> check_pattern_linearity acc pattern) vars fields (* Pareil ici on s'intéresse aux champs, on décompose chacun d'entre eux pour parcourir les pattern récursivement *)
+  | POr patterns ->
+    let vars = List.map (check_pattern_linearity vars) patterns in (* On commence déjà par vérifier récursivement chaque pattern et récupérer les variables associées *)
+    let fst_pattern = List.hd vars in (* On prend le premier pattern pour regarder le reste par rapp. à lui *)
+    if List.exists (fun branch_vars -> branch_vars <> fst_pattern) vars then (* Si un pattern contient des variables diff. du premier on fait une erreur *)
+      HopixTypes.type_error position "Tous les patterns doivent avoir les mêmes variables"
+    else
+      fst_pattern
 
 (** Type-checking code *)
 
@@ -68,7 +76,8 @@ let rec check_pattern :
           HopixTypes.aty ->
           HopixTypes.typing_environment
   = fun env Position.({ value = p; position = pos; } as pat) expected ->
-  match p with
+  let _ = check_pattern_linearity [] pat in
+    match p with
   | PVariable v ->
     let new_env = HopixTypes.bind_value (Position.value v) (HopixTypes.monomorphic_type_scheme expected) env in
     new_env
@@ -90,7 +99,7 @@ let rec check_pattern :
     in
     new_env
 
-  | PAnd patterns ->
+  | POr patterns | PAnd patterns ->
     List.fold_left
       (fun env pattern -> check_pattern env pattern expected)
       env patterns
@@ -102,7 +111,8 @@ and synth_pattern :
       HopixAST.pattern Position.located ->
       HopixTypes.aty * HopixTypes.typing_environment
   = fun env Position.{ value = p; position = pos; } ->
-  match p with
+    let _ = check_pattern_linearity [] (Position.{ value = p; position = pos; }) in
+    match p with
   | PTypeAnnotation (p, ty) ->
     let int_ty = HopixTypes.internalize_ty env ty in
     let new_env = check_pattern env p int_ty in
@@ -154,8 +164,6 @@ and synth_pattern :
     in (expected, new_env)
     
     | _ -> failwith "Students! This is your job!"
-
-
 
 let rec synth_expression :
       HopixTypes.typing_environment ->
