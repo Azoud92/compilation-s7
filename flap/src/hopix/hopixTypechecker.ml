@@ -234,7 +234,10 @@ let rec synth_expression :
   | Read e ->
     let ref_ty = synth_expression env e in
     HopixTypes.destruct_reference_type pos ref_ty
-  | IfThenElse _ | Case _ | Fun _ -> failwith "On ne peut pas synthétiser ces expressions"
+  | Fun (FunctionDefinition (p, e)) ->
+    let arg_ty, new_env = synth_pattern env p in
+    HopixTypes.ATyArrow (arg_ty, synth_expression new_env e)
+  | IfThenElse _ | Case _ -> failwith "On ne peut pas synthétiser ces expressions"
   | Assign _ -> failwith "Impossible de synthétiser (Assign)"
   | For _ -> failwith "Impossible de synthétiser (For)"
   | While _ -> failwith "Impossible de synthétiser (While)"
@@ -289,9 +292,10 @@ and check_expression :
       check_expression env arg arg_ty;
       check_equal_types pos ~expected ~given:ret_ty
     | Fun (FunctionDefinition (p, e)) ->
-      let arg_ty, new_env = synth_pattern env p in
-      let ret_ty = HopixTypes.ATyArrow (arg_ty, expected) in
-      check_expression new_env e ret_ty
+      let arg_ty, extended_env = synth_pattern env p in
+      let body_ty = synth_expression extended_env e in
+      let func_ty = HopixTypes.ATyArrow (arg_ty, body_ty) in
+      check_equal_types pos ~expected ~given:func_ty
     | Define (vdef, e) ->
       let new_env = check_value_definition env vdef in
       check_expression new_env e expected
