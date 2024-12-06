@@ -29,17 +29,25 @@ let rec check_pattern_linearity
   | PVariable v ->
     if List.mem (Position.value v) vars
     then (* Quand on a plus d'une variable identique (du genre on a x qui figure déjà dans vars) *)
-      HopixTypes.type_error position
-        "Erreur" (* TODO : faire les erreurs propres quand les tests marcheront *)
+    let id = match Position.value v with HopixAST.Id s -> s in
+    HopixTypes.type_error position
+    (Printf.sprintf "The variable %s has already appeared in this pattern." id)
     else
       (Position.value v) :: vars (* Sinon on l'ajoute à vars pour ne pas qu'elle soit en double ensuite*)
   | PWildcard -> vars (* Le wildcard peut apparaître autant de fois qu'on veut donc on ne fait rien *)
   | PTypeAnnotation (pattern, _) -> check_pattern_linearity vars pattern (* On vérifie récursivement puisque on a un pattern dans l'annotation *)
   | PLiteral _ -> vars (* Pas une variable donc on ne fait rien *)
-  | PTaggedValue (_, _, patterns) | PTuple patterns | POr patterns | PAnd patterns ->
+  | PTaggedValue (_, _, patterns) | PTuple patterns | PAnd patterns ->
     List.fold_left check_pattern_linearity vars patterns (* Comme les annotations ici c'est la liste de pattern qui nous intéresse donc on vérifie récursivement. On regroupe les 4 cas ensemble car le principe est le même *)
   | PRecord (fields, _) ->
     List.fold_left (fun acc (_, pattern) -> check_pattern_linearity acc pattern) vars fields (* Pareil ici on s'intéresse aux champs, on décompose chacun d'entre eux pour parcourir les pattern récursivement *)
+  | POr patterns ->
+    let vars = List.map (check_pattern_linearity vars) patterns in (* On commence déjà par vérifier récursivement chaque pattern et récupérer les variables associées *)
+    let fst_pattern = List.hd vars in (* On prend le premier pattern pour regarder le reste par rapp. à lui *)
+    if List.exists (fun branch_vars -> branch_vars <> fst_pattern) vars then (* Si un pattern contient des variables diff. du premier on fait une erreur *)
+      HopixTypes.type_error position "Tous les patterns doivent avoir les mêmes variables"
+    else
+      fst_pattern
 
 (** Type-checking code *)
 
@@ -68,12 +76,13 @@ let rec check_pattern :
           HopixTypes.aty ->
           HopixTypes.typing_environment
   = fun env Position.({ value = p; position = pos; } as pat) expected ->
-  match p with
+  let _ = check_pattern_linearity [] pat in
+    match p with
   | PVariable v ->
     let new_env = HopixTypes.bind_value (Position.value v) (HopixTypes.monomorphic_type_scheme expected) env in
     new_env
     
-  | PTypeAnnotation _ | PLiteral _ ->
+  | PTypeAnnotation _ | PLiteral _ | PTaggedValue _ | PRecord _ ->
     let (given, new_env) = synth_pattern env pat in
     let _ = check_equal_types pos ~expected ~given in
     new_env
@@ -102,16 +111,8 @@ and synth_pattern :
       HopixAST.pattern Position.located ->
       HopixTypes.aty * HopixTypes.typing_environment
   = fun env Position.{ value = p; position = pos; } ->
-  match p with
-  | PVariable v ->
-    let scheme = HopixTypes.lookup_type_scheme_of_identifier pos (Position.value v) env in
-    let instance = HopixTypes.instantiate_type_scheme scheme [] in
-    (instance, HopixTypes.bind_value (Position.value v) scheme env)
-
-  | PWildcard ->
-    let expected = HopixTypes.ATyVar (HopixAST.TId "_") in
-    let new_env = check_pattern env (Position.{ value = p; position = pos; }) expected in (expected, new_env)
-  
+    let _ = check_pattern_linearity [] (Position.{ value = p; position = pos; }) in
+    match p with
   | PTypeAnnotation (p, ty) ->
     let int_ty = HopixTypes.internalize_ty env ty in
     let new_env = check_pattern env p int_ty in
@@ -143,28 +144,26 @@ and synth_pattern :
           env p aty_lst
           in
       (aty, new_env)
-      
-    | PTuple ps ->
-      let (taus, gamma_n) =
-        List.fold_left
-          (fun (taus, gamma) p ->
-            let (tau, gamma') = synth_pattern gamma p in
-            (taus @ [tau], gamma'))
-          ([], env) ps
-      in
-      (ATyTuple taus, gamma_n)
+        
+  | PTuple ps ->
+    let (taus, gamma_n) =
+      List.fold_left
+        (fun (taus, gamma) p ->
+          let (tau, gamma') = synth_pattern gamma p in
+          (taus @ [tau], gamma'))
+        ([], env) ps
+    in
+    (ATyTuple taus, gamma_n)
 
-    | POr patterns | PAnd patterns ->
-      let (expected, _) = synth_pattern env (List.hd patterns) in
-      let new_env =
-        List.fold_left
-          (fun env pattern -> check_pattern env pattern expected)
-          env patterns
-      in (expected, new_env)
-
+  | POr patterns | PAnd patterns ->
+    let (expected, _) = synth_pattern env (List.hd patterns) in
+    let new_env =
+      List.fold_left
+        (fun env pattern -> check_pattern env pattern expected)
+        env patterns
+    in (expected, new_env)
+    
     | _ -> failwith "Students! This is your job!"
-
-
 
 let rec synth_expression :
       HopixTypes.typing_environment ->
@@ -219,28 +218,27 @@ let rec synth_expression :
     let aty' = synth_expression env e in
     check_equal_types pos ~expected:aty ~given:aty';
     aty
-  | Tagged (c, tys, exprs) ->
-    let scheme = HopixTypes.lookup_type_scheme_of_constructor pos (Position.value c) env in
-    let instance =
-      match tys with
+  | Tagged (c, tys, exprs) -> 
+    let scheme = try HopixTypes.lookup_type_scheme_of_constructor pos (Position.value c) env
+    with HopixTypes.Unbound (_, Constructor k) ->
+      let KId s = k in
+        HopixTypes.type_error pos
+          (Printf.sprintf "Unbound constructor `%s'." s) in
+    let instance = match tys with
       | None -> HopixTypes.instantiate_type_scheme scheme []
       | Some types_lst ->
-        HopixTypes.instantiate_type_scheme scheme (List.map (HopixTypes.internalize_ty env) types_lst) 
-      in
-      let (aty_lst, aty) = HopixTypes.destruct_function_type_maximally pos instance
-    in
+        HopixTypes.instantiate_type_scheme scheme
+          (List.map (HopixTypes.internalize_ty env) types_lst) in
+    let (aty_lst, aty) = HopixTypes.destruct_function_type_maximally pos instance in
     List.iter2 (fun expr expected -> check_expression env expr expected) exprs aty_lst;
     aty
+
   | Read e ->
     let ref_ty = synth_expression env e in
     HopixTypes.destruct_reference_type pos ref_ty
   | Fun (FunctionDefinition (p, e)) ->
     let arg_ty, new_env = synth_pattern env p in
     HopixTypes.ATyArrow (arg_ty, synth_expression new_env e)
-  | IfThenElse _ | Case _ -> failwith "On ne peut pas synthétiser ces expressions"
-  | Assign _ -> failwith "Impossible de synthétiser (Assign)"
-  | For _ -> failwith "Impossible de synthétiser (For)"
-  | While _ -> failwith "Impossible de synthétiser (While)"
   | _ -> failwith "Impossible de synthétiser"
 
 
@@ -354,9 +352,10 @@ and check_value_definition :
       let env_ret, func_types = List.fold_left maj_env_with_types (env, []) functions 
     in
       List.iter (fun (f, _, FunctionDefinition (p, e)) ->
-        let (HopixTypes.Scheme (_, aty)) = List.assoc (Position.value f) func_types in
+        let (HopixTypes.Scheme (types_vars, aty)) = List.assoc (Position.value f) func_types in
         let arg_types, ret_type = HopixTypes.destruct_function_type Position.dummy aty in
-        let new_env : HopixTypes.typing_environment = check_pattern env_ret p arg_types in
+        let new_env = HopixTypes.bind_type_variables Position.dummy env_ret types_vars in
+        let new_env = check_pattern new_env p arg_types in
         check_expression new_env e ret_type) functions;
       env_ret
 
