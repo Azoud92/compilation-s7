@@ -1,0 +1,22 @@
+def fact (n) local acc :
+    acc <- copy 1;
+
+_Lstart:
+    jumpif eq n, 0 -> _Lend, _Lloop;
+
+_Lloop:
+    acc <- mul acc, n;
+    n <- sub n, 1;
+    jump _Lstart;
+
+_Lend:
+    n <- copy acc;
+    ret;
+end
+
+
+globals (x)
+    call &fact(5);
+    x <- copy %rax;
+    call &observe_int(x);
+end

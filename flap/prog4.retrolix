@@ -1,0 +1,3 @@
+globals ()
+    call &observe_int(42);
+end
