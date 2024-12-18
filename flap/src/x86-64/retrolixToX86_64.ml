@@ -502,32 +502,30 @@ module InstructionSelector : InstructionSelector =
     open T
 
     let mov ~(dst : dst) ~(src : src) =
-      [ Instruction (Mov { s = `q; src; dst }) ]
+      [ Instruction (movq ~src ~dst); ]
 
     let bin ins ~dst ~srcl ~srcr =
-      failwith "Students! This is your job!"
+      [ Instruction (movq ~src:srcl ~dst:(`Reg scratchr));
+        Instruction (ins ~src:srcr ~dst:(`Reg scratchr));
+        Instruction (movq ~src:(`Reg scratchr) ~dst); ]
 
     let add ~dst ~srcl ~srcr =
-      failwith "Students! This is your job!"
+      bin addq ~dst ~srcl ~srcr
 
     let sub ~dst ~srcl ~srcr =
-      [ Instruction (Mov { s = `q; src = srcl; dst = `Reg scratchr });
-        Instruction (Sub { s = `q; src = srcr; dst = `Reg scratchr });
-        Instruction (Mov { s = `q; src = `Reg scratchr; dst }); ]
+      bin subq ~dst ~srcl ~srcr
 
     let mul ~dst ~srcl ~srcr =
-      [ Instruction (Mov { s = `q; src = srcl; dst = `Reg scratchr });
-        Instruction (Imul { s = `q; src = srcr; dst = `Reg scratchr });
-        Instruction (Mov { s = `q; src = `Reg scratchr; dst }); ]
+      bin imulq ~dst ~srcl ~srcr
 
     let div ~dst ~srcl ~srcr =
       failwith "Students! This is your job!"
 
     let andl ~dst ~srcl ~srcr =
-      failwith "Students! This is your job!"
+      bin andq ~dst ~srcl ~srcr
 
     let orl ~dst ~srcl ~srcr =
-      failwith "Students! This is your job!"
+      bin orq ~dst ~srcl ~srcr
 
     let conditional_jump ~cc ~srcl ~srcr ~ll ~lr =
       failwith "Students! This is your job!"
@@ -571,12 +569,16 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
       T.addr ~offset:(T.Lab label) () (* À compléter à l'étape 5 *)
 
     let function_prologue fd =
-      (* Student! Implement me! *)
-      []
+      let open T in
+      [ Instruction (Push { s = `q; src = `Reg X86_64_Architecture.RBP });
+        Instruction (Mov { s = `q; src = `Reg X86_64_Architecture.RSP; dst = `Reg X86_64_Architecture.RBP });
+        Instruction (Sub { s = `q; src = `Imm (Lit (Mint.of_int fd.locals_space)); dst = rsp }); ]
 
     let function_epilogue fd =
-      (* Student! Implement me! *)
-      []
+      let open T in
+      [ Instruction (Add { s = `q; src = `Reg X86_64_Architecture.RBP; dst = `Reg X86_64_Architecture.RSP });
+        Instruction (Pop { s = `q; dst = `Reg X86_64_Architecture.RBP });
+        Instruction Ret; ]
 
     let call fd ~kind ~f ~args =
       failwith "Students! This is your job!"
