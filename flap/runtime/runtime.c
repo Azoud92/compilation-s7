@@ -16,7 +16,7 @@ void print_string(const char* s) {
 }
 
 void print_int(int64_t n) {
-    fprintf(stderr, "Students! This is your job!\n");
+  printf("%lld", n);
 }
 
 void observe_int(int64_t n) {
@@ -34,4 +34,8 @@ intptr_t read_block (intptr_t* block, int64_t n) {
 int64_t write_block (intptr_t* block, int64_t n, intptr_t v) {
   block[n] = v;
   return 0;
+}
+
+int64_t add_eight_int(int64_t a, int64_t b, int64_t c, int64_t d, int64_t e, int64_t f, int64_t g, int64_t h) {
+  return a + b + c + d + e + f + g + h;
 }

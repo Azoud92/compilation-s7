@@ -502,7 +502,7 @@ module InstructionSelector : InstructionSelector =
     open T
 
     let mov ~(dst : dst) ~(src : src) =
-      failwith "Students! This is your job!"
+      [ Instruction (Mov { s = `q; src; dst }) ]
 
     let bin ins ~dst ~srcl ~srcr =
       failwith "Students! This is your job!"
@@ -511,10 +511,14 @@ module InstructionSelector : InstructionSelector =
       failwith "Students! This is your job!"
 
     let sub ~dst ~srcl ~srcr =
-      failwith "Students! This is your job!"
+      [ Instruction (Mov { s = `q; src = srcl; dst = `Reg scratchr });
+        Instruction (Sub { s = `q; src = srcr; dst = `Reg scratchr });
+        Instruction (Mov { s = `q; src = `Reg scratchr; dst }); ]
 
     let mul ~dst ~srcl ~srcr =
-      failwith "Students! This is your job!"
+      [ Instruction (Mov { s = `q; src = srcl; dst = `Reg scratchr });
+        Instruction (Imul { s = `q; src = srcr; dst = `Reg scratchr });
+        Instruction (Mov { s = `q; src = `Reg scratchr; dst }); ]
 
     let div ~dst ~srcl ~srcr =
       failwith "Students! This is your job!"
@@ -563,7 +567,8 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
       { param_count = 0; locals_space = 0; stack_map = S.IdMap.empty; }
 
     let location_of fd id =
-      failwith "Students! This is your job!"
+      let label = data_label_of_global id in
+      T.addr ~offset:(T.Lab label) () (* À compléter à l'étape 5 *)
 
     let function_prologue fd =
       (* Student! Implement me! *)
