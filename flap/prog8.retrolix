@@ -1,4 +1,4 @@
-def add_eight_int (a, b, c, d, e, f, g, h) local sum :
+def add_eight_int_retrolix (a, b, c, d, e, f, g, h) local sum :    
     sum <- add a, b;
     sum <- add sum, c;
     sum <- add sum, d;
@@ -6,12 +6,12 @@ def add_eight_int (a, b, c, d, e, f, g, h) local sum :
     sum <- add sum, f;
     sum <- add sum, g;
     sum <- add sum, h;
+    %rax <- copy sum;
     ret;
 end
 
 globals (x)
-    call &add_eight_int(1, 2, 3, 4, 5, 6, 7, 8);
+    call &add_eight_int_retrolix(1, 2, 3, 4, 5, 6, 7, 8);
     x <- copy %rax;
     call &observe_int(x);
-    ;; impossible d'avoir deux fonctions avec des noms identiques -> provoque une erreur;
 end

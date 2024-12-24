@@ -1,4 +1,4 @@
-def fact (n) local acc :
+def fact (n) local acc :    
     acc <- copy 1;
 
 _Lstart:
@@ -10,10 +10,9 @@ _Lloop:
     jump _Lstart;
 
 _Lend:
-    n <- copy acc;
+    %rax <- copy acc;
     ret;
 end
-
 
 globals (x)
     call &fact(5);

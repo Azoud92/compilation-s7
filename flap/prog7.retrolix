@@ -5,10 +5,12 @@ _Lloop:
     acc <- sub n, 1;
     call &fact(acc);
     acc <- mul n, %rax;
+    %rax <- copy acc;
     ret;
 
 _Lend:
     acc <- copy 1;
+    %rax <- copy acc;
     ret;
 end
 
