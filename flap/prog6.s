@@ -16,25 +16,37 @@ fact:
 	/* Retrolix function fact. */
 	pushq %rbp
 	movq %rsp, %rbp
-	subq $8, %rsp
-	movq %rdi, 16(%rbp)
-	movq $1, -8(%rbp)
+	subq $16, %rsp
+	pushq %rdi
+	pushq %rsi
+	pushq %rdx
+	pushq %rcx
+	pushq %r8
+	pushq %r9
+	movq %rdi, -8(%rbp)
+	movq $1, -16(%rbp)
 _Lstart:
-	movq 16(%rbp), %r15
+	movq -8(%rbp), %r15
 	cmpq $0, %r15
 	je _Lend
 	jmp _Lloop
 _Lloop:
+	movq -16(%rbp), %r15
+	imulq -8(%rbp), %r15
+	movq %r15, -16(%rbp)
 	movq -8(%rbp), %r15
-	imulq 16(%rbp), %r15
-	movq %r15, -8(%rbp)
-	movq 16(%rbp), %r15
 	subq $1, %r15
-	movq %r15, 16(%rbp)
+	movq %r15, -8(%rbp)
 	jmp _Lstart
 _Lend:
-	movq -8(%rbp), %rax
-	addq $8, %rsp
+	movq -16(%rbp), %rax
+	addq $16, %rsp
+	popq %rdi
+	popq %rsi
+	popq %rdx
+	popq %rcx
+	popq %r8
+	popq %r9
 	popq %rbp
 	ret
 	ret
@@ -44,6 +56,12 @@ _Lend:
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $0, %rsp
+	pushq %rdi
+	pushq %rsi
+	pushq %rdx
+	pushq %rcx
+	pushq %r8
+	pushq %r9
 	movq $5, %rdi
 	call fact
 	movq %rax, x(%rip)

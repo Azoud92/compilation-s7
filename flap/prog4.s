@@ -14,5 +14,11 @@ main:
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $0, %rsp
+	pushq %rdi
+	pushq %rsi
+	pushq %rdx
+	pushq %rcx
+	pushq %r8
+	pushq %r9
 	movq $42, %rdi
 	call observe_int

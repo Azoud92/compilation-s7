@@ -1,4 +1,5 @@
-def fact (n) local acc :    
+def fact () local n, acc :
+    n <- copy %rdi;
     acc <- copy 1;
 
 _Lstart:
@@ -15,7 +16,9 @@ _Lend:
 end
 
 globals (x)
-    call &fact(5);
+    %rdi <- copy 5;
+    call &fact();
     x <- copy %rax;
-    call &observe_int(x);
+    %rdi <- copy x;
+    call &observe_int();
 end

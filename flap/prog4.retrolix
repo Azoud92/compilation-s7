@@ -1,3 +1,4 @@
 globals ()
-    call &observe_int(42);
+    %rdi <- copy 42;
+    call &observe_int();
 end

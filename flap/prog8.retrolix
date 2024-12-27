@@ -1,4 +1,10 @@
-def add_eight_int_retrolix (a, b, c, d, e, f, g, h) local sum :    
+def add_eight_int_retrolix (g, h) local a, b, c, d, e, f, sum :
+    a <- copy %rdi;
+    b <- copy %rsi;
+    c <- copy %rdx;
+    d <- copy %rcx;
+    e <- copy %r8;
+    f <- copy %r9;
     sum <- add a, b;
     sum <- add sum, c;
     sum <- add sum, d;
@@ -11,7 +17,13 @@ def add_eight_int_retrolix (a, b, c, d, e, f, g, h) local sum :
 end
 
 globals (x)
-    call &add_eight_int_retrolix(1, 2, 3, 4, 5, 6, 7, 8);
-    x <- copy %rax;
-    call &observe_int(x);
+    %rdi <- copy 1;
+    %rsi <- copy 2;
+    %rdx <- copy 3;
+    %rcx <- copy 4;
+    %r8 <- copy 5;
+    %r9 <- copy 6;
+    call &add_eight_int_retrolix(7, 8);
+    %rdi <- copy %rax;
+    call &observe_int();
 end

@@ -14,15 +14,20 @@ main:
 	pushq %rbp
 	movq %rsp, %rbp
 	subq $0, %rsp
+	pushq %rdi
+	pushq %rsi
+	pushq %rdx
+	pushq %rcx
+	pushq %r8
+	pushq %r9
 	movq $1, %rdi
 	movq $2, %rsi
 	movq $3, %rdx
 	movq $4, %rcx
 	movq $5, %r8
 	movq $6, %r9
-	pushq $7
 	pushq $8
+	pushq $7
 	call add_eight_int
-	addq $16, %rsp
 	movq %rax, %rdi
 	call observe_int

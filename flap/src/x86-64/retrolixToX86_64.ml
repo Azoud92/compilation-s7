@@ -650,59 +650,48 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
       (* On a la liste des 6 registres dans lesquels les 6 premiers arguments doivent être mis *)
       let regs = [`Reg RDI; `Reg RSI; `Reg RDX; `Reg RCX; `Reg R8; `Reg R9] in
     
-      (* On sauvegarde les arguments dans la pile car sinon on y a pas accès dans les fonctions *)
-      let save_arguments =
-        List.mapi
-          (fun i reg ->
-            (* On met les arguments dans la pile à partir de 16(%rbp) *)
-            Instruction (movq ~src:reg ~dst:(`Addr (addr ~offset:(Lit (Mint.of_int ((i + 2) * 8))) ~base:RBP ()))))
-          (List.filteri (fun i _ -> i < fd.param_count) regs)
+      (* On sauvegarde les registres qu'on va utiliser *)
+      let save_regs =
+        List.map
+          (function `Reg reg -> Instruction (pushr ~reg:reg))
+          regs
       in
       
       [ Instruction (pushr ~reg:RBP);
         Instruction (movq ~src:(`Reg RSP) ~dst:(`Reg RBP));
         Instruction (subq ~src:(`Imm (Lit (Mint.of_int fd.locals_space))) ~dst:(`Reg RSP)); ]
-      @ save_arguments
+      @ save_regs
             
     let function_epilogue fd =
       let open X86_64.AST in
-      [ Instruction (addq ~src:(`Imm (Lit (Mint.of_int fd.locals_space))) ~dst:(`Reg RSP));
-        Instruction (popr ~reg:RBP);
-        Instruction Ret; ]
+      let open X86_64_Architecture in
+
+      let regs = [`Reg RDI; `Reg RSI; `Reg RDX; `Reg RCX; `Reg R8; `Reg R9] in
+
+      (* On restaure les registres *)
+      let restore_regs =
+        List.map (function `Reg reg -> Instruction (popr ~reg:reg)) (regs)
+      in 
+
+      [ Instruction (addq ~src:(`Imm (Lit (Mint.of_int (fd.locals_space)))) ~dst:(`Reg RSP)); ]
+      @ [ Instruction (popr ~reg:RBP); ]      
+      @ restore_regs
+      @ [ Instruction Ret; ]
 
     let call fd ~kind ~f ~args =
       let open X86_64.AST in
       let open X86_64_Architecture in
+        
+      let push_args = List.rev_map (fun arg -> Instruction (pushq ~src:arg)) args in
     
-      (* On a la liste des 6 registres dans lesquels les 6 premiers arguments doivent être mis *)
-      let regs = [`Reg RDI; `Reg RSI; `Reg RDX; `Reg RCX; `Reg R8; `Reg R9] in
+      (* On calcule le désalignement de la pile *)
+      let args_size = List.length args * 8 in
+      let desalign = (fd.locals_space + args_size) mod 16 in
 
-      (* Donc ici on met les 6 premiers arguments dans les registres, le reste dans la pile *)
-      let rec setup_arguments regs args =
-        match regs, args with
-        | reg :: xs_regs, arg :: xs_args -> (* < 6 arguments on met dans le registre*)
-            Instruction (movq ~src:arg ~dst:reg) :: setup_arguments xs_regs xs_args
-        | [], arg :: xs_args -> (* > 6 arguments on push dans la pile *)
-            Instruction (pushq ~src:arg) :: setup_arguments [] xs_args
-        | _, [] -> []
-      in
-    
-      let push_args = setup_arguments regs args in
-
-      (* On calcule la taille des arguments de la pile
-        (\ *8 car les arguments font 8 octets chacun, et max 0 sinon ça nous donnerait
-        un nombre négatif si on a rien sur la pile) *)
-      let stack_args_size = max 0 ((List.length args - List.length regs) * 8) in
-    
-      (* On calcule le désalignement de la pile
-        On met la condition "if kind..." car pour les tail call on réutilise le même stack frame *)
-      let total_stack_size = stack_args_size + (if kind = `Tail then 0 else fd.locals_space) in
-      let offset = if total_stack_size mod 16 = 0 then 0 else 8 in
-    
-      (* On réaligne si nécessaire *)
+      (* On aligne la pile si nécessaire *)
       let align_stack =
-        if offset > 0 then
-          [Instruction (subq ~src:(liti offset) ~dst:rsp)]
+        if desalign <> 0 then
+          [Instruction (subq ~src:(liti (16 - desalign)) ~dst:rsp)]
         else
           []
       in
@@ -712,10 +701,8 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
     
       (* On nettoie la pile à la fin *)
       let clean_stack =
-        if offset > 0 || stack_args_size > 0 then
-          [Instruction (addq ~src:(liti (offset + stack_args_size)) ~dst:rsp)]
-        else
-          []
+        let align = if desalign <> 0 then 16 - desalign else 0 in
+        [Instruction (addq ~src:(liti (args_size + align)) ~dst:rsp)]
       in
     
       match kind with
