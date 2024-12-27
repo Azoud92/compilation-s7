@@ -23,7 +23,8 @@ globals (x)
     %rcx <- copy 4;
     %r8 <- copy 5;
     %r9 <- copy 6;
-    call &add_eight_int_retrolix(7, 8);
+    add_eight_int_retrolix(7, 8);
     %rdi <- copy %rax;
-    call &observe_int();
+    observe_int();
+    exit;
 end

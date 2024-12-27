@@ -22,3 +22,7 @@ main:
 	pushq %r9
 	movq $42, %rdi
 	call observe_int
+	addq $0, %rsp
+	movq $0, %rdi
+	call exit
+	addq $0, %rsp

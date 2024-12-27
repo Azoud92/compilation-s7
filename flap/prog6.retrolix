@@ -17,8 +17,9 @@ end
 
 globals (x)
     %rdi <- copy 5;
-    call &fact();
+    fact();
     x <- copy %rax;
     %rdi <- copy x;
-    call &observe_int();
+    observe_int();
+    exit;
 end

@@ -35,3 +35,7 @@ main:
 	imulq $2, %r15
 	movq %r15, res(%rip)
 	/*  res = v2 * 2 = 120 */
+	movq $0, %rdi
+	subq $8, %rsp
+	call exit
+	addq $8, %rsp

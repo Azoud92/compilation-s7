@@ -647,7 +647,6 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
       let open X86_64.AST in
       let open X86_64_Architecture in
     
-      (* On a la liste des 6 registres dans lesquels les 6 premiers arguments doivent être mis *)
       let regs = [`Reg RDI; `Reg RSI; `Reg RDX; `Reg RCX; `Reg R8; `Reg R9] in
     
       (* On sauvegarde les registres qu'on va utiliser *)
@@ -656,7 +655,7 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
           (function `Reg reg -> Instruction (pushr ~reg:reg))
           regs
       in
-      
+            
       [ Instruction (pushr ~reg:RBP);
         Instruction (movq ~src:(`Reg RSP) ~dst:(`Reg RBP));
         Instruction (subq ~src:(`Imm (Lit (Mint.of_int fd.locals_space))) ~dst:(`Reg RSP)); ]
@@ -670,12 +669,12 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
 
       (* On restaure les registres *)
       let restore_regs =
-        List.map (function `Reg reg -> Instruction (popr ~reg:reg)) (regs)
+        List.map (function `Reg reg -> Instruction (popr ~reg:reg)) (List.rev regs)
       in 
 
       [ Instruction (addq ~src:(`Imm (Lit (Mint.of_int (fd.locals_space)))) ~dst:(`Reg RSP)); ]
-      @ [ Instruction (popr ~reg:RBP); ]      
       @ restore_regs
+      @ [ Instruction (popr ~reg:RBP); ]     
       @ [ Instruction Ret; ]
 
     let call fd ~kind ~f ~args =

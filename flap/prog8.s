@@ -51,13 +51,13 @@ add_eight_int_retrolix:
 	movq %r15, -56(%rbp)
 	movq -56(%rbp), %rax
 	addq $56, %rsp
-	popq %rbp
-	popq %rdi
-	popq %rsi
-	popq %rdx
-	popq %rcx
-	popq %r8
 	popq %r9
+	popq %r8
+	popq %rcx
+	popq %rdx
+	popq %rsi
+	popq %rdi
+	popq %rbp
 	ret
 	ret
 .p2align 3, 144
@@ -84,4 +84,7 @@ add_eight_int_retrolix:
 	addq $16, %rsp
 	movq %rax, %rdi
 	call observe_int
+	addq $0, %rsp
+	movq $0, %rdi
+	call exit
 	addq $0, %rsp

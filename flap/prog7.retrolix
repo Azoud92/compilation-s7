@@ -5,7 +5,7 @@ def fact () local n, acc :
 _Lloop:
     acc <- sub n, 1;
     %rdi <- copy acc;
-    call &fact();
+    fact();
     acc <- mul n, %rax;
     %rax <- copy acc;
     ret;
@@ -18,8 +18,9 @@ end
 
 globals (x)
     %rdi <- copy 5;
-    call &fact();
+    fact();
     x <- copy %rax;
     %rdi <- copy x;
-    call &observe_int();
+    observe_int();
+    exit;
 end

@@ -29,5 +29,10 @@ main:
 	pushq $8
 	pushq $7
 	call add_eight_int
+	addq $16, %rsp
 	movq %rax, %rdi
 	call observe_int
+	addq $0, %rsp
+	movq $0, %rdi
+	call exit
+	addq $0, %rsp

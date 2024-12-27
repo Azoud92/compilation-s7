@@ -41,12 +41,12 @@ _Lloop:
 _Lend:
 	movq -16(%rbp), %rax
 	addq $16, %rsp
-	popq %rdi
-	popq %rsi
-	popq %rdx
-	popq %rcx
-	popq %r8
 	popq %r9
+	popq %r8
+	popq %rcx
+	popq %rdx
+	popq %rsi
+	popq %rdi
 	popq %rbp
 	ret
 	ret
@@ -64,6 +64,11 @@ _Lend:
 	pushq %r9
 	movq $5, %rdi
 	call fact
+	addq $0, %rsp
 	movq %rax, x(%rip)
 	movq x(%rip), %rdi
 	call observe_int
+	addq $0, %rsp
+	movq $0, %rdi
+	call exit
+	addq $0, %rsp
