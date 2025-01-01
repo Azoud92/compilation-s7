@@ -8,8 +8,6 @@
    - reserving space in the .data section for literal strings.
  *)
 
-(* TODO tail recursion *)
-
 let error ?(pos = Position.dummy) msg =
   Error.error "compilation" pos msg
 
@@ -645,8 +643,22 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
 
     let function_prologue fd =
       let open X86_64.AST in
+            
+      [ Instruction (pushr ~reg:RBP);
+        Instruction (movq ~src:(`Reg RSP) ~dst:(`Reg RBP));
+        Instruction (subq ~src:(`Imm (Lit (Mint.of_int fd.locals_space))) ~dst:rsp); ]
+            
+    let function_epilogue fd =
+      let open X86_64.AST in
+
+      [ Instruction (addq ~src:(`Imm (Lit (Mint.of_int (fd.locals_space)))) ~dst:rsp);
+        Instruction (popr ~reg:RBP);     
+        Instruction Ret; ]
+
+    let call fd ~kind ~f ~args =
+      let open X86_64.AST in
       let open X86_64_Architecture in
-    
+
       let regs = [`Reg RDI; `Reg RSI; `Reg RDX; `Reg RCX; `Reg R8; `Reg R9] in
     
       (* On sauvegarde les registres qu'on va utiliser *)
@@ -655,31 +667,6 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
           (function `Reg reg -> Instruction (pushr ~reg:reg))
           regs
       in
-            
-      [ Instruction (pushr ~reg:RBP);
-        Instruction (movq ~src:(`Reg RSP) ~dst:(`Reg RBP));
-        Instruction (subq ~src:(`Imm (Lit (Mint.of_int fd.locals_space))) ~dst:(`Reg RSP)); ]
-      @ save_regs
-            
-    let function_epilogue fd =
-      let open X86_64.AST in
-      let open X86_64_Architecture in
-
-      let regs = [`Reg RDI; `Reg RSI; `Reg RDX; `Reg RCX; `Reg R8; `Reg R9] in
-
-      (* On restaure les registres *)
-      let restore_regs =
-        List.map (function `Reg reg -> Instruction (popr ~reg:reg)) (List.rev regs)
-      in 
-
-      [ Instruction (addq ~src:(`Imm (Lit (Mint.of_int (fd.locals_space)))) ~dst:(`Reg RSP)); ]
-      @ restore_regs
-      @ [ Instruction (popr ~reg:RBP); ]     
-      @ [ Instruction Ret; ]
-
-    let call fd ~kind ~f ~args =
-      let open X86_64.AST in
-      let open X86_64_Architecture in
         
       let push_args = List.rev_map (fun arg -> Instruction (pushq ~src:arg)) args in
     
@@ -703,12 +690,17 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
         let align = if desalign <> 0 then 16 - desalign else 0 in
         [Instruction (addq ~src:(liti (args_size + align)) ~dst:rsp)]
       in
+
+      (* On restaure les registres *)
+      let restore_regs =
+        List.map (function `Reg reg -> Instruction (popr ~reg:reg)) (List.rev regs)
+      in 
     
       match kind with
       | `Tail -> (* Le tail call pour les fonctions récursives (optimisation du compilateur en gros) 
                     Ca évite de recréer un nouveau stack frame *)
-          push_args @ [Instruction (jmpdi ~tgt:f)] (* Du coup on a pas besoin de nettoyer la pile on fait juste un jump vers la fonction *)
-      | `Normal -> align_stack @ push_args @ [call_instr] @ clean_stack
+                    function_epilogue fd @ [Instruction (jmpdi ~tgt:f)] (* Du coup on a pas besoin de nettoyer la pile on fait juste un jump vers la fonction *)
+      | `Normal -> save_regs @ align_stack @ push_args @ [call_instr] @ clean_stack @ restore_regs
 
   end
 
