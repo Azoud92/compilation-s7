@@ -653,7 +653,11 @@ module FrameManager(IS : InstructionSelector) : FrameManager =
 
       [ Instruction (addq ~src:(`Imm (Lit (Mint.of_int (fd.locals_space)))) ~dst:rsp);
         Instruction (popr ~reg:RBP);     
-        Instruction Ret; ]
+        (* Instruction Ret; *)
+        (* Bien que dans le cours cette instruction soit présente, nous ne la mettons pas car
+        le dernier test 30-nested-while ne fonctionne pas, dû au fait que "ret" dans Retrolix
+        appelle l'épilogue et émette un "ret" dans le code assembleur (donc double retour
+        et résultat faussé. *) ]
 
     let call fd ~kind ~f ~args =
       let open X86_64.AST in
